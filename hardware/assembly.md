@@ -104,7 +104,7 @@ Each step ends with its check; do not go on with a failed check.
 
 1. **Cuts**, main board (copper side, plan's right panel): H and O on rows 16–27, T on rows 20–23, plus F8, F9, F12,
    F14, L7, L10. *Check:* no continuity across every cut (meter, both neighbours).
-2. **Links** (component side), cut list and colours in `renders/board_links.md` (plugin default convention: black
+2. **Links** (component side), cut list and colours in `renders/board_links.md` (default convention of the `hardware-rbd-extension` plugin: black
    GND, red 12 V, red with a white band 5 V, yellow tach, brown PWM and analog). Keep the four holes circled in blue
    on the plan (D1, J27, V1, V27) free: the lid's pins rest there. Several pass under the Pro Mini:
    solder them before its headers. *Check:* each link end reaches the strip the plan names (GND links all

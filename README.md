@@ -10,7 +10,7 @@ Status: **design notes only** (2026-11-28), nothing built or flashed yet. To rev
 - `hardware/assembly.md`: parts, safety, build order, off-board wires; `tools/board.py` checks both stripboards and generates `renders/board.svg` and `renders/board_links.md`.
 - `hardware/enclosure.scad`: enclosure prototype; `hardware/enclosure.3mf`: its print file (generated).
 - `datasheets/`: part drawings.
-- `plugins/hardware/`: the `hardware` Claude Code plugin, developed here before it moves to the marketplace (`claude --plugin-dir plugins/hardware` to use it); `migration/`: what the other projects change when it is installed.
+- The hardware docs follow the `hardware-rbd-extension` Claude Code plugin ([claude-marketplace](https://github.com/arcadien/claude-marketplace), `/hw-change`, `/hw-review`), developed here first.
 
 ## Context
 
