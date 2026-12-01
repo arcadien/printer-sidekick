@@ -6,21 +6,21 @@ Insulated solid wire on the component side; length = distance between the holes 
 |---|---|---|---|---|---|
 | L1 | E3 | E5 | 12V | red | 11 mm |
 | L2 | E5 | E8 | 12V | red | 14 mm |
-| L3 | E8 | E12 | 12V | red | 16 mm |
+| L3 | E8 | E13 | 12V | red | 19 mm |
 | L4 | J1 | J8 | GND | black | 24 mm |
 | L5 | J8 | J11 | GND | black | 14 mm |
-| L6 | H24 | J11 | GND | black | 39 mm |
+| L6 | I24 | J11 | GND | black | 39 mm |
 | L7 | S26 | K11 | GND | black | 49 mm |
-| L8 | D11 | F16 | GND | black | 20 mm |
+| L8 | G11 | F16 | GND | black | 19 mm |
 | L9 | F16 | F19 | GND | black | 14 mm |
 | L10 | F19 | F22 | GND | black | 14 mm |
 | L11 | F22 | F25 | GND | black | 14 mm |
-| L12 | F18 | F21 | 5V | red, band white | 14 mm |
-| L13 | F21 | F24 | 5V | red, band white | 14 mm |
-| L14 | F24 | F27 | 5V | red, band white | 14 mm |
-| L15 | T24 | F18 | 5V | red, band white | 45 mm |
-| L16 | K23 | N13 | TACH | yellow | 33 mm |
-| L17 | H22 | N14 | D3 | brown | 31 mm |
+| L12 | G18 | G21 | 5V | red, band white | 14 mm |
+| L13 | G21 | G24 | 5V | red, band white | 14 mm |
+| L14 | G24 | G27 | 5V | red, band white | 14 mm |
+| L15 | T24 | G18 | 5V | red, band white | 42 mm |
+| L16 | K23 | N14 | D2 | yellow | 30 mm |
+| L17 | I22 | N12 | D3 | brown | 34 mm |
 | L18 | I20 | P7 | D5 | brown | 44 mm |
 | L19 | J19 | P10 | D6 | brown | 33 mm |
 | L20 | V20 | F17 | NTC1 | brown | 47 mm |

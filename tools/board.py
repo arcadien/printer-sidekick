@@ -18,7 +18,7 @@ P = 2.54
 # Pin order of the SparkFun layout: check the silkscreen of the actual board before cutting.
 PM_LEFT = ['TXO', 'RXI', 'RST', 'GND', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9']          # column L, rows 27..16
 PM_RIGHT = ['RAW', 'GND', 'RST', 'VCC', 'A3', 'A2', 'A1', 'A0', 'D13', 'D12', 'D11', 'D10']   # column R, rows 27..16
-PM_NET = {'GND': 'GND', 'VCC': '5V', 'D2': 'TACH', 'D3': 'D3', 'D5': 'D5', 'D6': 'D6',
+PM_NET = {'GND': 'GND', 'VCC': '5V', 'D2': 'D2', 'D3': 'D3', 'D5': 'D5', 'D6': 'D6',
           'A0': 'A0', 'A1': 'A1', 'A2': 'A2', 'A3': 'A3'}  # other pins: unused (NC)
 
 pm_pins = {}
@@ -30,11 +30,14 @@ for i, name in enumerate(PM_RIGHT):
 # Panel connectors (JST-XH male, vertical, on the outer face): ref, use, first position, nets in pin order.
 # Each connector is followed by one free position (its body is ~3 holes wide per 2 pins). J1 is an XH-3 with 12 V on
 # pin 3: the PSU plug cannot go into an XH-2 thermistor socket (12 V on an analog pin would kill the ATmega).
+# An XH-3 plug (-, unused, +) can be forced into the XH-4 fan socket, over pins 1-3 or 2-4. J4 is ordered GND, PWM,
+# 12V, TACH: over 1-3 the plug's - meets GND and + meets 12 V (harmless); over 2-4, - meets PWM (through R5 1k) and +
+# meets TACH (through R15 4.7k): a few mA into the clamp diodes, survivable.
 PANEL = [
     ('J1', '12 V in (XH-3: pin 2 unused, keying)', 1, ['GND', 'NC', '12V']),
     ('J2', 'light 1 (LED strip)', 5, ['12V', 'L1-']),
     ('J3', 'light 2 (IR LEDs)', 8, ['12V', 'L2-']),
-    ('J4', 'fan (1 GND, 2 +12 V, 3 tach, 4 PWM)', 11, ['GND', '12V', 'TACH', 'FAN_PWM']),
+    ('J4', 'fan, re-crimped (1 GND, 2 PWM, 3 +12 V, 4 tach)', 11, ['GND', 'FAN_PWM', '12V', 'TACH']),
     ('J5', 'NTC1 (MOSFET heatsink)', 16, ['GND', 'NTC1']),
     ('J6', 'NTC2 (housing)', 19, ['GND', 'NTC2']),
     ('J7', 'NTC3 (bed "-" terminal)', 22, ['GND', 'NTC3']),
@@ -73,34 +76,37 @@ BOARD = dict(
              'flat face to the right; BC337 C B E in the same holes'),
         part('R3', 'res', '10k', {'1': ('I10', 'L2G'), '2': ('I11', 'GND')}, 'gate pull-down, standing'),
         part('R4', 'res', '100R (220R with a BC337)', {'1': ('K10', 'L2G'), '2': ('M10', 'D6')}, 'gate / base series, standing'),
-        part('R5', 'res', '1k', {'1': ('E14', 'FAN_PWM'), '2': ('G14', 'D3')}, 'fan PWM series, standing'),
+        part('R5', 'res', '1k', {'1': ('E12', 'FAN_PWM'), '2': ('G12', 'D3')}, 'fan PWM series, standing'),
+        part('R15', 'res', '4.7k', {'1': ('E14', 'TACH'), '2': ('G14', 'D2')},
+             'tach series protection, standing (D2 internal pull-up still reads the fan)'),
         part('R10', 'res', 'R_IR (from the IR LED current)', {'1': ('E9', 'L2-'), '2': ('G9', 'L2D')},
              'IR LED series resistor, at the board end, standing'),
     ] + [p for k, r in NTC_ROWS for p in (
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{r + 1}', f'NTC{k}'), '2': (f'D{r + 2}', '5V')}, f'NTC{k} pull-up, standing'),
         part(f'C{k}', 'cap', '100n', {'1': (f'E{r + 1}', f'NTC{k}'), '2': (f'E{r}', 'GND')}, 'ceramic, 2.54 mm'),
         # 10k between the divider node and the analog pin: limits the current if 12 V ever reaches the node
-        part(f'R{10 + k}', 'res', '10k', {'1': (f'S{19 + k}', f'A{k - 1}'), '2': (f'U{19 + k}', f'NTC{k}S')},
+        part(f'R{10 + k}', 'res', '10k', {'1': (f'S{19 + k}', f'A{k - 1}'), '2': (f'U{19 + k}', f'NTC{k}')},
              f'A{k - 1} series protection, standing'))],
-    # strip cuts (copper side): G and O on rows 16-27 split NTC block | Pro Mini left row | Pro Mini right row
-    cuts=[f'G{r}' for r in range(16, 28)] + [f'O{r}' for r in range(16, 28)]
-         + ['F8', 'F9', 'L7', 'L10', 'F14']  # F8: 12 V of J3 | GND of Q1; F9: R_IR; L7, L10: gate resistors; F14: R5
+    # strip cuts (copper side): H and O on rows 16-27 split NTC block | Pro Mini left row | Pro Mini right row
+    cuts=[f'H{r}' for r in range(16, 28)] + [f'O{r}' for r in range(16, 28)]
+         + ['F8', 'F9', 'F12', 'F14', 'L7', 'L10']  # F8: 12 V | GND of Q1; F9: R_IR; F12: R5; F14: R15; L7, L10: gates
          + [f'T{r}' for r in range(20, 24)],  # 10k series resistors of A0-A3
     # insulated wire links on the component side: (hole, hole, net, colour); colours: plugin default convention
     links=[
-        ('E3', 'E5', '12V', 'red'), ('E5', 'E8', '12V', 'red'), ('E8', 'E12', '12V', 'red'),
-        ('J1', 'J8', 'GND', 'black'), ('J8', 'J11', 'GND', 'black'), ('H24', 'J11', 'GND', 'black'),
+        ('E3', 'E5', '12V', 'red'), ('E5', 'E8', '12V', 'red'), ('E8', 'E13', '12V', 'red'),
+        ('J1', 'J8', 'GND', 'black'), ('J8', 'J11', 'GND', 'black'), ('I24', 'J11', 'GND', 'black'),
         ('S26', 'K11', 'GND', 'black'),
-        ('D11', 'F16', 'GND', 'black'), ('F16', 'F19', 'GND', 'black'), ('F19', 'F22', 'GND', 'black'),
+        ('G11', 'F16', 'GND', 'black'), ('F16', 'F19', 'GND', 'black'), ('F19', 'F22', 'GND', 'black'),
         ('F22', 'F25', 'GND', 'black'),
-        ('F18', 'F21', '5V', 'red/white'), ('F21', 'F24', '5V', 'red/white'), ('F24', 'F27', '5V', 'red/white'),
-        ('T24', 'F18', '5V', 'red/white'),
-        ('K23', 'N13', 'TACH', 'yellow'), ('H22', 'N14', 'D3', 'brown'),
+        ('G18', 'G21', '5V', 'red/white'), ('G21', 'G24', '5V', 'red/white'), ('G24', 'G27', '5V', 'red/white'),
+        ('T24', 'G18', '5V', 'red/white'),
+        ('K23', 'N14', 'D2', 'yellow'), ('I22', 'N12', 'D3', 'brown'),
         ('I20', 'P7', 'D5', 'brown'), ('J19', 'P10', 'D6', 'brown'),
-        ('V20', 'F17', 'NTC1S', 'brown'), ('V21', 'F20', 'NTC2S', 'brown'), ('V22', 'F23', 'NTC3S', 'brown'),
-        ('V23', 'F26', 'NTC4S', 'brown'),
+        ('V20', 'F17', 'NTC1', 'brown'), ('V21', 'F20', 'NTC2', 'brown'), ('V22', 'F23', 'NTC3', 'brown'),
+        ('V23', 'F26', 'NTC4', 'brown'),
     ],
-    alias={f'NTC{k}S': f'NTC{k}' for k in range(1, 5)},  # same net, named apart only to show the link side
+    # holes under the enclosure lid's hold-down pins (hardware/enclosure.scad): nothing may go there
+    keepout={'D1': 'lid pin', 'J27': 'lid pin', 'V1': 'lid pin', 'V27': 'lid pin'},
 )
 
 # XH panel: outer face = component side (XH, header plastic), copper on the inner face (toward the main board).
@@ -205,21 +211,23 @@ def check(b):
                 errs.append(f"{leads[h]}: hole {h} under the body of {pt['ref']}")
             if h in ends:
                 errs.append(f"wire end in hole {h} under the body of {pt['ref']}")
+    for h, why in b.get('keepout', {}).items():
+        if h in leads or h in ends:
+            errs.append(f'hole {h} is kept free ({why}) but holds {leads.get(h, "a wire end")}')
 
     # nets per connected group
     group_nets = {}
-    alias = b.get('alias', {})
     for pt in b['parts']:
         for pin, (h, net) in pt['pins'].items():
             s = seg.get(hole(h))
             if s is None:
                 continue
             g = find(s)
-            group_nets.setdefault(g, {}).setdefault(alias.get(net, net), []).append(f"{pt['ref']}.{pin}")
+            group_nets.setdefault(g, {}).setdefault(net, []).append(f"{pt['ref']}.{pin}")
     for a, c, net, _ in b['links']:
         s = seg.get(hole(a))
         if s is not None:
-            group_nets.setdefault(find(s), {}).setdefault(alias.get(net, net), []).append(f'link {a}-{c}')
+            group_nets.setdefault(find(s), {}).setdefault(net, []).append(f'link {a}-{c}')
     for g, ns in group_nets.items():
         real = {n: v for n, v in ns.items() if n != 'NC'}
         if len(real) > 1 or (real and 'NC' in ns):
@@ -330,9 +338,9 @@ def panel(b, mirror):
             ys = [xy(h)[1] for h, _ in pins]
             out.append(f'<rect x="{min(xs) - S * 0.7}" y="{min(ys) - S * 1.2}" width="{max(xs) - min(xs) + S * 1.4}" '
                        f'height="{max(ys) - min(ys) + S * 1.9}" fill="#1a5aa8" fill-opacity="0.25" stroke="#1a5aa8"/>')
-            out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{min(ys) - S * 0.5}" font-size="10" text-anchor="middle">'
-                       f'FTDI header (CH340 breakout) - top edge</text>')
-            out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{(min(ys) + max(ys)) / 2}" font-size="12" '
+            out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{min(ys) - 6}" font-size="8" text-anchor="middle">'
+                       f'FTDI end: CH340 breakout, top edge</text>')
+            out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{max(ys) + S * 0.6}" font-size="9" font-weight="bold" '
                        f'text-anchor="middle">U1 Pro Mini</text>')
             for pin, (h, net) in pt['pins'].items():
                 x, y = xy(h)
@@ -357,6 +365,9 @@ def panel(b, mirror):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
         x, y = xy(pins[0][0])
         out.append(f'<text x="{x + 6}" y="{y + 10}" font-size="9" font-weight="bold">{pt["ref"]}</text>')
+    for h in b.get('keepout', {}):  # lid pin positions
+        x, y = xy(h)
+        out.append(f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>')
     for a, c, net, col in b['links']:
         (x1, y1), (x2, y2) = xy(a), xy(c)
         out += wire(x1, y1, x2, y2, col)
@@ -380,7 +391,13 @@ def legend(x, y):
                f'<text x="{x + 456}" y="{y + 4}" font-size="11">header plastic: keep column B free; column C free '
                f'under the panel</text>'
                f'<rect x="{x + 860}" y="{y - 6}" width="20" height="12" fill="#888" fill-opacity="0.3" stroke="#888"/>'
-               f'<text x="{x + 886}" y="{y + 4}" font-size="11">XH body</text>')
+               f'<text x="{x + 886}" y="{y + 4}" font-size="11">XH body</text>'
+               f'<circle cx="{x + 966}" cy="{y}" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>'
+               f'<text x="{x + 978}" y="{y + 4}" font-size="11">lid pin: keep free</text>')
+    y += 18
+    out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / L2G gates of Q1 / Q2; L1- / L2- light '
+               f'"-" (switched); L2D drain of Q2 (after R10); FAN_PWM fan PWM after R5; TACH fan tach before R15; D2, D3, D5, D6 Pro Mini pins; '
+               f'NTCk divider node; A0-A3 analog pins (after R11-R14).</text>')
     return out
 
 
@@ -392,7 +409,7 @@ def write_links(path):
             '(3 mm into each hole). Colours: plugin default convention.', '',
             '| # | From | To | Net | Colour | Cut length |', '|---|---|---|---|---|---|']
     for i, (a, c, net, col) in enumerate(BOARD['links'], 1):
-        name = BOARD.get('alias', {}).get(net, net)
+        name = net
         colour = col.replace('/', ', band ')
         rows.append(f'| L{i} | {a} | {c} | {name} | {colour} | {link_length(a, c):.0f} mm |')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
@@ -402,7 +419,7 @@ def write_links(path):
 def render(boards, path):
     """Component sides on the left, copper sides (mirrored) on the right; boards side by side, rows aligned."""
     widths = [len(b['cols']) * S + 2 * M for b in boards]
-    h = max(b['rows'] for b in boards) * S + 2 * M + 90
+    h = max(b['rows'] for b in boards) * S + 2 * M + 110
     total = sum(widths)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * total + 40}" height="{h}" font-family="sans-serif">',
            '<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" '
@@ -413,7 +430,7 @@ def render(boards, path):
            f'(red X: strip cuts; net name at the start of each segment)</text>',
            f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm; boards cut half a pitch beyond the outer holes. Panel position k = main-board row k. Panel column A: header legs '
            f'(its bottom row), column C: XH pins (its 3rd row). Link lengths: renders/board_links.md.</text>']
-    out += legend(M, h - 72)
+    out += legend(M, h - 92)
     x0 = 0
     for b, w in zip(boards[::-1], widths[::-1]):  # panel on the left of the main board, as mounted
         use(b)
