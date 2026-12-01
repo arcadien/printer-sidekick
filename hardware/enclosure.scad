@@ -20,6 +20,7 @@ above = 16;                                 // USB plug of the breakout (axis ~1
 panel_x = 3.0;                              // panel outer face (column A = 0, B = 2.54, C = 5.08)
 xh_depth = 7;                               // XH body out of the panel face
 panel_t = 1.6;
+leg_out = 1.0;                              // header long legs trimmed to this past the panel's inner face
 panel_z0 = 1.2;                             // panel bottom edge above the main board top face
 xh_z = panel_z0 + P / 2 + 2 * P;            // XH pins in the panel's 3rd row
 xh_h = 5.75;                                // XH body across the pin line (vertical on the panel)
@@ -63,6 +64,8 @@ module base() {
                         translate([p[0] - 2.2, p[1] - 2.2, zb]) cube([4.4, 4.4, floor_t + standoff + board[2]]);
                         translate([p[0] - (c[0] ? 3 : 0.3), p[1] - (c[1] ? 3 : 0.3), -board[2]])
                             cube([3.3, 3.3, 5]);   // the board's corner quadrant
+                        // relief under hole A1: J1 header leg, its solder joint and trimmed lead
+                        if (c == [0, 0]) translate([0, 0, -board[2] - 3]) cylinder(d = 2.6, h = 3.1, $fn = 20);
                     }
                 }
             }
@@ -89,8 +92,8 @@ module lid() {
             // gap in front of the USB opening
             box([bo_x - usb_open[0] / 2 - 1, in1[1] - 3], [bo_x + usb_open[0] / 2 + 1, in1[1] + 1], zb + H - lip - 1, zb + H + 1);
         }
-        // hold-down pins on free holes near the corners (D1, E27, V1, V27), clear of the panel and XH bodies
-        for (h = [[3, 1], [4, rows], [cols - 1, 1], [cols - 1, rows]])
+        // hold-down pins on holes kept free on the board plan (D1, J27, V1, V27), clear of the panel and XH bodies
+        for (h = [[3, 1], [9, rows], [cols - 1, 1], [cols - 1, rows]])
             translate([hx(h[0]), hy(h[1]), 0.2]) cylinder(d = 2, h = zb + H - 0.2, $fn = 16);
     }
 }
@@ -103,6 +106,9 @@ module ghosts() {
     color("tan", 0.6) translate([panel_x, b0[1], panel_z0]) cube([panel_t, board[1] - P, 4 * P]);
     for (c = [[hy(2), 9.9], [hy(25.5), 7.4]])   // J1 (XH-3) and J8 (XH-2), the panel ends
         color("white") translate([panel_x - xh_depth, c[0] - c[1] / 2, xh_z - xh_h / 2]) cube([xh_depth, c[1], xh_h]);
+    // header long legs through the panel's 1st row, trimmed to leg_out past its inner face
+    for (r = [1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26])
+        color("gold") translate([-1, hy(r) - 0.32, panel_z0 + P / 2 - 0.32]) cube([panel_x + panel_t + leg_out + 1, 0.64, 0.64]);
     color("steelblue", 0.6) translate([hx(11) - 1.5, hy(16) - 1.5, 8.5]) cube([hx(17) - hx(11) + 3, hy(27) - hy(16) + 3 + promini_over, 1.6]);
     color("purple", 0.6) translate([bo_x - bo_w / 2, b0[1] + board[1] + promini_over, bo_bottom]) cube([bo_w, bo_len, 1.6]);
 }
