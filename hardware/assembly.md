@@ -180,7 +180,8 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 - End wall: a notch for the Nano's micro-USB plug, closed on top by the lid (its lip has a gap there).
 - Board held at its corners: posts under (copper side 4 mm above the floor), lid pins on top (holes D1, J30, V1,
   V30, kept free on the plan), relief under hole A1 for the J1 header leg.
-- Lid: friction fit on a locating lip.
+- Lid: friction fit on a locating lip; each XH connector and the USB notch named on its top (engraved 0.6 mm, arrow
+  to the edge).
 
 `MEASURE` before printing: the Nano height on its headers (`nano_z`) and its USB axis (`usb_axis`), the plug
 overmold (`usb_open`), the panel position once soldered (`panel_x`, `panel_z0`), the tallest part (`above`).

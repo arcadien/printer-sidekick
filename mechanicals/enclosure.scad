@@ -82,8 +82,30 @@ module base() {
     }
 }
 
+// connector labels engraved in the lid top: [first panel position, pin count, text] (tools/board.py PANEL)
+XH = [[1, 3, "12V IN"], [5, 2, "LIGHT"], [8, 2, "IR"], [11, 4, "FAN"],
+      [16, 2, "TEMP 1"], [19, 2, "TEMP 2"], [22, 2, "TEMP 3"], [25, 2, "TEMP 4"]];
+label_depth = 0.6;
+label_h = 3.6;                               // cap height; connectors are 7.6 mm apart at the closest
+
+module labels() {
+    z = zb + H + 2 - label_depth;
+    for (j = XH) translate([o0[0], hy(j[0] + (j[1] - 1) / 2), z]) linear_extrude(label_depth + 1) {
+        translate([1.5, 0]) polygon([[0, 0], [3.5, -2.2], [3.5, 2.2]]);   // arrow to the XH edge
+        translate([6, 0]) text(j[2], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
+    }
+    translate([usb_x, o1[1] - 1.5, z]) linear_extrude(label_depth + 1) {
+        translate([0, 0]) polygon([[0, 1], [-2.2, -2.5], [2.2, -2.5]]);   // arrow to the USB notch
+        translate([0, -3]) text("USB", size = label_h, font = "Liberation Sans:style=Bold", halign = "center", valign = "top");
+    }
+}
+
 module lid() {
     lip = 3;
+    difference() { lid_body(lip); labels(); }
+}
+
+module lid_body(lip) {
     union() {
         box(o0, o1, zb + H, zb + H + 2);
         difference() {                           // locating lip inside the walls
