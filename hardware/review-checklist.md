@@ -22,7 +22,7 @@ comments of `mechanicals/enclosure.scad`.
   solder links before the Nano headers.
 - Kept-free holes: the count and list in `assembly.md` step 2 match `board.py` `keepout`, and the plan legend names
   every kind (lid pin, Nano mounting hole).
-- Open points (L15 / R15 on the grid, `MEASURE` values, R10, crystal, Q2 choice, fan PWM frequency) are written as
+- Open points (L15 / R15 on the grid, `MEASURE` values, crystal, fan PWM frequency, Q1 / Q2 TO-220 placement pending the perfboard redesign) are written as
   open in the docs, never as facts; every `MEASURE` listed in `assembly.md` is tagged `MEASURE` in the scad.
 - Transistor current claims follow from the drive the circuit gives (pin current, gate voltage), not from the part's
   absolute maximum.

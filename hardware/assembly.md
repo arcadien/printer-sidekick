@@ -1,7 +1,7 @@
 # Assembly: sidekick board
 
 Two stripboards:
-- **main board**, 22 × 30 holes (55.9 × 76.2 mm), strips along the rows: Nano, two BS170, resistors, capacitors;
+- **main board**, 22 × 30 holes (55.9 × 76.2 mm), strips along the rows: Nano, two MOSFETs, resistors, capacitors;
 - **XH panel**, 4 × 26 holes (10.2 × 66.0 mm), strips across (vertical once standing): every outside connection is a
   JST-XH on its outer face, so nothing needs the box opened. It stands at 90° on the main board, between columns B
   and C, XH facing out; a right-angle header joins it to column A. Columns B (under the header plastic) and C (under
@@ -33,7 +33,7 @@ real board), kept free for an optional standoff.
   terminal strip), and refit the PSU cover before switching it back on.
 - Check the PSU cable's polarity at its plug before it ever meets the board (build step 7).
 - The "−" of a light is switched, not ground: never tie it to the PSU −.
-- The 1 A fuse sits on the PSU side of the 12 V wire, before anything else.
+- The 3 A fuse (2 lights at 1 A max each, plus the fan) sits on the PSU side of the 12 V wire, before anything else.
 
 ## XH panel
 
@@ -43,8 +43,8 @@ panel's 3rd row, one strip per position.
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
 | J1 | 1–3 | GND, (unused), 12V | 12 V in, XH-3 for keying |
-| J2 | 5–6 | 12V, L1- | light 1 (LED strip) |
-| J3 | 8–9 | 12V, L2- | light 2 (IR LEDs; their series resistor R10 is on the board) |
+| J2 | 5–6 | 12V, L1- | light 1 (12 V LED strip) |
+| J3 | 8–9 | 12V, L2- | light 2 (series resistor R10 on the board: 0 Ω link for a 12 V LED strip) |
 | J4 | 11–14 | GND, FAN_PWM, 12V, TACH | fan, re-crimped to XH-4 in this order (not the PC fan order, see step 7) |
 | J5 | 16–17 | GND, NTC1 | MOSFET heatsink |
 | J6 | 19–20 | GND, NTC2 | housing |
@@ -55,7 +55,7 @@ Panel and main board are joined by a right-angle 2.54 mm header: plastic on the 
 through the panel's 1st row (soldered on its copper, inner face), short legs down into column A of the main board.
 The header is snapped into pieces, one per XH (3, 2, 2, 4, 2, 2, 2, 2 pins), with no pin at the free positions 4, 7,
 10, 15, 18, 21, 24. Each XH block is about 3 holes wide per 2 pins, so one hole between two blocks has no XH pin (it
-sits in the 0.2 mm gap between the bodies). A header pin there would carry a main-board net (the BS170 gates at 7 and
+sits in the 0.2 mm gap between the bodies). A header pin there would carry a main-board net (the MOSFET gates at 7 and
 10, 5 V at 18, 21 and 24) onto an unused panel strip next to an XH strip.
 
 ```
@@ -75,13 +75,12 @@ XH pitch is 2.50 mm on a 2.54 mm grid: fine up to 4 pins.
 | — | 1 | stripboard 4 × 26 holes | XH panel |
 | U1 | 1 | Arduino Nano type, ATmega328P + CH340G, 5 V, micro-USB | check the chip marking and the crystal (16 MHz) |
 | — | 2 | 15-pin female header, 2.54 mm | Nano socket |
-| Q1, Q2 | 2 | BS170, TO-92 | pins D G S, flat face to the right. At 5 V gate, keep each under ~0.2 A (RDS(on) is specified at 10 V; TO-92 dissipation 350–830 mW). |
-| (Q2) | (1) | BC337-25, TO-92 | fits Q2's holes (C B E) with R4 = 220 Ω, but gains nothing: a pin at ~4.2 V under load gives IB ≈ 16 mA, so ~0.16 A at the specified IC / IB = 10, not its 800 mA maximum. Above 0.2 A neither part is covered (open point) |
+| Q1, Q2 | 2 | IRLZ44N, TO-220 (logic-level, to order) | 1 A max per light: RDS(on) ≤ 25 mΩ at VGS 5 V, ~25 mW, no heatsink. Pins G D S, tab = drain. Too tall standing under the lid: laid flat, its placement comes with the perfboard redesign (the plan still shows the old TO-92 holes D G S). Datasheet in `datasheets/`. |
 | R1, R3 | 2 | 10 kΩ | gate pull-downs (lights off at boot) |
-| R2, R4 | 2 | 100 Ω (R4: 220 Ω with a BC337) | gate / base series |
+| R2, R4 | 2 | 220 Ω | gate series (keeps the gate-charge peak under the pin's 40 mA; 100 Ω gave ~50 mA) |
 | R5 | 1 | 1 kΩ | fan PWM series |
 | R6–R9 | 4 | 47 kΩ | NTC pull-ups (not 4.7 kΩ, see README) |
-| R10 | 1 | R_IR, value from the IR LED current and count | IR LED series resistor, at the board end |
+| R10 | 1 | 0 Ω wire link for a 12 V LED strip; for bare IR LEDs, a resistor sized from their current and count | light 2 series resistor, at the board end |
 | R11–R14 | 4 | 10 kΩ | analog pin series protection |
 | R15 | 1 | 4.7 kΩ | tach series protection (D2's internal pull-up still reads the fan) |
 | C1–C4 | 4 | 100 nF ceramic, 2.54 mm | NTC filter |
@@ -90,10 +89,10 @@ XH pitch is 2.50 mm on a 2.54 mm grid: fine up to 4 pins.
 | J2, J3, J5–J8 | 6 | JST-XH 2-pin male, vertical (B2B-XH-A) | lights, thermistors |
 | J4 | 1 | JST-XH 4-pin male, vertical (B4B-XH-A) | fan |
 | — | 1 + 2 + 1 | JST-XH female housings 3-, 2-, 4-pin, with crimp contacts | PSU cable, the two lights, the fan (the thermistors are already crimped) |
-| — | — | red / black and red / brown flexible wire, 0.25–0.5 mm² | PSU cable, light cables (lengths `MEASURE`) |
+| — | — | red / black flexible wire, 0.5 mm²; red / brown flexible wire, 0.25–0.5 mm² | PSU cable (up to ~2.5 A); light cables, 1 A max (lengths `MEASURE`) |
 | — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
 | — | — | heat-shrink: white (5 V link band), thin rings (J3 cable) | markings |
-| — | 1 | inline blade fuse holder + 1 A fuse | on the 12 V wire, at the PSU |
+| — | 1 | inline blade fuse holder + 3 A fuse | on the 12 V wire, at the PSU |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
 | — | — | insulated solid wire for the links: black, red, yellow, brown (5 V: red with white heat-shrink bands) | cut list: `renders/board_links.md` |
 | — | 3 + 1 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7, J8 spare (on hand) |
@@ -114,7 +113,7 @@ strip cutter (or a 4 mm drill bit turned by hand), multimeter.
    R15 (Nano mounting holes, position to check). No link passes under the Nano: D2, D3, D5 and D6 run straight down
    beside its right row. *Check:* continuity from each link end to the strip the plan names (GND links all together,
    12 V links all together).
-3. **Low parts**: resistors (standing), capacitors, BS170 (flat face to the right). *Check:* R6–R9 read 47 kΩ from
+3. **Low parts**: resistors (standing), capacitors (Q1 and Q2 wait for the perfboard redesign, see the parts list). *Check:* R6–R9 read 47 kΩ from
    their NTC node to the 5 V strip; R11–R14 read 10 kΩ across each J cut.
 4. **Nano female headers.** *Check:* no bridge between neighbouring pins.
 5. **Panel**: XH headers, then the header pieces (plastic on the outer face, long legs through the 1st row); solder
@@ -130,7 +129,7 @@ strip cutter (or a 4 mm drill bit turned by hand), multimeter.
    - PSU cable: ring or spade terminals on the PSU's V+ / V−, fuse holder on +, near the PSU; XH-3 with + in pin 3,
      − in pin 1, pin 2 empty.
    - Light cables: red to pin 1 (+12 V), brown to pin 2 (−); the far ends soldered at the strip / the LEDs; 1
-     heat-shrink ring at each end of the IR cable.
+     heat-shrink ring at each end of the light 2 cable.
    - Fan: before cutting its plug, note which wire sits in which pin of its own connector (standard 4-wire fan:
      pin 1 GND, 2 +12 V, 3 tach, 4 PWM; colours vary). Re-crimp to XH-4 in the J4 order: **1 GND, 2 PWM, 3 +12 V,
      4 tach** (old pin 1 → 1, old 4 → 2, old 2 → 3, old 3 → 4).
@@ -144,8 +143,9 @@ strip cutter (or a 4 mm drill bit turned by hand), multimeter.
    connects to `aux`.
 11. **Channels**: 12 V off, plug the thermistors (J5–J7), the lights (J2, J3) and the fan (J4), then 12 V on. *Check*
     each thermistor reads room temperature in Klipper (J5–J7; J8 once `spare` is uncommented in the cfg). A configured
-    thermistor left unplugged reads out of range and Klipper shuts down; `light_1` and `light_2` at 10 %, 50 %, 100 %;
-    the fan follows `housing` and reports its speed.
+    thermistor left unplugged reads out of range and Klipper shuts down; `light_1` and `light_2` at 10 %, 50 %, 100 %
+    (once Q1 and Q2 are fitted: their placement waits for the perfboard redesign); the fan follows `housing` and
+    reports its speed.
 
 ## Off-board wires
 
@@ -155,12 +155,12 @@ All end in a JST-XH female housing at the box. Lengths are `MEASURE` until the b
 |---|---|---|---|---|---|
 | PSU +12 V / − | J1 | 12V / GND | red / black | ring or spade at the PSU (fuse holder on +); XH-3, 12 V in pin 3 | MEASURE |
 | LED strip + / − | J2 | 12V / L1- | red / brown | soldered at the strip, XH-2 (+ pin 1) | MEASURE |
-| IR LEDs + / − | J3 | 12V / L2- | red / brown, 1 ring at each end | soldered at the LEDs, XH-2 (+ pin 1) | MEASURE |
+| Light 2 + / − | J3 | 12V / L2- | red / brown, 1 ring at each end | soldered at the strip / LEDs, XH-2 (+ pin 1) | MEASURE |
 | Fan | J4 | GND / FAN_PWM / 12V / TACH | its own cable | XH-4 re-crimped (1 GND, 2 PWM, 3 +12 V, 4 tach; step 7) | — |
 | Thermistors | J5–J8 | GND / NTC1–NTC4 | as supplied | XH-2 (already crimped) | — |
 | Nano micro-USB | Pi USB | USB | — | USB cable | MEASURE |
 
-A light's "−" is switched, not ground: it is brown, never black. The ring tells the IR cable from the LED strip's.
+A light's "−" is switched, not ground: it is brown, never black. The ring tells the light 2 cable from light 1's.
 
 ## Klipper
 
