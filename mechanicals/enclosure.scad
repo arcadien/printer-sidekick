@@ -2,7 +2,7 @@
 // Print file: python3 -I tools/enclosure_3mf.py -> mechanicals/enclosure.3mf (base and lid as two objects).
 // Origin: centre of hole A1 on the main board's top face; x along the columns (A..V), y along the rows (1..30), z up.
 // part = "base" | "lid" (each in print orientation) | "print" (both, side by side: preview) | "assembly"
-// | "open" (translucent base with the parts inside, lid beside it: preview).
+// | "open" (base, lid off, parts inside: opaque walls) | "open_ghost" (same, see-through walls).
 // The lid is flipped for printing with rotate([180, 0, 0]) (never mirror()).
 
 part = "assembly";
@@ -104,11 +104,14 @@ module lid_print() translate([0, 0, zb + H + 2]) rotate([180, 0, 0]) lid();
 module ghosts() {
     color("tan", 0.6) translate([b0[0], b0[1], -board[2]]) cube(board);
     color("tan", 0.6) translate([panel_x, b0[1], panel_z0]) cube([panel_t, 26 * P, 4 * P]);   // 26 positions
-    for (c = [[hy(2), 9.9], [hy(25.5), 7.4]])   // J1 (XH-3) and J8 (XH-2), the panel ends
-        color("white") translate([panel_x - xh_depth, c[0] - c[1] / 2, xh_z - xh_h / 2]) cube([xh_depth, c[1], xh_h]);
+    // J1..J8: [first panel position, pin count] (tools/board.py PANEL); XH body 2.5 mm per pin + 2.4 mm
+    for (j = [[1, 3], [5, 2], [8, 2], [11, 4], [16, 2], [19, 2], [22, 2], [25, 2]]) let(w = 2.5 * j[1] + 2.4)
+        color("white") translate([panel_x - xh_depth, hy(j[0] + (j[1] - 1) / 2) - w / 2, xh_z - xh_h / 2]) cube([xh_depth, w, xh_h]);
     // header long legs through the panel's 1st row, trimmed to leg_out past its inner face
     for (r = [1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26])
         color("gold") translate([-1, hy(r) - 0.32, panel_z0 + P / 2 - 0.32]) cube([panel_x + panel_t + leg_out + 1, 0.64, 0.64]);
+    for (c = [11, 17])                       // Nano female headers, columns L and R, rows 16-30
+        color("dimgray") translate([hx(c) - P / 2, hy(16) - P / 2, 0]) cube([P, 15 * P, nano_z]);
     color("steelblue", 0.6) translate([usb_x - nano[0] / 2, nano_y0, nano_z]) cube(nano);
     color("silver") translate([usb_x - 7.65 / 2, nano_y0 + nano[1] - 5.9 + usb_out, nano_z + nano[2]]) cube([7.65, 5.9, 2.8]);
 }
@@ -121,9 +124,6 @@ else if (part == "print") {                 // lid right of the base, same y ran
     translate([0, 0, -zb]) base();
     translate([o1[0] - o0[0] + 5, o0[1] + o1[1], 0]) lid_print();
 }
-else if (part == "open") {                  // translucent base with the parts inside, lid beside it, inner face up
-    color("steelblue", 0.35) base();
-    ghosts();
-    translate([o1[0] - o0[0] + 5, o0[1] + o1[1], zb]) color("lightgray") lid_print();
-}
+else if (part == "open") { color("lightgray") base(); ghosts(); }
+else if (part == "open_ghost") { %base(); ghosts(); }
 else { base(); lid(); ghosts(); }
