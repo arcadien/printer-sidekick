@@ -1,6 +1,7 @@
 // printer-sidekick enclosure, prototype. Board plan: tools/board.py, hardware/assembly.md.
+// Print file: python3 -I tools/enclosure_3mf.py -> mechanicals/enclosure.3mf (base and lid as two objects).
 // Origin: centre of hole A1 on the main board's top face; x along the columns (A..V), y along the rows (1..30), z up.
-// part = "base" | "lid" | "print" (both, in print orientation: the 3MF) | "assembly".
+// part = "base" | "lid" (each in print orientation) | "print" (both, side by side: preview) | "assembly".
 // The lid is flipped for printing with rotate([180, 0, 0]) (never mirror()).
 
 part = "assembly";
@@ -36,6 +37,7 @@ usb_out = 1.5;                              // micro-USB socket past the Nano ed
 usb_open = [12, 8];                         // plug overmold, not the socket
 usb_axis = 3.0;                             // socket axis above the Nano PCB underside (1.6 + 2.8 / 2). MEASURE
 usb_x = 14 * P;                             // centre between Nano columns L and R (column O)
+tab_out = 8;                                // M3 mounting tabs past the right wall
 
 function hx(c) = c * P;                     // column index, A = 0
 function hy(r) = (r - 1) * P;               // row number, 1 = bottom
@@ -72,14 +74,15 @@ module base() {
             }
             // mounting tabs outside the right wall (M3), screwed down before the board goes in
             for (y = [in0[1] + 12, in1[1] - 12]) translate([o1[0] - 1, y - 5, zb]) difference() {
-                cube([9, 10, floor_t]);
+                cube([tab_out + 1, 10, floor_t]);
                 translate([5, 5, -1]) cylinder(d = 3.4, h = floor_t + 2, $fn = 24);
             }
         }
         // XH window in the left wall: the plugs go in from outside, the box stays closed
         box([o0[0] - 1, in0[1]], [in0[0] + 1, hy(xh_last) + 4.2], xh_z - xh_h / 2 - 0.5, xh_z + xh_h / 2 + 0.5);
-        // USB plug
-        translate([usb_x - usb_open[0] / 2, in1[1] - 1, nano_z + usb_axis - usb_open[1] / 2]) cube([usb_open[0], wall + 2, usb_open[1]]);
+        // USB plug: a notch open to the top (a closed hole would leave a 0.5 mm bridge under the lid), closed by the lid
+        translate([usb_x - usb_open[0] / 2, in1[1] - 1, nano_z + usb_axis - usb_open[1] / 2])
+            cube([usb_open[0], wall + 2, zb + H - (nano_z + usb_axis - usb_open[1] / 2) + 1]);
     }
 }
 
@@ -118,5 +121,8 @@ echo(outside_mm = [o1[0] - o0[0], o1[1] - o0[1], H + 2]);
 
 if (part == "base") translate([0, 0, -zb]) base();
 else if (part == "lid") lid_print();
-else if (part == "print") { translate([0, 0, -zb]) base(); translate([o1[0] - o0[0] + 5, 0, 0]) lid_print(); }
+else if (part == "print") {                 // lid right of the base and its tabs, same y range
+    translate([0, 0, -zb]) base();
+    translate([o1[0] + tab_out - o0[0] + 5, o0[1] + o1[1], 0]) lid_print();
+}
 else { base(); lid(); ghosts(); }

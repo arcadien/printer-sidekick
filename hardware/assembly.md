@@ -165,13 +165,13 @@ D6 = `PD6`, light 2 on D5 = `PD5` (orders chosen so the links do not cross). The
 
 ## Enclosure (prototype)
 
-[`enclosure.scad`](enclosure.scad), on the same hole grid as the board plan (origin: hole A1, main board top face).
-Print file: [`enclosure.3mf`](enclosure.3mf) (base and lid side by side, lid upside down), regenerated with
-`openscad -D 'part="print"' -o hardware/enclosure.3mf hardware/enclosure.scad` (it echoes the outside size).
+[`enclosure.scad`](../mechanicals/enclosure.scad), on the same hole grid as the board plan (origin: hole A1, main board top face).
+Print file: [`enclosure.3mf`](../mechanicals/enclosure.3mf) (base and lid as two objects, lid upside down),
+regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 
 - Outside 61.4 × 86.4 × 25.6 mm: the board, the Nano's USB end just past its top edge.
 - Left wall: one window along the XH row; plugs go in from outside, the box stays closed.
-- End wall: the Nano's micro-USB plug (the lid's lip has a gap there). Two M3 tabs outside the right wall: screw the
+- End wall: a notch for the Nano's micro-USB plug, closed on top by the lid (its lip has a gap there). Two M3 tabs outside the right wall: screw the
   base down before the board goes in.
 - Board held at its corners: posts under (copper side 4 mm above the floor), lid pins on top (holes D1, J30, V1,
   V30, kept free on the plan), relief under hole A1 for the J1 header leg.

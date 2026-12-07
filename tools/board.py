@@ -106,7 +106,7 @@ BOARD = dict(
         ('I24', 'F17', 'NTC1', 'brown'), ('I25', 'F20', 'NTC2', 'brown'), ('I26', 'F23', 'NTC3', 'brown'),
         ('I27', 'F26', 'NTC4', 'brown'),
     ],
-    # holes under the enclosure lid's hold-down pins (hardware/enclosure.scad): nothing may go there
+    # holes under the enclosure lid's hold-down pins (mechanicals/enclosure.scad): nothing may go there
     keepout={'D1': 'lid pin', 'J30': 'lid pin', 'V1': 'lid pin', 'V30': 'lid pin',
              'L15': 'Nano mounting hole (optional standoff)', 'R15': 'Nano mounting hole (optional standoff)'},
 )
