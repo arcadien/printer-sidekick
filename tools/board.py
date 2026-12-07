@@ -11,21 +11,21 @@ import sys
 import xml.dom.minidom
 
 COLS = string.ascii_uppercase[:22]  # A..V
-ROWS = 27
+ROWS = 30
 P = 2.54
 
-# Pro Mini (ATmega328P, 5 V / 16 MHz) on two 12-pin female headers, FTDI end at the top edge.
-# Pin order of the SparkFun layout: check the silkscreen of the actual board before cutting.
-PM_LEFT = ['TXO', 'RXI', 'RST', 'GND', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9']          # column L, rows 27..16
-PM_RIGHT = ['RAW', 'GND', 'RST', 'VCC', 'A3', 'A2', 'A1', 'A0', 'D13', 'D12', 'D11', 'D10']   # column R, rows 27..16
-PM_NET = {'GND': 'GND', 'VCC': '5V', 'D2': 'D2', 'D3': 'D3', 'D5': 'D5', 'D6': 'D6',
-          'A0': 'A0', 'A1': 'A1', 'A2': 'A2', 'A3': 'A3'}  # other pins: unused (NC)
+# Arduino Nano type board (ATmega328P + CH340G, micro-USB) on two 15-pin female headers, USB end at the top edge,
+# component side up. Usual Nano v3 order: check the silkscreen of the actual board before cutting.
+NANO_LEFT = ['D13', '3V3', 'REF', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', '5V', 'RST', 'GND', 'VIN']    # column L, rows 30..16
+NANO_RIGHT = ['D12', 'D11', 'D10', 'D9', 'D8', 'D7', 'D6', 'D5', 'D4', 'D3', 'D2', 'GND', 'RST', 'RX0', 'TX1']  # column R, rows 30..16
+NANO_NET = {'GND': 'GND', '5V': '5V', 'D2': 'D2', 'D3': 'D3', 'D5': 'D5', 'D6': 'D6',
+            'A0': 'A0', 'A1': 'A1', 'A2': 'A2', 'A3': 'A3'}  # other pins: unused (NC)
 
-pm_pins = {}
-for i, name in enumerate(PM_LEFT):
-    pm_pins['L' + name] = (f'L{27 - i}', PM_NET.get(name, 'NC'))
-for i, name in enumerate(PM_RIGHT):
-    pm_pins['R' + name] = (f'R{27 - i}', PM_NET.get(name, 'NC'))
+mcu_pins = {}
+for i, name in enumerate(NANO_LEFT):
+    mcu_pins['L' + name] = (f'L{30 - i}', NANO_NET.get(name, 'NC'))
+for i, name in enumerate(NANO_RIGHT):
+    mcu_pins['R' + name] = (f'R{30 - i}', NANO_NET.get(name, 'NC'))
 
 # Panel connectors (JST-XH male, vertical, on the outer face): ref, use, first position, nets in pin order.
 # Each connector is followed by one free position (its body is ~3 holes wide per 2 pins). J1 is an XH-3 with 12 V on
@@ -61,21 +61,22 @@ NTC_ROWS = ((1, 16), (2, 19), (3, 22), (4, 25))  # rows r (GND), r+1 (node NTCk)
 
 BOARD = dict(
     name='main', cols=COLS, rows=ROWS,
-    size='22 x 27 holes (55.9 x 68.6 mm)',
+    size='22 x 30 holes (55.9 x 76.2 mm)',
     note='column B under the header plastic and column C under the panel stay free',
     parts=[
-        part('U1', 'promini', 'Arduino Pro Mini 5 V 16 MHz', pm_pins, 'on 2 x 12-pin female headers; FTDI header at the top edge',
-             body={f'{c}{r}' for c in 'LMNOPQR' for r in range(16, 28)} - {h for h, _ in pm_pins.values()}),
+        part('U1', 'mcu', 'Arduino Nano type (ATmega328P + CH340G)', mcu_pins,
+             'on 2 x 15-pin female headers; micro-USB at the top edge',
+             body={f'{c}{r}' for c in 'LMNOPQR' for r in range(16, 31)} - {h for h, _ in mcu_pins.values()}),
         part('P1', 'header', 'right-angle male 2.54 mm, one piece per XH', header_pins, 'to the XH panel; plastic over column B',
              body={f'B{r}' for r in range(1, ROWS + 1)}),
         # lights: low-side BS170 (TO-92, D G S), 10k gate pull-down, 100R gate series
         part('Q1', 'to92', 'BS170', {'D': ('H6', 'L1-'), 'G': ('H7', 'L1G'), 'S': ('H8', 'GND')}, 'flat face to the right'),
         part('R1', 'res', '10k', {'1': ('I7', 'L1G'), '2': ('I8', 'GND')}, 'gate pull-down, standing'),
-        part('R2', 'res', '100R', {'1': ('K7', 'L1G'), '2': ('M7', 'D5')}, 'gate series, standing'),
+        part('R2', 'res', '100R', {'1': ('K7', 'L1G'), '2': ('M7', 'D6')}, 'gate series, standing'),
         part('Q2', 'to92', 'BS170 (or BC337-25 above 200 mA)', {'D': ('H9', 'L2D'), 'G': ('H10', 'L2G'), 'S': ('H11', 'GND')},
              'flat face to the right; BC337 C B E in the same holes'),
         part('R3', 'res', '10k', {'1': ('I10', 'L2G'), '2': ('I11', 'GND')}, 'gate pull-down, standing'),
-        part('R4', 'res', '100R (220R with a BC337)', {'1': ('K10', 'L2G'), '2': ('M10', 'D6')}, 'gate / base series, standing'),
+        part('R4', 'res', '100R (220R with a BC337)', {'1': ('K10', 'L2G'), '2': ('M10', 'D5')}, 'gate / base series, standing'),
         part('R5', 'res', '1k', {'1': ('E12', 'FAN_PWM'), '2': ('G12', 'D3')}, 'fan PWM series, standing'),
         part('R15', 'res', '4.7k', {'1': ('E14', 'TACH'), '2': ('G14', 'D2')},
              'tach series protection, standing (D2 internal pull-up still reads the fan)'),
@@ -85,28 +86,29 @@ BOARD = dict(
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{r + 1}', f'NTC{k}'), '2': (f'D{r + 2}', '5V')}, f'NTC{k} pull-up, standing'),
         part(f'C{k}', 'cap', '100n', {'1': (f'E{r + 1}', f'NTC{k}'), '2': (f'E{r}', 'GND')}, 'ceramic, 2.54 mm'),
         # 10k between the divider node and the analog pin: limits the current if 12 V ever reaches the node
-        part(f'R{10 + k}', 'res', '10k', {'1': (f'S{19 + k}', f'A{k - 1}'), '2': (f'U{19 + k}', f'NTC{k}')},
-             f'A{k - 1} series protection, standing'))],
-    # strip cuts (copper side): H and O on rows 16-27 split NTC block | Pro Mini left row | Pro Mini right row
-    cuts=[f'H{r}' for r in range(16, 28)] + [f'O{r}' for r in range(16, 28)]
+        part(f'R{10 + k}', 'res', '10k', {'1': (f'K{23 + k}', f'A{4 - k}'), '2': (f'I{23 + k}', f'NTC{k}')},
+             f'A{4 - k} series protection, standing'))],
+    # strip cuts (copper side): H (rows 16-27) and O (rows 16-30) split NTC block | Nano left row | Nano right row
+    cuts=[f'H{r}' for r in range(16, 28)] + [f'O{r}' for r in range(16, 31)]
          + ['F8', 'F9', 'F12', 'F14', 'L7', 'L10']  # F8: 12 V | GND of Q1; F9: R_IR; F12: R5; F14: R15; L7, L10: gates
-         + [f'T{r}' for r in range(20, 24)],  # 10k series resistors of A0-A3
+         + [f'J{r}' for r in range(24, 28)],  # 10k series resistors of A0-A3
     # insulated wire links on the component side: (hole, hole, net, colour); colours: hardware-rbd-extension plugin default convention
     links=[
         ('E3', 'E5', '12V', 'red'), ('E5', 'E8', '12V', 'red'), ('E8', 'E13', '12V', 'red'),
-        ('J1', 'J8', 'GND', 'black'), ('J8', 'J11', 'GND', 'black'), ('I24', 'J11', 'GND', 'black'),
-        ('S26', 'K11', 'GND', 'black'),
+        ('J1', 'J8', 'GND', 'black'), ('J8', 'J11', 'GND', 'black'), ('J17', 'J11', 'GND', 'black'),
+        ('S19', 'K11', 'GND', 'black'),
         ('G11', 'F16', 'GND', 'black'), ('F16', 'F19', 'GND', 'black'), ('F19', 'F22', 'GND', 'black'),
         ('F22', 'F25', 'GND', 'black'),
         ('G18', 'G21', '5V', 'red/white'), ('G21', 'G24', '5V', 'red/white'), ('G24', 'G27', '5V', 'red/white'),
-        ('T24', 'G18', '5V', 'red/white'),
-        ('K23', 'N14', 'D2', 'yellow'), ('I22', 'N12', 'D3', 'brown'),
-        ('I20', 'P7', 'D5', 'brown'), ('J19', 'P10', 'D6', 'brown'),
-        ('V20', 'F17', 'NTC1', 'brown'), ('V21', 'F20', 'NTC2', 'brown'), ('V22', 'F23', 'NTC3', 'brown'),
-        ('V23', 'F26', 'NTC4', 'brown'),
+        ('I19', 'G18', '5V', 'red/white'),
+        ('S20', 'N14', 'D2', 'yellow'), ('T21', 'N12', 'D3', 'brown'),
+        ('U23', 'P10', 'D5', 'brown'), ('V24', 'P7', 'D6', 'brown'),
+        ('I24', 'F17', 'NTC1', 'brown'), ('I25', 'F20', 'NTC2', 'brown'), ('I26', 'F23', 'NTC3', 'brown'),
+        ('I27', 'F26', 'NTC4', 'brown'),
     ],
     # holes under the enclosure lid's hold-down pins (hardware/enclosure.scad): nothing may go there
-    keepout={'D1': 'lid pin', 'J27': 'lid pin', 'V1': 'lid pin', 'V27': 'lid pin'},
+    keepout={'D1': 'lid pin', 'J30': 'lid pin', 'V1': 'lid pin', 'V30': 'lid pin',
+             'L15': 'Nano mounting hole (optional standoff)', 'R15': 'Nano mounting hole (optional standoff)'},
 )
 
 # XH panel: outer face = component side (XH, header plastic), copper on the inner face (toward the main board).
@@ -333,15 +335,15 @@ def panel(b, mirror):
         return out
     for pt in b['parts']:
         pins = list(pt['pins'].values())
-        if pt['kind'] == 'promini':
+        if pt['kind'] == 'mcu':
             xs = [xy(h)[0] for h, _ in pins]
             ys = [xy(h)[1] for h, _ in pins]
             out.append(f'<rect x="{min(xs) - S * 0.7}" y="{min(ys) - S * 1.2}" width="{max(xs) - min(xs) + S * 1.4}" '
                        f'height="{max(ys) - min(ys) + S * 1.9}" fill="#1a5aa8" fill-opacity="0.25" stroke="#1a5aa8"/>')
             out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{min(ys) - 6}" font-size="8" text-anchor="middle">'
-                       f'FTDI end: CH340 breakout, top edge</text>')
+                       f'micro-USB end, top edge</text>')
             out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{max(ys) + S * 0.6}" font-size="9" font-weight="bold" '
-                       f'text-anchor="middle">U1 Pro Mini</text>')
+                       f'text-anchor="middle">U1 Nano</text>')
             for pin, (h, net) in pt['pins'].items():
                 x, y = xy(h)
                 left = pin[0] == 'L'
@@ -396,7 +398,7 @@ def legend(x, y):
                f'<text x="{x + 978}" y="{y + 4}" font-size="11">lid pin: keep free</text>')
     y += 18
     out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / L2G gates of Q1 / Q2; L1- / L2- light '
-               f'"-" (switched); L2D drain of Q2 (after R10); FAN_PWM fan PWM after R5; TACH fan tach before R15; D2, D3, D5, D6 Pro Mini pins; '
+               f'"-" (switched); L2D drain of Q2 (after R10); FAN_PWM fan PWM after R5; TACH fan tach before R15; D2, D3, D5, D6 Nano pins; '
                f'NTCk divider node; A0-A3 analog pins (after R11-R14).</text>')
     return out
 
