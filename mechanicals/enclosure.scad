@@ -83,7 +83,7 @@ module base() {
 }
 
 // connector labels engraved in the lid top: [first panel position, pin count, text] (tools/board.py PANEL)
-XH = [[1, 3, "12V IN"], [5, 2, "LIGHT"], [8, 2, "IR"], [11, 4, "FAN"],
+XH = [[1, 3, "12V IN"], [5, 2, "LIGHT 1  1A MAX"], [8, 2, "LIGHT 2  1A MAX"], [11, 4, "FAN"],
       [16, 2, "TEMP 1"], [19, 2, "TEMP 2"], [22, 2, "TEMP 3"], [25, 2, "TEMP 4"]];
 label_depth = 0.6;
 label_h = 3.6;                               // cap height; connectors are 7.6 mm apart at the closest
