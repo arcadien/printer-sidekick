@@ -47,7 +47,7 @@ DS18B20 is not an option on the Nano: Klipper supports it only through the Linux
 - **12 V in**: JST-XH 3-pin (12 V on pin 3, so it cannot go into a 2-pin thermistor socket), 1 A inline blade fuse at the PSU (short LED strips and a fan: well under 1 A). 12 V ground tied to the Nano GND.
 - **Link to the Pi**: Pi USB → the Nano's micro-USB (CH340G on board). DTR resets the ATmega through the on-board 100 nF: Klipper restarts the MCU this way and avrdude uses it to flash.
 - **Nano power**: 5 V from USB only, nothing on VIN (12 V on VIN would heat the regulator for nothing). Its CH340G is tied to the 5 V rail: the board stays USB-powered, as here.
-- **Each light**: JST-XH "+12 V / − switched", low-side N-MOSFET BS170 (TO-92, on hand; 500 mA is its 10 V-gate rating: keep it under ~0.2 A at a 5 V gate, ample for 10-15 cm LED strips; a BC337-25 fits the same holes for more current), 100 Ω gate series resistor, 10 kΩ gate pull-down (off at boot).
+- **Each light**: JST-XH "+12 V / − switched", low-side N-MOSFET BS170 (TO-92, on hand; 500 mA is its 10 V-gate rating: keep it under ~0.2 A at a 5 V gate, ample for 10-15 cm LED strips; a BC337-25 fits the same holes but gains nothing: a pin's ~16 mA base current saturates it to ~0.16 A, far from its 800 mA maximum), 100 Ω gate series resistor, 10 kΩ gate pull-down (off at boot).
 - **4-wire fan**: JST-XH 4, re-crimped in the order GND, PWM, 12 V, tach (a forced 12 V plug then meets GND/12 V, or the 1 kΩ / 4.7 kΩ series resistors), 12 V permanent, PWM wire to D3 through 1 kΩ, tach to D2 through 4.7 kΩ (internal pull-up). Many 4-wire fans do not stop at 0 % PWM: add a MOSFET on the fan 12 V if a full stop is needed.
 - **Each NTC**: 5 V → 47 kΩ → node → NTC → GND (47 kΩ, not the usual hotend 4.7 kΩ: with a 100k NTC, 4.7 kΩ puts the node at 4.78 V at 25 °C, no resolution; 47 kΩ gives 3.4 V at 25 °C, 0.65 V at 100 °C), 100 nF node–GND against bed switching noise, 10 kΩ from the node to An (12 V on a node, from a worn Kapton or a wrong plug, then only pushes ~0.7 mA into the clamp diode), JST-XH 2 (the thermistors are already crimped).
 - **Sensor mounting**: on the heatsink close to the MOSFET tab, second one on the "−" bed screw terminal (a loose terminal heats before the MOSFET and is what usually burns). Kapton + a dab of thermal paste: tab and "−" terminal are at drain potential, not ground.
@@ -61,7 +61,7 @@ See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi'
 
 ## Open questions
 
-- IR LED current (BS170 up to ~0.2 A at a 5 V gate, else BC337-25) and fan model (does it accept ~31 kHz; Klipper's AVR hardware PWM gives 16 MHz / 510 ≈ 31.4 kHz at the shortest cycle, not 25 kHz).
+- IR LED current (BS170 up to ~0.2 A at a 5 V gate, neither part above 0.2 A (open)) and fan model (does it accept ~31 kHz; Klipper's AVR hardware PWM gives 16 MHz / 510 ≈ 31.4 kHz at the shortest cycle, not 25 kHz).
 - Chip marking: confirm ATmega328P (an ATmega168 has too little flash for Klipper) and the 16 MHz crystal.
 - Fan control source: enclosure temperature, MOSFET temperature, or max of both.
 - Next steps: measure the Nano height on its headers and the panel position, print the enclosure prototype ([`hardware/assembly.md`](hardware/assembly.md)); a KiCad schematic later.
