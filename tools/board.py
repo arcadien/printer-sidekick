@@ -35,8 +35,8 @@ for i, name in enumerate(NANO_RIGHT):
 # meets TACH (through R15 4.7k): a few mA into the clamp diodes, survivable.
 PANEL = [
     ('J1', '12 V in (XH-3: pin 2 unused, keying)', 1, ['GND', 'NC', '12V']),
-    ('J2', 'light 1 (LED strip)', 5, ['12V', 'L1-']),
-    ('J3', 'light 2 (IR LEDs)', 8, ['12V', 'L2-']),
+    ('J2', 'light 1 (12 V LED strip, 1 A max)', 5, ['12V', 'L1-']),
+    ('J3', 'light 2 (1 A max)', 8, ['12V', 'L2-']),
     ('J4', 'fan, re-crimped (1 GND, 2 PWM, 3 +12 V, 4 tach)', 11, ['GND', 'FAN_PWM', '12V', 'TACH']),
     ('J5', 'NTC1 (MOSFET heatsink)', 16, ['GND', 'NTC1']),
     ('J6', 'NTC2 (housing)', 19, ['GND', 'NTC2']),
@@ -69,19 +69,21 @@ BOARD = dict(
              body={f'{c}{r}' for c in 'LMNOPQR' for r in range(16, 31)} - {h for h, _ in mcu_pins.values()}),
         part('P1', 'header', 'right-angle male 2.54 mm, one piece per XH', header_pins, 'to the XH panel; plastic over column B',
              body={f'B{r}' for r in range(1, ROWS + 1)}),
-        # lights: low-side BS170 (TO-92, D G S), 10k gate pull-down, 100R gate series
-        part('Q1', 'to92', 'BS170', {'D': ('H6', 'L1-'), 'G': ('H7', 'L1G'), 'S': ('H8', 'GND')}, 'flat face to the right'),
+        # lights: low-side IRLZ44N (logic-level, 1 A max per light), 10k gate pull-down, 220R gate series (gate charge peak
+        # under the pin's 40 mA). shortcut: holes below are the old TO-92 footprint (D G S); the TO-220 (G D S, laid flat)
+        # is placed in the perfboard redesign
+        part('Q1', 'to92', 'IRLZ44N', {'D': ('H6', 'L1-'), 'G': ('H7', 'L1G'), 'S': ('H8', 'GND')}, 'TO-220 placement: perfboard redesign'),
         part('R1', 'res', '10k', {'1': ('I7', 'L1G'), '2': ('I8', 'GND')}, 'gate pull-down, standing'),
-        part('R2', 'res', '100R', {'1': ('K7', 'L1G'), '2': ('M7', 'D6')}, 'gate series, standing'),
-        part('Q2', 'to92', 'BS170 (BC337-25 fits, ~0.16 A from a pin)', {'D': ('H9', 'L2D'), 'G': ('H10', 'L2G'), 'S': ('H11', 'GND')},
-             'flat face to the right; BC337 C B E in the same holes'),
+        part('R2', 'res', '220R', {'1': ('K7', 'L1G'), '2': ('M7', 'D6')}, 'gate series, standing'),
+        part('Q2', 'to92', 'IRLZ44N', {'D': ('H9', 'L2D'), 'G': ('H10', 'L2G'), 'S': ('H11', 'GND')},
+             'TO-220 placement: perfboard redesign'),
         part('R3', 'res', '10k', {'1': ('I10', 'L2G'), '2': ('I11', 'GND')}, 'gate pull-down, standing'),
-        part('R4', 'res', '100R (220R with a BC337)', {'1': ('K10', 'L2G'), '2': ('M10', 'D5')}, 'gate / base series, standing'),
+        part('R4', 'res', '220R', {'1': ('K10', 'L2G'), '2': ('M10', 'D5')}, 'gate series, standing'),
         part('R5', 'res', '1k', {'1': ('E12', 'FAN_PWM'), '2': ('G12', 'D3')}, 'fan PWM series, standing'),
         part('R15', 'res', '4.7k', {'1': ('E14', 'TACH'), '2': ('G14', 'D2')},
              'tach series protection, standing (D2 internal pull-up still reads the fan)'),
-        part('R10', 'res', 'R_IR (from the IR LED current)', {'1': ('E9', 'L2-'), '2': ('G9', 'L2D')},
-             'IR LED series resistor, at the board end, standing'),
+        part('R10', 'res', '0R wire link for a 12 V LED strip (R_IR for bare IR LEDs)', {'1': ('E9', 'L2-'), '2': ('G9', 'L2D')},
+             'light 2 series resistor, at the board end, standing'),
     ] + [p for k, r in NTC_ROWS for p in (
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{r + 1}', f'NTC{k}'), '2': (f'D{r + 2}', '5V')}, f'NTC{k} pull-up, standing'),
         part(f'C{k}', 'cap', '100n', {'1': (f'E{r + 1}', f'NTC{k}'), '2': (f'E{r}', 'GND')}, 'ceramic, 2.54 mm'),
@@ -90,7 +92,7 @@ BOARD = dict(
              f'A{4 - k} series protection, standing'))],
     # strip cuts (copper side): H (rows 16-27) and O (rows 16-30) split NTC block | Nano left row | Nano right row
     cuts=[f'H{r}' for r in range(16, 28)] + [f'O{r}' for r in range(16, 31)]
-         + ['F8', 'F9', 'F12', 'F14', 'L7', 'L10']  # F8: 12 V | GND of Q1; F9: R_IR; F12: R5; F14: R15; L7, L10: gates
+         + ['F8', 'F9', 'F12', 'F14', 'L7', 'L10']  # F8: 12 V | GND of Q1; F9: R10; F12: R5; F14: R15; L7, L10: gates
          + [f'J{r}' for r in range(24, 28)],  # 10k series resistors of A0-A3
     # insulated wire links on the component side: (hole, hole, net, colour); colours: hardware-rbd-extension plugin default convention
     links=[
