@@ -15,7 +15,7 @@
 <text x="520" y="762" font-size="11">fan tach</text>
 <line x1="640" y1="758" x2="664" y2="758" stroke="#8b4513" stroke-width="4" stroke-opacity="0.85"/>
 <text x="670" y="762" font-size="11">PWM and analog signals</text>
-<circle cx="46" cy="776" r="4" fill="#fff" stroke="#000"/><text x="56" y="780" font-size="11">part lead (component side)</text><circle cx="246" cy="776" r="4" fill="#999" stroke="#333"/><text x="256" y="780" font-size="11">lead seen from the copper side</text><rect x="470" y="770" width="20" height="12" fill="#c66" fill-opacity="0.3" stroke="#c66"/><text x="496" y="780" font-size="11">header plastic: keep column B free; column C free under the panel</text><rect x="900" y="770" width="20" height="12" fill="#888" fill-opacity="0.3" stroke="#888"/><text x="926" y="780" font-size="11">XH body</text><circle cx="1006" cy="776" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/><text x="1018" y="780" font-size="11">lid pin: keep free</text>
+<circle cx="46" cy="776" r="4" fill="#fff" stroke="#000"/><text x="56" y="780" font-size="11">part lead (component side)</text><circle cx="246" cy="776" r="4" fill="#999" stroke="#333"/><text x="256" y="780" font-size="11">lead seen from the copper side</text><rect x="470" y="770" width="20" height="12" fill="#c66" fill-opacity="0.3" stroke="#c66"/><text x="496" y="780" font-size="11">header plastic: keep column B free; column C free under the panel</text><rect x="900" y="770" width="20" height="12" fill="#888" fill-opacity="0.3" stroke="#888"/><text x="926" y="780" font-size="11">XH body</text><circle cx="1006" cy="776" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/><text x="1018" y="780" font-size="11">keep free: lid pin, Nano mounting hole</text>
 <text x="40" y="798" font-size="11">Net names: L1G / L2G gates of Q1 / Q2; L1- / L2- light "-" (switched); L2D drain of Q2 (after R10); FAN_PWM fan PWM after R5; TACH fan tach before R15; D2, D3, D5, D6 Nano pins; NTCk divider node; A0-A3 analog pins (after R11-R14).</text>
 <g transform="translate(0,88)">
 <rect x="29.0" y="29.0" width="88" height="572" fill="#f4ecd8" stroke="#999"/>
@@ -1334,9 +1334,6 @@
 <line x1="238" y1="326" x2="238" y2="458" stroke="#222" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="238" cy="326" r="3" fill="#222"/>
 <circle cx="238" cy="458" r="3" fill="#222"/>
-<line x1="436" y1="282" x2="260" y2="458" stroke="#222" stroke-width="3" stroke-opacity="0.85"/>
-<circle cx="436" cy="282" r="3" fill="#222"/>
-<circle cx="260" cy="458" r="3" fill="#222"/>
 <line x1="172" y1="458" x2="150" y2="348" stroke="#222" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="172" cy="458" r="3" fill="#222"/>
 <circle cx="150" cy="348" r="3" fill="#222"/>
@@ -1365,18 +1362,18 @@
 <line x1="216" y1="282" x2="172" y2="304" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
 <circle cx="216" cy="282" r="3" fill="#d22"/>
 <circle cx="172" cy="304" r="3" fill="#d22"/>
-<line x1="436" y1="260" x2="326" y2="392" stroke="#e6c000" stroke-width="3" stroke-opacity="0.85"/>
+<line x1="436" y1="260" x2="436" y2="392" stroke="#e6c000" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="436" cy="260" r="3" fill="#e6c000"/>
-<circle cx="326" cy="392" r="3" fill="#e6c000"/>
-<line x1="458" y1="238" x2="326" y2="436" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
+<circle cx="436" cy="392" r="3" fill="#e6c000"/>
+<line x1="458" y1="238" x2="458" y2="436" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="458" cy="238" r="3" fill="#8b4513"/>
-<circle cx="326" cy="436" r="3" fill="#8b4513"/>
-<line x1="480" y1="194" x2="370" y2="480" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
+<circle cx="458" cy="436" r="3" fill="#8b4513"/>
+<line x1="480" y1="194" x2="480" y2="480" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="480" cy="194" r="3" fill="#8b4513"/>
-<circle cx="370" cy="480" r="3" fill="#8b4513"/>
-<line x1="502" y1="172" x2="370" y2="546" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
+<circle cx="480" cy="480" r="3" fill="#8b4513"/>
+<line x1="502" y1="172" x2="502" y2="546" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="502" cy="172" r="3" fill="#8b4513"/>
-<circle cx="370" cy="546" r="3" fill="#8b4513"/>
+<circle cx="502" cy="546" r="3" fill="#8b4513"/>
 <line x1="216" y1="172" x2="150" y2="326" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
 <circle cx="216" cy="172" r="3" fill="#8b4513"/>
 <circle cx="150" cy="326" r="3" fill="#8b4513"/>
@@ -2373,8 +2370,6 @@
 <circle cx="304" cy="458" r="4" fill="#222" stroke="#333"/>
 <circle cx="304" cy="326" r="4" fill="#222" stroke="#333"/>
 <circle cx="304" cy="458" r="4" fill="#222" stroke="#333"/>
-<circle cx="106" cy="282" r="4" fill="#222" stroke="#333"/>
-<circle cx="282" cy="458" r="4" fill="#222" stroke="#333"/>
 <circle cx="370" cy="458" r="4" fill="#222" stroke="#333"/>
 <circle cx="392" cy="348" r="4" fill="#222" stroke="#333"/>
 <circle cx="392" cy="348" r="4" fill="#222" stroke="#333"/>
@@ -2392,13 +2387,13 @@
 <circle cx="326" cy="282" r="4" fill="#d22" stroke="#333"/>
 <circle cx="370" cy="304" r="4" fill="#d22" stroke="#333"/>
 <circle cx="106" cy="260" r="4" fill="#e6c000" stroke="#333"/>
-<circle cx="216" cy="392" r="4" fill="#e6c000" stroke="#333"/>
+<circle cx="106" cy="392" r="4" fill="#e6c000" stroke="#333"/>
 <circle cx="84" cy="238" r="4" fill="#8b4513" stroke="#333"/>
-<circle cx="216" cy="436" r="4" fill="#8b4513" stroke="#333"/>
+<circle cx="84" cy="436" r="4" fill="#8b4513" stroke="#333"/>
 <circle cx="62" cy="194" r="4" fill="#8b4513" stroke="#333"/>
-<circle cx="172" cy="480" r="4" fill="#8b4513" stroke="#333"/>
+<circle cx="62" cy="480" r="4" fill="#8b4513" stroke="#333"/>
 <circle cx="40" cy="172" r="4" fill="#8b4513" stroke="#333"/>
-<circle cx="172" cy="546" r="4" fill="#8b4513" stroke="#333"/>
+<circle cx="40" cy="546" r="4" fill="#8b4513" stroke="#333"/>
 <circle cx="326" cy="172" r="4" fill="#8b4513" stroke="#333"/>
 <circle cx="392" cy="326" r="4" fill="#8b4513" stroke="#333"/>
 <circle cx="326" cy="150" r="4" fill="#8b4513" stroke="#333"/>

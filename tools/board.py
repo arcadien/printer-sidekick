@@ -73,7 +73,7 @@ BOARD = dict(
         part('Q1', 'to92', 'BS170', {'D': ('H6', 'L1-'), 'G': ('H7', 'L1G'), 'S': ('H8', 'GND')}, 'flat face to the right'),
         part('R1', 'res', '10k', {'1': ('I7', 'L1G'), '2': ('I8', 'GND')}, 'gate pull-down, standing'),
         part('R2', 'res', '100R', {'1': ('K7', 'L1G'), '2': ('M7', 'D6')}, 'gate series, standing'),
-        part('Q2', 'to92', 'BS170 (or BC337-25 above 200 mA)', {'D': ('H9', 'L2D'), 'G': ('H10', 'L2G'), 'S': ('H11', 'GND')},
+        part('Q2', 'to92', 'BS170 (BC337-25 fits, ~0.16 A from a pin)', {'D': ('H9', 'L2D'), 'G': ('H10', 'L2G'), 'S': ('H11', 'GND')},
              'flat face to the right; BC337 C B E in the same holes'),
         part('R3', 'res', '10k', {'1': ('I10', 'L2G'), '2': ('I11', 'GND')}, 'gate pull-down, standing'),
         part('R4', 'res', '100R (220R with a BC337)', {'1': ('K10', 'L2G'), '2': ('M10', 'D5')}, 'gate / base series, standing'),
@@ -96,17 +96,18 @@ BOARD = dict(
     links=[
         ('E3', 'E5', '12V', 'red'), ('E5', 'E8', '12V', 'red'), ('E8', 'E13', '12V', 'red'),
         ('J1', 'J8', 'GND', 'black'), ('J8', 'J11', 'GND', 'black'), ('J17', 'J11', 'GND', 'black'),
-        ('S19', 'K11', 'GND', 'black'),
         ('G11', 'F16', 'GND', 'black'), ('F16', 'F19', 'GND', 'black'), ('F19', 'F22', 'GND', 'black'),
         ('F22', 'F25', 'GND', 'black'),
         ('G18', 'G21', '5V', 'red/white'), ('G21', 'G24', '5V', 'red/white'), ('G24', 'G27', '5V', 'red/white'),
         ('I19', 'G18', '5V', 'red/white'),
-        ('S20', 'N14', 'D2', 'yellow'), ('T21', 'N12', 'D3', 'brown'),
-        ('U23', 'P10', 'D5', 'brown'), ('V24', 'P7', 'D6', 'brown'),
+        # D2, D3, D5, D6: straight down beside the Nano, nested (no crossing), never under its right header
+        ('S20', 'S14', 'D2', 'yellow'), ('T21', 'T12', 'D3', 'brown'),
+        ('U23', 'U10', 'D5', 'brown'), ('V24', 'V7', 'D6', 'brown'),
         ('I24', 'F17', 'NTC1', 'brown'), ('I25', 'F20', 'NTC2', 'brown'), ('I26', 'F23', 'NTC3', 'brown'),
         ('I27', 'F26', 'NTC4', 'brown'),
     ],
-    # holes under the enclosure lid's hold-down pins (mechanicals/enclosure.scad): nothing may go there
+    # holes kept free: under the enclosure lid's hold-down pins (mechanicals/enclosure.scad), and under the Nano's
+    # mounting holes if they land on the grid (assumed L15 / R15, to check on the real board)
     keepout={'D1': 'lid pin', 'J30': 'lid pin', 'V1': 'lid pin', 'V30': 'lid pin',
              'L15': 'Nano mounting hole (optional standoff)', 'R15': 'Nano mounting hole (optional standoff)'},
 )
@@ -207,12 +208,25 @@ def check(b):
         sa, sc = at(a, f'link {a}-{c}'), at(c, f'link {a}-{c}')
         if sa and sc:
             union(sa, sc)
+    for pt in b['parts']:  # pins of one net on a module are joined on its own PCB (the Nano's two GND, two RST)
+        if pt['kind'] == 'mcu':
+            first = {}
+            for h, net in pt['pins'].values():
+                if net != 'NC' and seg.get(hole(h)):
+                    union(first.setdefault(net, seg[hole(h)]), seg[hole(h)])
     for pt in b['parts']:
         for h in pt['body']:
             if h in leads and not leads[h].startswith(pt['ref'] + '.'):
                 errs.append(f"{leads[h]}: hole {h} under the body of {pt['ref']}")
             if h in ends:
                 errs.append(f"wire end in hole {h} under the body of {pt['ref']}")
+    for a, c, _, _ in b['links']:  # a straight link must not run under a raised body (the Nano on its headers)
+        (x1, y1), (x2, y2) = hole(a), hole(c)
+        n = 4 * max(abs(x2 - x1), abs(y2 - y1))
+        path = {(round(x1 + (x2 - x1) * i / n), round(y1 + (y2 - y1) * i / n)) for i in range(1, n)}
+        for pt in b['parts']:
+            if pt['kind'] == 'mcu' and path & {hole(h) for h in pt['body'] | {h for h, _ in pt['pins'].values()}}:
+                errs.append(f"link {a}-{c} runs under {pt['ref']}")
     for h, why in b.get('keepout', {}).items():
         if h in leads or h in ends:
             errs.append(f'hole {h} is kept free ({why}) but holds {leads.get(h, "a wire end")}')
@@ -367,7 +381,7 @@ def panel(b, mirror):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
         x, y = xy(pins[0][0])
         out.append(f'<text x="{x + 6}" y="{y + 10}" font-size="9" font-weight="bold">{pt["ref"]}</text>')
-    for h in b.get('keepout', {}):  # lid pin positions
+    for h in b.get('keepout', {}):  # lid pins and Nano mounting holes
         x, y = xy(h)
         out.append(f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>')
     for a, c, net, col in b['links']:
@@ -395,7 +409,7 @@ def legend(x, y):
                f'<rect x="{x + 860}" y="{y - 6}" width="20" height="12" fill="#888" fill-opacity="0.3" stroke="#888"/>'
                f'<text x="{x + 886}" y="{y + 4}" font-size="11">XH body</text>'
                f'<circle cx="{x + 966}" cy="{y}" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>'
-               f'<text x="{x + 978}" y="{y + 4}" font-size="11">lid pin: keep free</text>')
+               f'<text x="{x + 978}" y="{y + 4}" font-size="11">keep free: lid pin, Nano mounting hole</text>')
     y += 18
     out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / L2G gates of Q1 / Q2; L1- / L2- light '
                f'"-" (switched); L2D drain of Q2 (after R10); FAN_PWM fan PWM after R5; TACH fan tach before R15; D2, D3, D5, D6 Nano pins; '
@@ -413,7 +427,8 @@ def write_links(path):
     for i, (a, c, net, col) in enumerate(BOARD['links'], 1):
         name = net
         colour = col.replace('/', ', band ')
-        rows.append(f'| L{i} | {a} | {c} | {name} | {colour} | {link_length(a, c):.0f} mm |')
+        # W, not L: "L15" would read as the column-L hole
+        rows.append(f'| W{i} | {a} | {c} | {name} | {colour} | {link_length(a, c):.0f} mm |')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(rows) + '\n')
 
@@ -454,16 +469,18 @@ def render(boards, path):
 
 
 def self_test():
-    """A bad board must be caught: a short, a split net, a shared hole."""
+    """A bad board must be caught: a short, a split net, a shared hole, a link under the MCU."""
     bad = dict(parts=[part('X1', 'res', '1k', {'1': ('A1', 'N1'), '2': ('C1', 'N2')}),
-                      part('X2', 'res', '1k', {'1': ('A1', 'N1'), '2': ('A3', 'N1')})],
-               cuts=[], links=[])
+                      part('X2', 'res', '1k', {'1': ('A1', 'N1'), '2': ('A3', 'N1')}),
+                      part('U9', 'mcu', 'mcu', {}, body={'B2'})],
+               cuts=[], links=[('A2', 'C2', 'N3', 'black')])
     use(dict(cols='ABC', rows=3))
     errs = check(bad)
     use(BOARD)
     assert any('short' in e for e in errs), errs
     assert any('split' in e for e in errs), errs
     assert any('already taken' in e for e in errs), errs
+    assert any('runs under U9' in e for e in errs), errs
 
 
 def main():

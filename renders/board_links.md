@@ -4,26 +4,25 @@ Insulated solid wire on the component side; length = distance between the holes 
 
 | # | From | To | Net | Colour | Cut length |
 |---|---|---|---|---|---|
-| L1 | E3 | E5 | 12V | red | 11 mm |
-| L2 | E5 | E8 | 12V | red | 14 mm |
-| L3 | E8 | E13 | 12V | red | 19 mm |
-| L4 | J1 | J8 | GND | black | 24 mm |
-| L5 | J8 | J11 | GND | black | 14 mm |
-| L6 | J17 | J11 | GND | black | 21 mm |
-| L7 | S19 | K11 | GND | black | 35 mm |
-| L8 | G11 | F16 | GND | black | 19 mm |
-| L9 | F16 | F19 | GND | black | 14 mm |
-| L10 | F19 | F22 | GND | black | 14 mm |
-| L11 | F22 | F25 | GND | black | 14 mm |
-| L12 | G18 | G21 | 5V | red, band white | 14 mm |
-| L13 | G21 | G24 | 5V | red, band white | 14 mm |
-| L14 | G24 | G27 | 5V | red, band white | 14 mm |
-| L15 | I19 | G18 | 5V | red, band white | 12 mm |
-| L16 | S20 | N14 | D2 | yellow | 26 mm |
-| L17 | T21 | N12 | D3 | brown | 33 mm |
-| L18 | U23 | P10 | D5 | brown | 41 mm |
-| L19 | V24 | P7 | D6 | brown | 52 mm |
-| L20 | I24 | F17 | NTC1 | brown | 25 mm |
-| L21 | I25 | F20 | NTC2 | brown | 21 mm |
-| L22 | I26 | F23 | NTC3 | brown | 17 mm |
-| L23 | I27 | F26 | NTC4 | brown | 14 mm |
+| W1 | E3 | E5 | 12V | red | 11 mm |
+| W2 | E5 | E8 | 12V | red | 14 mm |
+| W3 | E8 | E13 | 12V | red | 19 mm |
+| W4 | J1 | J8 | GND | black | 24 mm |
+| W5 | J8 | J11 | GND | black | 14 mm |
+| W6 | J17 | J11 | GND | black | 21 mm |
+| W7 | G11 | F16 | GND | black | 19 mm |
+| W8 | F16 | F19 | GND | black | 14 mm |
+| W9 | F19 | F22 | GND | black | 14 mm |
+| W10 | F22 | F25 | GND | black | 14 mm |
+| W11 | G18 | G21 | 5V | red, band white | 14 mm |
+| W12 | G21 | G24 | 5V | red, band white | 14 mm |
+| W13 | G24 | G27 | 5V | red, band white | 14 mm |
+| W14 | I19 | G18 | 5V | red, band white | 12 mm |
+| W15 | S20 | S14 | D2 | yellow | 21 mm |
+| W16 | T21 | T12 | D3 | brown | 29 mm |
+| W17 | U23 | U10 | D5 | brown | 39 mm |
+| W18 | V24 | V7 | D6 | brown | 49 mm |
+| W19 | I24 | F17 | NTC1 | brown | 25 mm |
+| W20 | I25 | F20 | NTC2 | brown | 21 mm |
+| W21 | I26 | F23 | NTC3 | brown | 17 mm |
+| W22 | I27 | F26 | NTC4 | brown | 14 mm |
