@@ -1,6 +1,6 @@
 # printer-sidekick
 
-Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Pro Mini (ATmega328P, 5 V / 16 MHz) flashed with Klipper, linked to the embedded Raspberry Pi 4 by a CH340 USB/serial breakout, driving the enclosure fan, two lights and several temperature sensors from a small stripboard; every outside connection is a JST-XH on a panel board at 90° ([`hardware/assembly.md`](hardware/assembly.md)).
+Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the embedded Raspberry Pi 4, driving the enclosure fan, two lights and several temperature sensors from a small stripboard; every outside connection is a JST-XH on a panel board at 90° ([`hardware/assembly.md`](hardware/assembly.md)).
 
 Status: **design notes only** (2026-11-28), nothing built or flashed yet. To revisit.
 
@@ -25,28 +25,28 @@ Status: **design notes only** (2026-11-28), nothing built or flashed yet. To rev
 |---|---|
 | Mainboard spare pins | No: both thermistor inputs used (hotend, bed), almost no free PWM pin on the Creality v1.1.5. |
 | Pi only (Klipper host MCU) | Works: DS18B20 on 1-wire (GPIO4) + Pi hardware PWM on GPIO12/13 (`dtoverlay=pwm-2chan`). No ADC, so no NTC. Needs 3.3 V logic-level MOSFETs (AO3400, IRLML2502). Pi already uses SPI touchscreen (`ads7846`, GPIO 7-11, 25) and CSI camera (ov5647). Kept as fallback. |
-| **Arduino Pro Mini as Klipper MCU** | **Chosen** (the Arduino on hand; same ATmega328P as a Nano): ADC for NTCs, 5 V gate drive, one USB cable through a CH340 breakout, self-contained board with JST-XH connectors. If it disconnects, Klipper shuts down (acceptable, even safer). |
+| **Arduino Nano type board as Klipper MCU** | **Chosen** (replaces the first Pro Mini + CH340 breakout plan: same ATmega328P, USB on board): ADC for NTCs, 5 V gate drive, one USB cable, self-contained board with JST-XH connectors. If it disconnects, Klipper shuts down (acceptable, even safer). |
 
 ## Pinout (ATmega328P)
 
 Klipper uses timer1 for its system clock on AVR, so **D9/D10 cannot do hardware PWM**. Available hardware PWM: D5/D6 (timer0), D3/D11 (timer2). Pins on the same timer share the PWM frequency.
 
-| Function | Pro Mini pin | Klipper name |
+| Function | Nano pin | Klipper name |
 |---|---|---|
 | Fan PWM | D3 | `PD3` |
 | Fan tach | D2 | `^PD2` |
-| Light 1 | D5 | `PD5` |
-| Light 2 | D6 | `PD6` |
-| Temperatures 1-4 (NTC 100k 3950) | A0-A3 | `PC0`-`PC3` |
+| Light 1 | D6 | `PD6` |
+| Light 2 | D5 | `PD5` |
+| Temperatures 1-4 (NTC 100k 3950) | A3-A0 | `PC3`-`PC0` |
 | Spare (I²C later) | A4, A5 | `PC4`, `PC5` |
 
-DS18B20 is not an option on the Pro Mini: Klipper supports it only through the Linux host MCU.
+DS18B20 is not an option on the Nano: Klipper supports it only through the Linux host MCU.
 
 ## Circuit
 
-- **12 V in**: JST-XH 3-pin (12 V on pin 3, so it cannot go into a 2-pin thermistor socket), 1 A inline blade fuse at the PSU (short LED strips and a fan: well under 1 A). 12 V ground tied to the Pro Mini GND.
-- **Link to the Pi**: Pi USB → CH340 breakout (jumper on 5 V) → Pro Mini 6-pin FTDI header (GND, CTS, VCC, TX, RX, DTR): plugs straight on if the breakout uses the FTDI pin order, otherwise wire breakout TX → Pro Mini RX and RX → TX. DTR resets the board through the Pro Mini's on-board 100 nF: Klipper restarts the MCU this way and avrdude uses it to flash.
-- **Pro Mini power**: 5 V from the breakout VCC only, nothing on RAW (12 V on RAW would heat the regulator for nothing).
+- **12 V in**: JST-XH 3-pin (12 V on pin 3, so it cannot go into a 2-pin thermistor socket), 1 A inline blade fuse at the PSU (short LED strips and a fan: well under 1 A). 12 V ground tied to the Nano GND.
+- **Link to the Pi**: Pi USB → the Nano's micro-USB (CH340G on board). DTR resets the ATmega through the on-board 100 nF: Klipper restarts the MCU this way and avrdude uses it to flash.
+- **Nano power**: 5 V from USB only, nothing on VIN (12 V on VIN would heat the regulator for nothing). Its CH340G is tied to the 5 V rail: the board stays USB-powered, as here.
 - **Each light**: JST-XH "+12 V / − switched", low-side N-MOSFET BS170 (TO-92, on hand; 500 mA is its 10 V-gate rating: keep it under ~0.2 A at a 5 V gate, ample for 10-15 cm LED strips; a BC337-25 fits the same holes for more current), 100 Ω gate series resistor, 10 kΩ gate pull-down (off at boot).
 - **4-wire fan**: JST-XH 4, re-crimped in the order GND, PWM, 12 V, tach (a forced 12 V plug then meets GND/12 V, or the 1 kΩ / 4.7 kΩ series resistors), 12 V permanent, PWM wire to D3 through 1 kΩ, tach to D2 through 4.7 kΩ (internal pull-up). Many 4-wire fans do not stop at 0 % PWM: add a MOSFET on the fan 12 V if a full stop is needed.
 - **Each NTC**: 5 V → 47 kΩ → node → NTC → GND (47 kΩ, not the usual hotend 4.7 kΩ: with a 100k NTC, 4.7 kΩ puts the node at 4.78 V at 25 °C, no resolution; 47 kΩ gives 3.4 V at 25 °C, 0.65 V at 100 °C), 100 nF node–GND against bed switching noise, 10 kΩ from the node to An (12 V on a node, from a worn Kapton or a wrong plug, then only pushes ~0.7 mA into the clamp diode), JST-XH 2 (the thermistors are already crimped).
@@ -57,11 +57,11 @@ DS18B20 is not an option on the Pro Mini: Klipper supports it only through the L
 
 ## Klipper config (draft)
 
-See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi's own Klipper checkout (`make menuconfig` → atmega328p, 16 MHz, serial at 250000 baud), otherwise Klipper refuses to start on version mismatch. Flash through the breakout: `avrdude -p atmega328p -c arduino -P /dev/ttyUSB0 -b 57600 -U flash:w:out/klipper.elf.hex:i` (`-b 115200` if the bootloader is Optiboot).
+See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi's own Klipper checkout (`make menuconfig` → atmega328p, 16 MHz, serial at 250000 baud), otherwise Klipper refuses to start on version mismatch. Flash over the Nano's USB: `avrdude -p atmega328p -c arduino -P /dev/ttyUSB0 -b 57600 -U flash:w:out/klipper.elf.hex:i` (`-b 115200` if the bootloader is Optiboot, the "new bootloader" Nanos).
 
 ## Open questions
 
 - IR LED current (BS170 up to ~0.2 A at a 5 V gate, else BC337-25) and fan model (does it accept ~31 kHz; Klipper's AVR hardware PWM gives 16 MHz / 510 ≈ 31.4 kHz at the shortest cycle, not 25 kHz).
-- Chip marking: confirm ATmega328P (an ATmega168 Pro Mini has too little flash for Klipper).
+- Chip marking: confirm ATmega328P (an ATmega168 has too little flash for Klipper) and the 16 MHz crystal.
 - Fan control source: enclosure temperature, MOSFET temperature, or max of both.
-- Next steps: measure the breakout and the panel position, print the enclosure prototype ([`hardware/assembly.md`](hardware/assembly.md)); a KiCad schematic later.
+- Next steps: measure the Nano height on its headers and the panel position, print the enclosure prototype ([`hardware/assembly.md`](hardware/assembly.md)); a KiCad schematic later.

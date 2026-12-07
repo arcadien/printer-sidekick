@@ -1,7 +1,7 @@
 # Assembly: sidekick board
 
 Two stripboards:
-- **main board**, 22 × 27 holes (55.9 × 68.6 mm), strips along the rows: Pro Mini, two BS170, resistors, capacitors;
+- **main board**, 22 × 30 holes (55.9 × 76.2 mm), strips along the rows: Nano, two BS170, resistors, capacitors;
 - **XH panel**, 26 × 4 holes (66.0 × 10.2 mm), strips across (vertical once standing): every outside connection is a
   JST-XH on its outer face, so nothing needs the box opened. It stands at 90° on the main board, between columns B
   and C, XH facing out; a right-angle header joins it to column A. Columns B (under the header plastic) and C (under
@@ -11,11 +11,14 @@ Hole plan of both boards: [`renders/board.svg`](../renders/board.svg) (the panel
 board, rows aligned; key under the drawing), link cut list: [`renders/board_links.md`](../renders/board_links.md).
 Both generated and checked by `python3 -I tools/board.py`: no short, no split net, no shared hole, nothing under a
 body (header plastic included), same net on both ends of each header pin. Columns `A..V` from the left of the
-component side, rows `1..27` from the bottom; the FTDI end of the Pro Mini is at the top edge.
+component side, rows `1..30` from the bottom; the Nano's micro-USB end is at the top edge.
 
-Before cutting anything, check the Pro Mini silkscreen against the plan: left row (column L, top → bottom) `TXO RXI
-RST GND 2 3 4 5 6 7 8 9`, right row (column R) `RAW GND RST VCC A3 A2 A1 A0 13 12 11 10`. A clone with another order
-needs the plan regenerated.
+The MCU is an Arduino Nano type board (ATmega328P + CH340G, micro-USB; 18.30 × 43.85 mm), component side up, USB
+at the top. Before cutting anything, check its silkscreen against the plan: left row (column L, top → bottom) `D13 3V3
+REF A0 A1 A2 A3 A4 A5 A6 A7 5V RST GND VIN`, right row (column R) `D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 GND RST RX0
+TX1`. A clone with another order needs the plan regenerated. Its CH340 and regulator are on the underside: the female
+headers keep them clear of the links. The mounting hole past each row's bottom pin sits over L15 / R15, kept free for
+an optional standoff.
 
 ## Safety
 
@@ -68,11 +71,10 @@ XH pitch is 2.50 mm on a 2.54 mm grid: fine up to 4 pins.
 
 | Ref | Qty | Part | Note |
 |---|---|---|---|
-| — | 1 | stripboard 22 × 27 holes | main board |
+| — | 1 | stripboard 22 × 30 holes | main board |
 | — | 1 | stripboard 26 × 4 holes | XH panel |
-| U1 | 1 | Arduino Pro Mini, ATmega328P, 5 V / 16 MHz | check the chip marking (an ATmega168 has too little flash) |
-| — | 2 | 12-pin female header, 2.54 mm | Pro Mini socket |
-| — | 1 | CH340 USB/serial breakout, jumper on 5 V, with DTR | plugs on the Pro Mini FTDI header; USB to the Pi |
+| U1 | 1 | Arduino Nano type, ATmega328P + CH340G, 5 V, micro-USB | check the chip marking and the crystal (16 MHz) |
+| — | 2 | 15-pin female header, 2.54 mm | Nano socket |
 | Q1, Q2 | 2 | BS170, TO-92 | pins D G S, flat face to the right. At 5 V gate, keep each under ~0.2 A (RDS(on) is specified at 10 V; TO-92 dissipation 350–830 mW). |
 | (Q2) | (1) | BC337-25, TO-92 | instead of Q2 if the IR LEDs draw more than 0.2 A: pins C B E in the same holes, 800 mA; then R4 = 220 Ω |
 | R1, R3 | 2 | 10 kΩ | gate pull-downs (lights off at boot) |
@@ -89,11 +91,11 @@ XH pitch is 2.50 mm on a 2.54 mm grid: fine up to 4 pins.
 | J4 | 1 | JST-XH 4-pin male, vertical (B4B-XH-A) | fan |
 | — | 1 + 2 + 1 | JST-XH female housings 3-, 2-, 4-pin, with crimp contacts | PSU cable, the two lights, the fan (the thermistors are already crimped) |
 | — | — | red / black and red / brown flexible wire, 0.25–0.5 mm² | PSU cable, light cables (lengths `MEASURE`) |
-| — | 1 | USB cable for the CH340, its connector type (micro, mini or C) to the Pi's USB-A | length `MEASURE` |
+| — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
 | — | — | heat-shrink: white (5 V link band), thin rings (J3 cable) | markings |
 | — | 1 | inline blade fuse holder + 1 A fuse | on the 12 V wire, at the PSU |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
-| — | 2 | M3 screws | enclosure floor |
+| — | 2 | M3 screws | enclosure mounting tabs |
 | — | — | insulated solid wire for the links | cut list: `renders/board_links.md` |
 
 The AKZ692 screw terminals ([drawing](../datasheets/Zeichnung_AKZ692_254_V.jpg)) are no longer used.
@@ -102,25 +104,25 @@ The AKZ692 screw terminals ([drawing](../datasheets/Zeichnung_AKZ692_254_V.jpg))
 
 Each step ends with its check; do not go on with a failed check.
 
-1. **Cuts**, main board (copper side, plan's right panel): H and O on rows 16–27, T on rows 20–23, plus F8, F9, F12,
-   F14, L7, L10. *Check:* no continuity across every cut (meter, both neighbours).
+1. **Cuts**, main board (copper side, plan's right panel): H on rows 16–27, O on rows 16–30, J on rows 24–27, plus
+   F8, F9, F12, F14, L7, L10. *Check:* no continuity across every cut (meter, both neighbours).
 2. **Links** (component side), cut list and colours in `renders/board_links.md` (default convention of the `hardware-rbd-extension` plugin: black
    GND, red 12 V, red with a white band 5 V, yellow tach, brown PWM and analog). Keep the four holes circled in blue
-   on the plan (D1, J27, V1, V27) free: the lid's pins rest there. Several pass under the Pro Mini:
-   solder them before its headers. *Check:* each link end reaches the strip the plan names (GND links all
+   on the plan (D1, J30, V1, V30) free: the lid's pins rest there; L15 and R15 too (Nano mounting holes). Several
+   pass under the Nano: solder them before its headers. *Check:* each link end reaches the strip the plan names (GND links all
    together, 12 V links all together).
 3. **Low parts**: resistors (standing), capacitors, BS170 (flat face to the right). *Check:* R6–R9 read 47 kΩ from
-   their NTC node to the 5 V strip; R11–R14 read 10 kΩ across each T cut.
-4. **Pro Mini female headers.** *Check:* no bridge between neighbouring pins.
+   their NTC node to the 5 V strip; R11–R14 read 10 kΩ across each J cut.
+4. **Nano female headers.** *Check:* no bridge between neighbouring pins.
 5. **Panel**: XH headers, then the header pieces (plastic on the outer face, long legs through the 1st row); solder
    the long legs on the panel's copper and trim them to 1 mm (they would hit the lid pin at D1). Then solder the short
    legs into column A of the main board, panel square to the board. *Check:* each XH pin reaches
    its main-board row (table above); free positions 4, 7, 10, 15, 18, 21, 24 reach nothing.
-6. **Before the Pro Mini goes in**, with the meter:
+6. **Before the Nano goes in**, with the meter:
    - 12 V to GND, 12 V to 5 V, 5 V to GND: open (with no thermistor plugged the 47 kΩ pull-ups end on an open node;
      about 37 kΩ from 5 V to GND with all four plugged);
-   - 12 V on no Pro Mini header hole;
-   - each XH thermistor pin 2 reaches its analog hole through 10 kΩ (J5 → A0, J6 → A1, J7 → A2, J8 → A3).
+   - 12 V on no Nano header hole;
+   - each XH thermistor pin 2 reaches its analog hole through 10 kΩ (J5 → A3, J6 → A2, J7 → A1, J8 → A0).
 7. **Cables**, printer unplugged from the wall while you work on the PSU terminals (Safety):
    - PSU cable: ring or spade terminals on the PSU's V+ / V−, fuse holder on +, near the PSU; XH-3 with + in pin 3,
      − in pin 1, pin 2 empty.
@@ -131,9 +133,8 @@ Each step ends with its check; do not go on with a failed check.
      4 tach** (old pin 1 → 1, old 4 → 2, old 2 → 3, old 3 → 4).
    - *Check*, PSU cover back on, mains on, nothing plugged into the board: +12 V between pins 3 and 1 of the PSU plug
      (meter + on pin 3); the fan plug's wires in the J4 order.
-8. **12 V alone** (no Pro Mini, no USB): *check* 12 V on J1 pin 3, J2 pin 1, J3 pin 1, J4 pin 3, nowhere else.
-9. **Pro Mini and breakout**: CH340 jumper on 5 V, breakout on the FTDI header (TX → RXI, RX ← TXO if its pin order
-   differs), Pro Mini in its headers. Plug the USB into the Pi, 12 V off. *Check:* `ls /dev/serial/by-id` shows the
+8. **12 V alone** (no Nano, no USB): *check* 12 V on J1 pin 3, J2 pin 1, J3 pin 1, J4 pin 3, nowhere else.
+9. **Nano**: in its headers, USB toward the top edge. Plug the USB into the Pi, 12 V off. *Check:* `ls /dev/serial/by-id` shows the
    CH340; 5 V on the 5 V strip.
 10. **Flash Klipper** (README, *Klipper config*), then set `serial:` in `klipper/sidekick.cfg`. *Check:* Klipper
    connects to `aux`.
@@ -151,14 +152,15 @@ All end in a JST-XH female housing at the box. Lengths are `MEASURE` until the b
 | IR LEDs + / − | J3 | 12V / L2- | red / brown, 1 ring at each end | soldered at the LEDs, XH-2 (+ pin 1) | MEASURE |
 | Fan | J4 | fan | its own cable | XH-4 re-crimped (1 GND, 2 PWM, 3 +12 V, 4 tach; step 7) | — |
 | Thermistors | J5–J8 | NTC | as supplied | XH-2 (already crimped) | — |
-| CH340 USB | Pi USB | USB | — | USB cable | MEASURE |
+| Nano micro-USB | Pi USB | USB | — | USB cable | MEASURE |
 
 A light's "−" is switched, not ground: it is brown, never black. The ring tells the IR cable from the LED strip's.
 
 ## Klipper
 
-Pins and settings: [`klipper/sidekick.cfg`](../klipper/sidekick.cfg). NTC1 = A0 = `PC0` (J5, MOSFET heatsink),
-NTC2 = A1 = `PC1` (J6, housing), NTC3 = A2 = `PC2` (J7, bed "−" terminal), NTC4 = A3 = `PC3` (J8, spare). The
+Pins and settings: [`klipper/sidekick.cfg`](../klipper/sidekick.cfg). NTC1 = A3 = `PC3` (J5, MOSFET heatsink),
+NTC2 = A2 = `PC2` (J6, housing), NTC3 = A1 = `PC1` (J7, bed "−" terminal), NTC4 = A0 = `PC0` (J8, spare); light 1 on
+D6 = `PD6`, light 2 on D5 = `PD5` (orders chosen so the links do not cross). The
 10 kΩ series resistors carry no current: no Klipper setting for them.
 
 ## Enclosure (prototype)
@@ -167,13 +169,13 @@ NTC2 = A1 = `PC1` (J6, housing), NTC3 = A2 = `PC2` (J7, bed "−" terminal), NTC
 Print file: [`enclosure.3mf`](enclosure.3mf) (base and lid side by side, lid upside down), regenerated with
 `openscad -D 'part="print"' -o hardware/enclosure.3mf hardware/enclosure.scad` (it echoes the outside size).
 
-- Outside 61.4 × 112.6 × 25.6 mm: the board, then the CH340 breakout past its top edge.
+- Outside 61.4 × 86.4 × 25.6 mm: the board, the Nano's USB end just past its top edge.
 - Left wall: one window along the XH row; plugs go in from outside, the box stays closed.
-- End wall: USB plug of the breakout (the lid's lip has a gap there). Two M3 holes in the floor, either side of the
-  breakout.
-- Board held at its corners: posts under (copper side 4 mm above the floor), lid pins on top (holes D1, J27, V1,
-  V27, kept free on the plan), relief under hole A1 for the J1 header leg.
+- End wall: the Nano's micro-USB plug (the lid's lip has a gap there). Two M3 tabs outside the right wall: screw the
+  base down before the board goes in.
+- Board held at its corners: posts under (copper side 4 mm above the floor), lid pins on top (holes D1, J30, V1,
+  V30, kept free on the plan), relief under hole A1 for the J1 header leg.
 - Lid: friction fit on a locating lip.
 
-`MEASURE` before printing: the breakout (`bo_len`, `bo_w`, `bo_bottom`, `usb_axis`, `usb_open`), the Pro Mini
-overhang (`promini_over`), the panel position once soldered (`panel_x`, `panel_z0`), the tallest part (`above`).
+`MEASURE` before printing: the Nano height on its headers (`nano_z`) and its USB axis (`usb_axis`), the plug
+overmold (`usb_open`), the panel position once soldered (`panel_x`, `panel_z0`), the tallest part (`above`).
