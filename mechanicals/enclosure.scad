@@ -1,7 +1,8 @@
 // printer-sidekick enclosure, prototype. Board plan: tools/board.py, hardware/assembly.md.
 // Print file: python3 -I tools/enclosure_3mf.py -> mechanicals/enclosure.3mf (base and lid as two objects).
 // Origin: centre of hole A1 on the main board's top face; x along the columns (A..V), y along the rows (1..30), z up.
-// part = "base" | "lid" (each in print orientation) | "print" (both, side by side: preview) | "assembly".
+// part = "base" | "lid" (each in print orientation) | "print" (both, side by side: preview) | "assembly"
+// | "open" (translucent base with the parts inside, lid beside it: preview).
 // The lid is flipped for printing with rotate([180, 0, 0]) (never mirror()).
 
 part = "assembly";
@@ -14,30 +15,30 @@ b0 = [-P / 2, -P / 2];                      // board corner
 wall = 2;
 floor_t = 2;
 standoff = 4;                               // copper side clearance (trimmed leads)
-above = 16;                                 // Nano top ~13 mm (USB, reset button); micro-USB plug axis ~11.5 mm
+above = 16;                                 // MEASURE. Nano top ~13 mm (USB, reset button); micro-USB plug axis ~11.5 mm
 
 // XH panel at 90 degrees, standing on the main board between columns B and C, XH facing out; right-angle header
 // with its plastic on the panel's outer face, legs down into column A. MEASURE on the real parts.
-panel_x = 3.0;                              // panel outer face (column A = 0, B = 2.54, C = 5.08)
+panel_x = 3.0;                              // MEASURE. panel outer face (column A = 0, B = 2.54, C = 5.08)
 xh_depth = 7;                               // XH body out of the panel face
 panel_t = 1.6;
 leg_out = 1.0;                              // header long legs trimmed to this past the panel's inner face
-panel_z0 = 1.2;                             // panel bottom edge above the main board top face
+panel_z0 = 1.2;                             // MEASURE. panel bottom edge above the main board top face
 xh_z = panel_z0 + P / 2 + 2 * P;            // XH pins in the panel's 3rd row
 xh_h = 5.75;                                // XH body across the pin line (vertical on the panel)
 xh_first = 1; xh_last = 26;                 // panel positions of the first and last XH pin
 cl = [0.5, 1.0, 1.5];                       // clearance beyond the board edge: left, right, y (J1 body overhangs 1.2 mm)
 
 // Nano type board (ATmega328P + CH340G) on 15-pin female headers, columns L and R, rows 16-30, micro-USB at the top
-// end on its upper face. Board 18.30 x 43.85 mm, USB 1.5 mm past it (parts-inventory, measured 2026-12-06).
+// end on its upper face. Board 18.30 x 43.85 mm, USB 1.5 mm past it (parts-inventory, Nano, measured 2026-12-06).
+// USB socket 7.65 x 5.9 x 2.8 mm: from the parts-inventory CH340G adapter entry (same socket assumed).
 nano = [18.3, 43.85, 1.6];
 nano_z = 8.5;                               // Nano PCB underside above the board top face (female header). MEASURE
 nano_y0 = 22 * 2.54 - nano[1] / 2;          // pins centred on row 23
 usb_out = 1.5;                              // micro-USB socket past the Nano edge
-usb_open = [12, 8];                         // plug overmold, not the socket
+usb_open = [12, 8];                         // plug overmold, not the socket. MEASURE
 usb_axis = 3.0;                             // socket axis above the Nano PCB underside (1.6 + 2.8 / 2). MEASURE
 usb_x = 14 * P;                             // centre between Nano columns L and R (column O)
-tab_out = 8;                                // M3 mounting tabs past the right wall
 
 function hx(c) = c * P;                     // column index, A = 0
 function hy(r) = (r - 1) * P;               // row number, 1 = bottom
@@ -72,11 +73,6 @@ module base() {
                     }
                 }
             }
-            // mounting tabs outside the right wall (M3), screwed down before the board goes in
-            for (y = [in0[1] + 12, in1[1] - 12]) translate([o1[0] - 1, y - 5, zb]) difference() {
-                cube([tab_out + 1, 10, floor_t]);
-                translate([5, 5, -1]) cylinder(d = 3.4, h = floor_t + 2, $fn = 24);
-            }
         }
         // XH window in the left wall: the plugs go in from outside, the box stays closed
         box([o0[0] - 1, in0[1]], [in0[0] + 1, hy(xh_last) + 4.2], xh_z - xh_h / 2 - 0.5, xh_z + xh_h / 2 + 0.5);
@@ -107,7 +103,7 @@ module lid_print() translate([0, 0, zb + H + 2]) rotate([180, 0, 0]) lid();
 
 module ghosts() {
     color("tan", 0.6) translate([b0[0], b0[1], -board[2]]) cube(board);
-    color("tan", 0.6) translate([panel_x, b0[1], panel_z0]) cube([panel_t, board[1] - P, 4 * P]);
+    color("tan", 0.6) translate([panel_x, b0[1], panel_z0]) cube([panel_t, 26 * P, 4 * P]);   // 26 positions
     for (c = [[hy(2), 9.9], [hy(25.5), 7.4]])   // J1 (XH-3) and J8 (XH-2), the panel ends
         color("white") translate([panel_x - xh_depth, c[0] - c[1] / 2, xh_z - xh_h / 2]) cube([xh_depth, c[1], xh_h]);
     // header long legs through the panel's 1st row, trimmed to leg_out past its inner face
@@ -121,8 +117,13 @@ echo(outside_mm = [o1[0] - o0[0], o1[1] - o0[1], H + 2]);
 
 if (part == "base") translate([0, 0, -zb]) base();
 else if (part == "lid") lid_print();
-else if (part == "print") {                 // lid right of the base and its tabs, same y range
+else if (part == "print") {                 // lid right of the base, same y range
     translate([0, 0, -zb]) base();
-    translate([o1[0] + tab_out - o0[0] + 5, o0[1] + o1[1], 0]) lid_print();
+    translate([o1[0] - o0[0] + 5, o0[1] + o1[1], 0]) lid_print();
+}
+else if (part == "open") {                  // translucent base with the parts inside, lid beside it, inner face up
+    color("steelblue", 0.35) base();
+    ghosts();
+    translate([o1[0] - o0[0] + 5, o0[1] + o1[1], zb]) color("lightgray") lid_print();
 }
 else { base(); lid(); ghosts(); }
