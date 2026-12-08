@@ -22,6 +22,9 @@
    `SET_FAN_SPEED FAN=<fan> SPEED=` 0, 0.25, 0.5, 1.
 3. 4-wire fan on fan 1 at 1, 2-wire fan on fan 2: set fan 2 to 0, then 1, and watch fan 1.
 4. 0.5 A load on each output in turn, at 1 for 10 min; read the current; then 0.
+5. 4-wire fan on each output in turn, 4-wire variant: `SET_FAN_SPEED` 1, then 0; watch and listen to the fan for
+   1 min; then 12 V on with Klipper stopped (Nano powered, pins undriven), watch it again. With the fan at 0, pin 1
+   to pin 2 reads close to 0 V (no supply through the PWM wire).
 
 ## Pass criteria
 
@@ -30,6 +33,8 @@
 - Fan type changed in the config only, no hardware change.
 - Outputs independent: setting one leaves the other unchanged.
 - 0.5 A carried 10 min per output; the output still switches off at 0.
+- Step 5: the 4-wire fan at 0 (control wire held low by the BS170) and with the pins undriven stays fully still: no
+  turning, no twitch, no hum.
 
 ## Results
 
