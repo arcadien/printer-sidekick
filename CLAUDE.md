@@ -18,5 +18,8 @@ state of the current session: `status.md` (read it first when resuming).
 - Wire colours: plugin defaults (red/black 12 V pairs, red/brown light cables: a light's "-" is switched, brown, never
   black; yellow D2 tach, brown other signals).
 - Unknown dimensions are tagged `MEASURE` in the scad and written as open in the docs, never as facts.
-- No git hooks. Commit prefixes in use: `feat(<area>):`, `fix(<area>):`, `docs:`. One commit per area; push to `main`
-  after asking.
+- Requirement-based development (`/rbd`, `.rbd/config.yml`, `requirements/`): every change comes from a requirement
+  ID (`FUNC-LIGHT-001`, levels: subsystem). Commits `req|test|feat|tech|perf|ui|conf|plat|arch(<ID>):`, `plan:` for
+  workflow files, `docs:` for docs. Checks are manual bench sheets in `tests/bench/<ID>.md`. Lint gate:
+  `uvx ruff check tools && python3 -I tools/board.py`. Commits before `6b4274f` used `feat(<area>):` / `fix(<area>):`.
+  No git hooks. Push to `main` after asking.
