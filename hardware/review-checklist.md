@@ -22,7 +22,7 @@ comments of `mechanicals/enclosure.scad`.
 - Pad-per-hole boards: connections are bare buses (MB# main, PB# panel), insulated links (PL#, panel only)
   and inter-board wires (W#) as in `renders/board_links.md`; no doc mentions strip cuts, header pieces or a
   board-to-panel header.
-- No link runs under a raised body (Nano: columns E–T, rows 8–14; TO-220; panel connectors, fuse holder): `board.py` checks it. The Nano sits
+- No link runs under a raised body (Nano: columns E–T, rows 8–14; TO-220; resettable fuse F1; the panel connectors stand on the outer face): `board.py` checks it. The Nano sits
   on rows 8 and 14, columns F–T; nothing on the component side under its body. The build order solders the Nano
   female headers before the main buses and W# ends (onto the joints, copper side), the main-board wire ends before
   the board goes into the box, the panel's before it stands in its rails; the Nano is plugged in last.
