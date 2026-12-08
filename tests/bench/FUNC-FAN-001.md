@@ -1,0 +1,36 @@
+<!-- @req FUNC-FAN-001 -->
+# Bench — FUNC-FAN-001 fan outputs
+
+**Requirement:** [FUNC-FAN-001](../../requirements/functional.md#func-fan-001)
+
+## Equipment
+
+- Bench PSU 12 V, multimeter (ammeter in the fan line)
+- 12 V fans: 2-wire, 3-wire, 4-wire; a load drawing 0.5 A at 12 V (fan, or 24 Ω ≥ 6 W resistor)
+
+## Setup
+
+1. Two `[fan_generic]`, one per output. 4-wire: `pin` = control-wire pin, `enable_pin` = supply switch.
+   2/3-wire: `pin` = supply switch. Pins from the board (provisional in docs/architecture.md).
+
+## Steps
+
+1. 12 V on, no fan: on each connector, pin 1 to pin 2 reads 12 V when the output is at 100 %; pins 3 and 4 go to the
+   tach and control-wire pins (continuity to the Nano).
+2. For each output and each fan type (config change only, `FIRMWARE_RESTART`):
+   `SET_FAN_SPEED FAN=<fan> SPEED=` 0, 0.25, 0.5, 1.
+3. 4-wire fan on fan 1 at 1, 2-wire fan on fan 2: set fan 2 to 0, then 1, and watch fan 1.
+4. 0.5 A load on each output in turn, at 1 for 10 min; read the current; then 0.
+
+## Pass criteria
+
+- Pinout GND, 12 V, speed signal, PWM control on pins 1-4; 2- and 3-wire plugs fit the first pins.
+- Each output, each fan type: 0 stops the fan, speed rises with the setting, 1 = full speed.
+- Fan type changed in the config only, no hardware change.
+- Outputs independent: setting one leaves the other unchanged.
+- 0.5 A carried 10 min per output; the output still switches off at 0.
+
+## Results
+
+| Date | Release (tag / commit) | measurements | Pass | By | Notes |
+|------|------------------------|--------------|------|----|-------|
