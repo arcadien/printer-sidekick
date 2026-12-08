@@ -101,7 +101,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
 | Q5, Q6 | 2 | BS170, N-MOSFET, TO-92, 60 V (old stock) | fan control wires, open drain; pins D G S (check the datasheet) |
 | J1 | 1 | screw terminal 2-pole, 5.08 mm pitch, PCB | 12 V in; size `MEASURE`; its pins must enter the 1.0 mm holes (5.08 mm terminals often have 1.1–1.3 mm pins: if not, drill its two holes to 1.3 mm) |
-| J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053 style, keyed) | fans; size `MEASURE` |
+| J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053-1000, KK 254 with friction lock) | fans; size `MEASURE` |
 | J4–J7 | 4 | JST-XH 2-pin male, vertical (B2B-XH-A) | light, thermistors |
 | R1, R3, R16 | 3 | 10 kΩ | gate pull-downs (outputs off at boot) |
 | R2, R4, R17 | 3 | 220 Ω | gate series (gate-charge peak under the pin's 40 mA) |
