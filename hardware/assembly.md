@@ -2,11 +2,13 @@
 
 Two double-sided pad-per-hole perfboards (2.54 mm pitch, plated through), joined by ten insulated wires:
 - **main board**, 20 × 14 holes (60 × 40 mm), flat on four corner posts: Nano, the two light MOSFETs, gate and fan
-  resistors. Columns `A..T` from the left of the component side, rows `1..14` from the front edge (the panel side).
+  resistors. Columns `A..T` from the left of the component side, rows `1..14` from the front edge (the panel side);
+  believed to match its silkscreen, to confirm on the board.
 - **XH panel**, 28 × 6 holes (80 × 20 mm), standing on the box floor between two rails, against the front wall: J1–J8
   on its outer face, out through a window in the wall, so nothing needs the box opened; the NTC front end and R10 on
-  its inner face. Drawn unfolded: columns `A..F` from its bottom edge (on the floor) to its top edge, rows `1..28` =
-  positions, position 1 at the right end seen from the front.
+  its inner face. Hole name = `<position><row>`: positions `A..Z, AA, AB` along the long edge (the printed letters, A
+  at the J1 end = right end seen from the front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (our
+  convention, numbers not printed; the printed face is to confirm on the board). Example: J1 pin 1 is hole B2.
 
 No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) soldered on each pad it crosses
 (copper side of the main board, inner face of the panel), an insulated link (three 5 V links on the panel, none on
@@ -43,25 +45,26 @@ under it (columns E–T, rows 8–14).
 
 ## XH panel
 
-JST-XH vertical male headers on the outer face, pins in panel column B; their bodies cover columns A–C, so the
-inner-face parts sit in columns D–F only. One free position between connectors (an XH body is about 3 holes wide
+JST-XH vertical male headers on the outer face, pins in panel row 2; their bodies cover rows 1–3, so the
+inner-face parts sit in rows 4–6 only. One free position between connectors (an XH body is about 3 holes wide
 per 2 pins). XH pitch is 2.50 mm on a 2.54 mm grid: fine up to 4 pins.
 
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
-| J1 | 2–4 | GND, (unused), 12V | 12 V in, XH-3 for keying |
-| J2 | 6–7 | 12V, L1- | light 1 (12 V LED strip, 1 A max) |
-| J3 | 9–10 | 12V, L2- | light 2 (1 A max; series resistor R10 on the panel: 0 Ω link for a 12 V LED strip) |
-| J4 | 12–15 | GND, FAN_PWM, 12V, TACH | fan, re-crimped to XH-4 in this order (not the PC fan order, see step 10) |
-| J5 | 17–18 | GND, NTC1 | MOSFET heatsink |
-| J6 | 20–21 | GND, NTC2 | housing |
-| J7 | 23–24 | GND, NTC3 | bed "−" terminal |
-| J8 | 26–27 | GND, NTC4 | spare |
+| J1 | B–D | GND, (unused), 12V | 12 V in, XH-3 for keying |
+| J2 | F–G | 12V, L1- | light 1 (12 V LED strip, 1 A max) |
+| J3 | I–J | 12V, L2- | light 2 (1 A max; series resistor R10 on the panel: 0 Ω link for a 12 V LED strip) |
+| J4 | L–O | GND, FAN_PWM, 12V, TACH | fan, re-crimped to XH-4 in this order (not the PC fan order, see step 10) |
+| J5 | Q–R | GND, NTC1 | MOSFET heatsink |
+| J6 | T–U | GND, NTC2 | housing |
+| J7 | W–X | GND, NTC3 | bed "−" terminal |
+| J8 | Z–AA | GND, NTC4 | spare |
 
-NTC channel k (J5–J8, GND at position g = 17, 20, 23, 26), panel holes: node bus B(g+1)–F(g+1); Ck 100 nF in
-holes E(g+1)–E(g), to the GND bus A(g)–E(g); 47 kΩ pull-up in holes D(g+1)–D(g+2), to the 5 V bus C(g+2)–E(g+2);
-10 kΩ in holes F(g+1)–F(g+2), whose F(g+2) end takes the analog wire. The four 5 V buses are joined by the
-insulated links PL1–PL3 (panel holes C19–C22–C25–C28); W6 brings 5 V in at panel hole E19.
+NTC channels J5–J8: GND at position Q, T, W, Z, node at the next position (R, U, X, AA), 5 V at the one after
+(S, V, Y, AB). Panel holes for J5 (J6–J8 the same, three positions further each): node bus R2–R6; Ck 100 nF in holes
+R5–Q5, to the GND bus Q1–Q5; 47 kΩ pull-up in holes R4–S4, to the 5 V bus S3–S5; 10 kΩ in holes R6–S6, whose S6 end
+takes the analog wire. The four 5 V buses are joined by the insulated links PL1–PL3 (panel holes S3–V3–Y3–AB3); W6
+brings 5 V in at panel hole S5.
 
 ## Kept-free holes
 
@@ -94,7 +97,7 @@ bus across them. The panel has none: three slotted blocks of the lid capture its
 | — | — | insulated solid wire, red | 5 V links PL1–PL3 on the panel |
 | — | — | red / black flexible wire, 0.5 mm²; red / brown flexible wire, 0.25–0.5 mm² | PSU cable (up to ~2.5 A); light cables, 1 A max (lengths `MEASURE`) |
 | — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
-| — | — | heat-shrink: white (5 V band), thin rings (J3 cable) | markings |
+| — | — | heat-shrink: white (5 V band), thin rings (J3 cable); label tape or heat-shrink flags W2, W3, W4, W7–W10 | markings |
 | — | 1 | inline blade fuse holder + 3 A fuse | on the 12 V wire, at the PSU |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
 | — | 3 + 1 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7, J8 spare (on hand) |
@@ -111,8 +114,9 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
 
 1. **Main board, resistors** (standing, component side): R1 in holes R2–R1, R3 in holes L2–L1; R2 in holes N7–N6,
    R4 in holes M7–M6, R5 in holes K7–K6, R15 in holes J7–J6, for these four the body on the row-6 hole and the bent
-   lead on row 7 (the Nano PCB overhangs row 8 by ~1.5 mm). Keep holes A1, A14 and T6 free. *Check:* each reads its
-   value (10 kΩ, 220 Ω, 1 kΩ, 4.7 kΩ).
+   lead on row 7 (the Nano PCB overhangs row 8 by ~1.5 mm: their clearance under it depends on the Nano height on its
+   headers, `nano_z`, not measured yet; check it with the Nano on its headers before soldering these four). Keep
+   holes A1, A14 and T6 free. *Check:* each reads its value (10 kΩ, 220 Ω, 1 kΩ, 4.7 kΩ).
 2. **Q1, Q2** standing, leads ~2 mm above the board, tab (drain) toward the back (row 5): Q2 G D S in holes M4 N4 O4,
    Q1 in holes R4 S4 T4. *Check:* gate to source open; drain to source open with the meter + on the drain, a diode
    drop (~0.5 V in diode mode) with + on the source (body diode).
@@ -120,24 +124,25 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    *Check:* no continuity between neighbouring pins.
 4. **Main buses MB1–MB9** on the copper side (paths and lengths in `renders/board_links.md`), soldered on every pad
    they cross, onto the existing joints at the leads and header pins. *Check:* continuity along each bus; continuity
-   between all GND holes (I8, L1, R1, N1, O4, T4); 10 kΩ L2G–GND and L1G–GND (the pull-downs, not a short); no
-   continuity between neighbouring buses.
+   between all GND holes (I8, L1, R1, N1, O4, T4); 10 kΩ from hole M6 to L1 (R3) and from N6 to R1 (R1): the
+   pull-downs, not a short; no continuity between neighbouring buses.
 5. **Main-board ends of W1–W10**, on the copper side, onto the joints of their pads, cut to the lengths of
-   `renders/board_links.md`, colours as in the list; flag the seven brown wires with their W number. These joints
-   sit under the board once it is in the box: make them now. *Check:* continuity from each wire end to its hole (W1
-   hole N1 GND, W2 hole S4 Q1 drain, W3 hole N4 Q2 drain, W4 hole K6, W5 hole J6, W6 hole I14 5V, W7–W10 holes
-   N14–Q14).
-6. **Panel, XH headers** on the outer face, pins in column B (table above), soldered on the inner face. *Check:* no
+   `renders/board_links.md`, colours as in the list; flag the seven brown wires (W2, W3, W4, W7–W10) with their W
+   number at both ends. These joints sit under the board once it is in the box: make them now. *Check:* continuity
+   from each wire end to its hole (W1 hole N1 GND, W2 hole S4 Q1 drain, W3 hole N4 Q2 drain, W4 hole K6, W5 hole J6,
+   W6 hole I14 5V, W7–W10 holes N14–Q14).
+6. **Panel, XH headers** on the outer face, pins in row 2 (table above), soldered on the inner face. *Check:* no
    continuity between neighbouring pins.
-7. **Panel, inner-face parts** (standing, columns D–F only): R6–R9, C1–C4, R11–R14 (NTC section above), R10 in panel
-   holes D10–E10; trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the front wall, `panel_gap`,
+7. **Panel, inner-face parts** (standing, rows 4–6 only): R6–R9, C1–C4, R11–R14 (NTC section above), R10 in panel
+   holes J4–J5; trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the front wall, `panel_gap`,
    `MEASURE`). Then **buses PB1–PB19** (inner face) and the **5 V links PL1–PL3** (red with white bands, insulated:
-   they cross the GND and node buses). Then the **panel ends of W1–W10** on the inner face (panel holes A5, B7, E10,
-   B13, B15, E19, F19, F22, F25, F28), before the panel stands in its rails. *Check:* continuity between panel holes
-   B4, B6, B9, B14 (12V); continuity between panel holes B2, B12, B17, B20, B23, B26 (GND); no continuity 12V to GND;
-   each thermistor pin 2 reads 47 kΩ to panel hole C19 and 10 kΩ to its panel hole F(g+2); continuity J2 pin 2 to
-   main hole S4, J3 pin 2 to main hole N4 (through R10, 0 Ω), J4 pin 2 to R5, J4 pin 4 to R15, J1 pin 1 to main
-   hole I8.
+   they cross the GND and node buses). Then the **panel ends of W1–W10** on the inner face (panel holes E1, G2, J5,
+   M2, O2, S5, S6, V6, Y6, AB6), before the panel stands in its rails. *Check:* each brown wire's W flag matches its
+   panel hole (W2 G2, W3 J5, W4 M2, W7 S6, W8 V6, W9 Y6, W10 AB6); continuity between panel holes D2, F2, I2, N2
+   (12V); continuity between panel holes B2, L2, Q2, T2, W2, Z2 (GND); no continuity 12V to GND; each thermistor
+   pin 2 reads 47 kΩ to panel hole S3 and 10 kΩ to its panel hole S6, V6, Y6, AB6; continuity J2 pin 2 to main hole
+   S4, J3 pin 2 to main hole N4 (through R10, 0 Ω), J4 pin 2 to main hole K6 (R5's lead), J4 pin 4 to main hole J6
+   (R15's lead), J1 pin 1 to main hole I8.
 8. **Before the Nano goes in**, with the meter on the header sockets:
    - 12 V to GND, 12 V to 5 V, 5 V to GND: no continuity (with no thermistor plugged the 47 kΩ pull-ups end on an
      open node; about 37 kΩ from 5 V to GND with all four plugged);
@@ -159,7 +164,7 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
 11. **12 V alone** (no Nano, no USB): plug the PSU cable into J1, then mains on. *Check:* 12 V on J1 pin 3, J2 pin 1,
     J3 pin 1, J4 pin 3, nowhere else.
 12. **Nano**: in its headers, USB toward the right wall. Plug the USB into the Pi, 12 V off. *Check:* `ls
-    /dev/serial/by-id` shows the CH340; 5 V on the panel's 5 V buses (C19).
+    /dev/serial/by-id` shows the CH340; 5 V on the panel's 5 V buses (hole S3).
 13. **Flash Klipper** (README, *Klipper config*), then set `serial:` in `klipper/sidekick.cfg`. *Check:* Klipper
     connects to `aux`.
 14. **Channels**: 12 V off, plug the thermistors (J5–J7), the lights (J2, J3) and the fan (J4), then 12 V on.
@@ -209,7 +214,7 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 Open: the Nano's mounting holes, whether they land on the main-board grid (no keep-out for them in `board.py`
 yet).
 
-`MEASURE` before printing: the main board's grid centring on the board, the tallest part (`above`, IRLZ44N
-standing), the XH body height (`xh_h`), the gap from the panel's outer face to the front wall (`panel_gap`), the
-Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the USB axis (`usb_axis`), the TO-220 size
-(`to220`).
+`MEASURE` before printing: the main board's grid centring on the board (`main0`), the panel's (`px0`, `pz0`), the
+tallest part (`above`, IRLZ44N standing), the XH body height (`xh_h`), the gap from the panel's outer face to the
+front wall (`panel_gap`), the Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the USB axis
+(`usb_axis`), the TO-220 size (`to220`).

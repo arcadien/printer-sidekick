@@ -1,6 +1,6 @@
 # Status (2026-12-08)
 
-Hand-over note for the next session. Last pushed commit: `9da0afc` (CLAUDE.md).
+Hand-over note for the next session. Last pushed commit: `870c213`; the doc review fixes below are committed after it.
 
 ## Working tree
 
@@ -15,9 +15,7 @@ Hand-over note for the next session. Last pushed commit: `9da0afc` (CLAUDE.md).
   - Datasheet: RDS(on) <= 25 mΩ at VGS 5.0 V (35 mΩ at 4 V), VGS(th) 1-2 V, Qg 48 nC, Qgd 25 nC.
   - Pins G D S, tab = drain. Body 10.5 mm wide (user measured), 15.2 mm long, 4.7 mm thick.
   - At 1 A: 25 mW, no heatsink.
-  - Laid flat (it is too tall standing: > 16 mm under the lid), ~5 x 7 holes.
-  - The pads under the tab must stay free (keep-out in `board.py`), plus Kapton under the tab or the body raised
-    1-2 mm.
+  - Standing (the box is >= 24 mm tall anyway because of the panel); standing height still `MEASURE`.
   - Driven straight from the pin, 10k gate pull-down kept.
   - **R2 / R4: 100 Ω -> 220 Ω.** Gate charge peak current: 100 Ω gives ~50 mA, above the ATmega's 40 mA max.
   - **Light PWM `cycle_time: 0.001`**: Klipper's phase-correct AVR PWM gives ~3.9 kHz (prescaler 8), loss ~60 mW.
@@ -55,7 +53,12 @@ The current 22 x 30 plan does not fit either. Proposed split:
 - **Workflow:** run it with `/hardware-rbd-extension:hw-change` (sources -> renders -> docs -> doc-reviewer loop ->
   commits by area). The project checklist is `hardware/review-checklist.md`.
 
-## Doc review 2026-12-08 (`/hw-review`, scope all): 13 findings, none processed yet
+## Doc review 2026-12-08 (`/hw-review`, scope all): 13 findings, ALL FIXED 2026-12-08
+
+Fixed via the hw-change workflow (1 reviewer round + fixes). Also: to220 dims set to the datasheet maximums
+10.54 x 4.69 x 15.24; panel buses were drawn mirrored on the inner-face view (fixed); Q1/Q2 refs moved off the wire
+ends. Still to confirm on the real boards: panel row numbering and printed face, main-board silkscreen naming.
+The notes below are kept for reference.
 
 **Panel silkscreen (user, 2026-12-08):** the 80 x 20 perfboard has its LETTERS along the LONG edge: A..Z, AA, AB =
 the 28 positions, A at the J1 end (= current position 1, AB = position 28). Numbers 1-6 run across the short edge.
@@ -86,7 +89,14 @@ the 28 positions, A at the J1 end (= current position 1, AB = position 28). Numb
 12. nit: `assembly.md` step 7: "J4 pin 2 to R5": name the lead (main K6 / J6).
 13. nit: `board_links.md` units "mm2" -> "mm²", "0.14-0.25" -> en dash (`board.py` `WIRES`).
 
-Next: answer the questions, then per finding choose fix / accepted / false positive (accepted -> project checklist
+**Answers (user, 2026-12-08, boards not at hand: confirm later):**
+- Panel 80 x 20: only letters A..AB are printed, no numbers. Our own convention: 1 = floor edge (doc col A),
+  6 = top edge; XH pins on row 2. Hole name = `<letter(pos)><row>`, e.g. doc B4 -> D2.
+- Panel printed face: to confirm.
+- Main 60 x 40: as assumed (letters A..T along the 20 side, numbers 1..14 along the 14 side, A1 corner = front-left,
+  panel side; the letter line runs along row 1). To confirm on the board.
+
+Next: per finding choose fix / accepted / false positive (accepted -> project checklist
 `hardware/review-checklist.md`), fixes via `/hardware-rbd-extension:hw-change`.
 
 ## Still open (questions for the user, 2026-12-08)

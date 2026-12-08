@@ -66,4 +66,4 @@ See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi'
 - Nano mounting holes: do they land on the main-board grid? (no keep-out for them in `tools/board.py` yet)
 - Chip marking: confirm ATmega328P (an ATmega168 has too little flash for Klipper) and the 16 MHz crystal.
 - Fan control source: enclosure temperature, MOSFET temperature, or max of both.
-- Next steps: measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (main board grid centring, `above`, `xh_h`, `panel_gap`, `nano_z`, `usb_open`, `usb_axis`, `to220`), print the enclosure prototype ([`hardware/assembly.md`](hardware/assembly.md)); a KiCad schematic later.
+- Next steps: measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (main board and panel grid centring `main0`, `px0`, `pz0`, `above`, `xh_h`, `panel_gap`, `nano_z`, `usb_open`, `usb_axis`, `to220`), print the enclosure prototype ([`hardware/assembly.md`](hardware/assembly.md)); a KiCad schematic later.
