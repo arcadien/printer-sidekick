@@ -1,10 +1,10 @@
 """Hole-by-hole plan of the printer-sidekick boards: data, checks, SVG, wire list.
 
 Two double-sided pad-per-hole perfboards (plated through, 2.54 mm pitch):
-- main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the light and fan MOSFETs, gate and PWM resistors, tach diodes;
+- main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the light and fan MOSFETs, gate resistors, tach diodes;
 - panel, 28 x 6 holes on an 80 x 20 mm board, standing against the front wall, connectors out through windows: the
   12 V screw terminal, the fan headers, the light and NTC JST-XH (outer face); the resettable fuse, the
-  reverse-polarity switch and the NTC front end (inner face).
+  reverse-polarity switch, the fan control-wire BS170 and the NTC front end (inner face).
 Nothing is joined by copper: every connection is a bare tinned bus wire soldered along a row of pads (BUS), an
 insulated link (LINK) or one of the insulated wires between the boards (WIRES).
 Main board: columns A..T from the left of the component side, rows 1..14 from the front (panel) edge, A1 = front-left
@@ -88,14 +88,12 @@ BOARD = {
         to220('Q3', ('R4', 'F2G'), ('S4', 'FAN2-'), ('T4', 'GND'), area('Q', 'T', 3, 5, MAIN_COLS)),
         # rows 6-7, standing: body on the row-6 hole, bent lead on row 7 (the Nano PCB overhangs row 8)
         part('R4', 'res', '220R', {'1': ('J7', 'D2'), '2': ('J6', 'F1G')}, 'fan 1 gate series, standing'),
-        part('R5', 'res', '1k', {'1': ('K7', 'D3'), '2': ('K6', 'FAN1_PWM')}, 'fan 1 control-wire series, standing'),
         # tach diodes (CR, not D: D2.. name Nano pins): anode on the pin (internal pull-up), cathode on the fan tach
         # wire; block the wire rising toward 12 V while the fan's ground is switched off
         part('CR1', 'diode', '1N4148', {'A': ('L7', 'D4'), 'K': ('L6', 'TACH1')}, 'fan 1 tach, standing, band on L6'),
         part('R2', 'res', '220R', {'1': ('M7', 'D5'), '2': ('M6', 'L1G')}, 'light gate series, standing'),
         part('CR2', 'diode', '1N4148', {'A': ('P7', 'D8'), 'K': ('P6', 'TACH2')}, 'fan 2 tach, standing, band on P6'),
         part('R17', 'res', '220R', {'1': ('R7', 'D10'), '2': ('R6', 'F2G')}, 'fan 2 gate series, standing'),
-        part('R18', 'res', '1k', {'1': ('S7', 'D11'), '2': ('S6', 'FAN2_PWM')}, 'fan 2 control-wire series, standing'),
         # gate pull-downs, row 2 -> GND bus on row 1
         part('R3', 'res', '10k', {'1': ('J2', 'F1G'), '2': ('J1', 'GND')}, 'fan 1 gate pull-down, standing'),
         part('R1', 'res', '10k', {'1': ('M2', 'L1G'), '2': ('M1', 'GND')}, 'light gate pull-down, standing'),
@@ -103,8 +101,8 @@ BOARD = {
     ],
     # bare tinned wire on the copper side: (net, polyline of holes, straight segments)
     'buses': [
-        ('D2', ['J8', 'J7']), ('D3', ['K8', 'K7']), ('D4', ['L8', 'L7']), ('D5', ['M8', 'M7']),
-        ('D8', ['P8', 'P7']), ('D10', ['R8', 'R7']), ('D11', ['S8', 'S7']),
+        ('D2', ['J8', 'J7']), ('D3', ['K8', 'K6']), ('D4', ['L8', 'L7']), ('D5', ['M8', 'M7']),
+        ('D8', ['P8', 'P7']), ('D10', ['R8', 'R7']), ('D11', ['S8', 'S6']),
         ('F1G', ['J6', 'J2']), ('L1G', ['M6', 'M2']), ('F2G', ['R6', 'R2']),
         ('GND', ['I8', 'I7', 'H7', 'H1']), ('GND', ['H1', 'T1']), ('GND', ['O4', 'O1']), ('GND', ['T4', 'T1']),
     ],
@@ -146,8 +144,15 @@ PANEL_BOARD = {
         part('Q4', 'sot23', 'AO3401A on a SOT-23 to 3-pin SIL adapter',
              {'G': ('D4', 'Q4G'), 'S': ('E4', '12V'), 'D': ('F4', '12V_F')}, 'reverse-polarity switch, standing'),
         # gate divider: VGS ~ -6 V at 12 V, under the +-12 V gate rating (docs/architecture.md)
+        # fan control wires, open drain (Intel 4-wire spec): gate straight on D3 / D11 (wire W4 / W7), source on the
+        # GND bus, drain on header pin 4; the fan pulls the wire up. 60 V: the Nano pin never sees the fan wire.
+        # BS170 TO-92 pins D G S (flat face toward you, leads down): check the datasheet of the stock part
+        part('Q5', 'to92', 'BS170', {'D': ('C9', 'FAN1_PWM'), 'G': ('B9', 'D3'), 'S': ('A9', 'GND')},
+             'fan 1 control wire, standing'),
+        part('Q6', 'to92', 'BS170', {'D': ('C14', 'FAN2_PWM'), 'G': ('B14', 'D11'), 'S': ('A14', 'GND')},
+             'fan 2 control wire, standing'),
         part('R20', 'res', '47k', {'1': ('D5', 'Q4G'), '2': ('E5', '12V')}, 'Q4 gate-source, standing'),
-        part('R21', 'res', '47k', {'1': ('C4', 'Q4G'), '2': ('B4', 'GND')}, 'Q4 gate-ground, standing'),
+        part('R21', 'res', '47k', {'1': ('B4', 'Q4G'), '2': ('A4', 'GND')}, 'Q4 gate-ground, standing'),
     ] + [p for k, g in NTC_ROWS for p in (
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{g + 1}', f'NTC{k}'), '2': (f'D{g + 2}', '5V')},
              f'NTC{k} pull-up, standing'),
@@ -157,9 +162,11 @@ PANEL_BOARD = {
              f'A{4 - k} series protection, standing'))],
     # on the inner face (the outer face carries the connector bodies over rows 1-3)
     'buses': [
-        ('12V_IN', ['B1', 'D1']), ('12V_F', ['F1', 'F4']), ('Q4G', ['C4', 'D4', 'D5']),
-        ('12V', ['E4', 'E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
-        ('GND', ['A3', 'B3']), ('GND', ['A3', 'A24']), ('GND', ['B4', 'A4']),
+        # polyline start = where the drawing puts the net name: chosen clear of the refs and pin letters
+        ('12V_IN', ['B1', 'D1']), ('12V_F', ['F1', 'F4']), ('Q4G', ['D5', 'D4', 'B4']),
+        ('12V', ['E15', 'E4']), ('12V', ['E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
+        ('FAN1_PWM', ['B8', 'C8', 'C9']), ('FAN2_PWM', ['B13', 'C13', 'C14']),
+        ('GND', ['A3', 'B3']), ('GND', ['A3', 'A24']),
     ] + [b for k, g in NTC_ROWS for b in (
         ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))],
     'buses_inside': True,  # the buses are drawn on the inner-face view
@@ -173,10 +180,10 @@ WIRES = [
     ('GND', 'N1', 'A4', 'black', '0.5 mm²'),
     ('L1-', 'N4', 'B16', 'brown', '0.5 mm²'),
     ('FAN1-', 'I4', 'B5', 'brown', '0.5 mm²'),
-    ('FAN1_PWM', 'K6', 'B8', 'brown', '0.14–0.25 mm²'),
+    ('D3', 'K6', 'B9', 'brown', '0.14–0.25 mm²'),
     ('TACH1', 'L6', 'B7', 'yellow', '0.14–0.25 mm²'),
     ('FAN2-', 'S4', 'B10', 'brown', '0.5 mm²'),
-    ('FAN2_PWM', 'S6', 'B13', 'brown', '0.14–0.25 mm²'),
+    ('D11', 'S6', 'B14', 'brown', '0.14–0.25 mm²'),
     ('TACH2', 'P6', 'B12', 'yellow', '0.14–0.25 mm²'),
     ('5V', 'I14', 'E20', 'red/white', '0.14–0.25 mm²'),
     ('A3', 'N14', 'F20', 'brown', '0.14–0.25 mm²'),
@@ -365,8 +372,8 @@ def esc(s):
 
 
 # label placement where the default one collides (render only)
-REF_LEFT = {'R4', 'R5', 'CR1', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
-PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main FAN1_PWM / TACH1 wire ends side by side: labels outside the pair
+REF_LEFT = {'R4', 'CR1', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
+PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main D3 / TACH1 wire ends side by side: labels outside the pair
 
 
 def wire_end(h, net, mirror):
@@ -456,7 +463,7 @@ def panel(b, mirror):
         for pin, (h, net) in pt['pins'].items():
             x, y = xy(h)
             out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#000"/>')
-            if pt['kind'] in ('to220', 'xh', 'sot23', 'diode'):
+            if pt['kind'] in ('to220', 'xh', 'sot23', 'diode', 'to92'):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
         x, y = xy(pins[0][0])
         lx, anchor = (x - 6, 'end') if pt['ref'] in REF_LEFT else (x + 6, 'start')
@@ -493,7 +500,7 @@ def legend(x, y):
                f'<text x="{x + 1058}" y="{y + 4}" font-size="11">keep free: lid pin</text>')
     y += 18
     out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, '
-               f'FAN2- switched "-" (drains); FANn_PWM control wire after R5 / R18; TACHn tach wire at the cathode of CR1 / CR2; '
+               f'FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2; '
                f'12V_IN terminal + to fuse F1, 12V_F fuse to Q4, 12V after Q4, Q4G its gate; Dn Nano pins; NTCk '
                f'divider node; A1-A3 analog pins (after R11-R13).</text>')
     return out

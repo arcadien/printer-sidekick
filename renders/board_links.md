@@ -9,12 +9,12 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 | # | Net | Path | Cut length |
 |---|---|---|---|
 | MB1 | D2 | J8 - J7 | 9 mm |
-| MB2 | D3 | K8 - K7 | 9 mm |
+| MB2 | D3 | K8 - K6 | 11 mm |
 | MB3 | D4 | L8 - L7 | 9 mm |
 | MB4 | D5 | M8 - M7 | 9 mm |
 | MB5 | D8 | P8 - P7 | 9 mm |
 | MB6 | D10 | R8 - R7 | 9 mm |
-| MB7 | D11 | S8 - S7 | 9 mm |
+| MB7 | D11 | S8 - S6 | 11 mm |
 | MB8 | F1G | J6 - J2 | 16 mm |
 | MB9 | L1G | M6 - M2 | 16 mm |
 | MB10 | F2G | R6 - R2 | 16 mm |
@@ -29,22 +29,24 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 |---|---|---|---|
 | PB1 | 12V_IN | A2 - A4 | 11 mm |
 | PB2 | 12V_F | A6 - D6 | 14 mm |
-| PB3 | Q4G | D3 - D4 - E4 | 11 mm |
-| PB4 | 12V | D5 - O5 - O2 | 42 mm |
-| PB5 | 12V | F5 - F2 | 14 mm |
-| PB6 | 12V | K5 - K2 | 14 mm |
-| PB7 | GND | C1 - C2 | 9 mm |
-| PB8 | GND | C1 - X1 | 59 mm |
-| PB9 | GND | D2 - D1 | 9 mm |
-| PB10 | GND | R1 - R5 | 16 mm |
-| PB11 | NTC1 | S2 - S6 | 16 mm |
-| PB12 | 5V | T3 - T5 | 11 mm |
-| PB13 | GND | U1 - U5 | 16 mm |
-| PB14 | NTC2 | V2 - V6 | 16 mm |
-| PB15 | 5V | W3 - W5 | 11 mm |
-| PB16 | GND | X1 - X5 | 16 mm |
-| PB17 | NTC3 | Y2 - Y6 | 16 mm |
-| PB18 | 5V | Z3 - Z5 | 11 mm |
+| PB3 | Q4G | E4 - D4 - D2 | 14 mm |
+| PB4 | 12V | O5 - D5 | 34 mm |
+| PB5 | 12V | O5 - O2 | 14 mm |
+| PB6 | 12V | F5 - F2 | 14 mm |
+| PB7 | 12V | K5 - K2 | 14 mm |
+| PB8 | FAN1_PWM | H2 - H3 - I3 | 11 mm |
+| PB9 | FAN2_PWM | M2 - M3 - N3 | 11 mm |
+| PB10 | GND | C1 - C2 | 9 mm |
+| PB11 | GND | C1 - X1 | 59 mm |
+| PB12 | GND | R1 - R5 | 16 mm |
+| PB13 | NTC1 | S2 - S6 | 16 mm |
+| PB14 | 5V | T3 - T5 | 11 mm |
+| PB15 | GND | U1 - U5 | 16 mm |
+| PB16 | NTC2 | V2 - V6 | 16 mm |
+| PB17 | 5V | W3 - W5 | 11 mm |
+| PB18 | GND | X1 - X5 | 16 mm |
+| PB19 | NTC3 | Y2 - Y6 | 16 mm |
+| PB20 | 5V | Z3 - Z5 | 11 mm |
 
 ## Panel board: insulated links
 
@@ -62,10 +64,10 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W1 | GND | N1 | D1 | black | 0.5 mm² | 44 mm | colour |
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 69 mm | W2 flag, both ends |
 | W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 64 mm | W3 flag, both ends |
-| W4 | FAN1_PWM | K6 | H2 | brown | 0.14–0.25 mm² | 56 mm | W4 flag, both ends |
+| W4 | D3 | K6 | I2 | brown | 0.14–0.25 mm² | 53 mm | W4 flag, both ends |
 | W5 | TACH1 | L6 | G2 | yellow | 0.14–0.25 mm² | 56 mm | W5 flag, both ends |
 | W6 | FAN2- | S4 | J2 | brown | 0.5 mm² | 66 mm | W6 flag, both ends |
-| W7 | FAN2_PWM | S6 | M2 | brown | 0.14–0.25 mm² | 79 mm | W7 flag, both ends |
+| W7 | D11 | S6 | N2 | brown | 0.14–0.25 mm² | 81 mm | W7 flag, both ends |
 | W8 | TACH2 | P6 | L2 | yellow | 0.14–0.25 mm² | 69 mm | W8 flag, both ends |
 | W9 | 5V | I14 | T5 | red, band white | 0.14–0.25 mm² | 99 mm | colour |
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 114 mm | W10 flag, both ends |

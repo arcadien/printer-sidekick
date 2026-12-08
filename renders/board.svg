@@ -16,7 +16,7 @@
 <line x1="720" y1="714" x2="744" y2="714" stroke="#8b4513" stroke-width="4" stroke-opacity="0.85"/>
 <text x="750" y="718" font-size="11">PWM, light "-" and analog signals</text>
 <circle cx="46" cy="732" r="4" fill="#fff" stroke="#000"/><text x="56" y="736" font-size="11">part lead</text><line x1="150" y1="732" x2="174" y2="732" stroke="#9aa" stroke-width="5"/><text x="180" y="736" font-size="11">bare tinned bus wire (copper side of the main board, inner face of the panel)</text><path d="M646,725L653,732L646,739L639,732z" fill="none" stroke="#c0c" stroke-width="2"/><text x="660" y="736" font-size="11">wire to the other board</text><rect x="830" y="726" width="20" height="12" fill="#888" fill-opacity="0.2" stroke="#888"/><text x="856" y="736" font-size="11">body (panel outer face, TO-220, Nano)</text><circle cx="1086" cy="732" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/><text x="1098" y="736" font-size="11">keep free: lid pin</text>
-<text x="40" y="754" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, FAN2- switched "-" (drains); FANn_PWM control wire after R5 / R18; TACHn tach wire at the cathode of CR1 / CR2; 12V_IN terminal + to fuse F1, 12V_F fuse to Q4, 12V after Q4, Q4G its gate; Dn Nano pins; NTCk divider node; A1-A3 analog pins (after R11-R13).</text>
+<text x="40" y="754" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2; 12V_IN terminal + to fuse F1, 12V_F fuse to Q4, 12V after Q4, Q4G its gate; Dn Nano pins; NTCk divider node; A1-A3 analog pins (after R11-R13).</text>
 <g transform="translate(0,0)">
 <rect x="29.0" y="29.0" width="440" height="308" fill="#f4ecd8" stroke="#999"/>
 <text x="40" y="20" font-size="10" text-anchor="middle">A</text>
@@ -465,10 +465,6 @@
 <circle cx="238" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="238" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="232" y="204" font-size="9" font-weight="bold" text-anchor="end">R4</text>
-<polyline points="260,194 260,216" fill="none" stroke="#444" stroke-width="3"/>
-<circle cx="260" cy="194" r="4" fill="#fff" stroke="#000"/>
-<circle cx="260" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="254" y="204" font-size="9" font-weight="bold" text-anchor="end">R5</text>
 <polyline points="282,194 282,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="282" cy="194" r="4" fill="#fff" stroke="#000"/>
 <text x="288" y="190" font-size="7">A</text>
@@ -489,10 +485,6 @@
 <circle cx="414" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="414" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="420" y="204" font-size="9" font-weight="bold" text-anchor="start">R17</text>
-<polyline points="436,194 436,216" fill="none" stroke="#444" stroke-width="3"/>
-<circle cx="436" cy="194" r="4" fill="#fff" stroke="#000"/>
-<circle cx="436" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="442" y="204" font-size="9" font-weight="bold" text-anchor="start">R18</text>
 <polyline points="238,304 238,326" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="238" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="238" cy="326" r="4" fill="#fff" stroke="#000"/>
@@ -515,13 +507,13 @@
 <path d="M216,253L223,260L216,267L209,260z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="224" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
 <path d="M260,209L267,216L260,223L253,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="252" y="228" font-size="7" fill="#c0c" text-anchor="end">FAN1_PWM</text>
+<text x="252" y="228" font-size="7" fill="#c0c" text-anchor="end">D3</text>
 <path d="M282,209L289,216L282,223L275,216z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="290" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH1</text>
 <path d="M436,253L443,260L436,267L429,260z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="444" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
 <path d="M436,209L443,216L436,223L429,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="444" y="228" font-size="7" fill="#c0c" text-anchor="start">FAN2_PWM</text>
+<text x="444" y="228" font-size="7" fill="#c0c" text-anchor="start">D11</text>
 <path d="M370,209L377,216L370,223L363,216z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="378" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
 <path d="M216,33L223,40L216,47L209,40z" fill="none" stroke="#c0c" stroke-width="2"/>
@@ -779,20 +771,24 @@
 <text x="73.0" y="52" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V_IN</text>
 <polyline points="150,40 150,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="142" y="34" font-size="8" fill="#603" text-anchor="end">12V_F</text>
-<polyline points="84,106 106,106 106,128" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="95.0" y="118" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">Q4G</text>
-<polyline points="128,106 128,348 62,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="100" font-size="8" fill="#603" text-anchor="end">12V</text>
+<polyline points="106,128 106,106 62,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="122" font-size="8" fill="#603" text-anchor="end">Q4G</text>
+<polyline points="128,348 128,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120" y="342" font-size="8" fill="#603" text-anchor="end">12V</text>
+<polyline points="128,348 62,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="117.0" y="360" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="128,150 62,150" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="117.0" y="162" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="128,260 62,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="117.0" y="272" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
+<polyline points="62,194 84,194 84,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="206" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN1_PWM</text>
+<polyline points="62,304 84,304 84,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="316" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN2_PWM</text>
 <polyline points="40,84 62,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="51.0" y="96" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,84 40,546" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="32" y="78" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="62,106 40,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="51.0" y="118" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,414 128,414" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="51.0" y="426" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="62,436 150,436" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -881,14 +877,30 @@
 <circle cx="150" cy="106" r="4" fill="#fff" stroke="#000"/>
 <text x="156" y="102" font-size="7">D</text>
 <text x="112" y="116" font-size="9" font-weight="bold" text-anchor="start">Q4</text>
+<polyline points="84,216 62,216 40,216" fill="none" stroke="#444" stroke-width="3"/>
+<circle cx="84" cy="216" r="4" fill="#fff" stroke="#000"/>
+<text x="90" y="212" font-size="7">D</text>
+<circle cx="62" cy="216" r="4" fill="#fff" stroke="#000"/>
+<text x="68" y="212" font-size="7">G</text>
+<circle cx="40" cy="216" r="4" fill="#fff" stroke="#000"/>
+<text x="46" y="212" font-size="7">S</text>
+<text x="90" y="226" font-size="9" font-weight="bold" text-anchor="start">Q5</text>
+<polyline points="84,326 62,326 40,326" fill="none" stroke="#444" stroke-width="3"/>
+<circle cx="84" cy="326" r="4" fill="#fff" stroke="#000"/>
+<text x="90" y="322" font-size="7">D</text>
+<circle cx="62" cy="326" r="4" fill="#fff" stroke="#000"/>
+<text x="68" y="322" font-size="7">G</text>
+<circle cx="40" cy="326" r="4" fill="#fff" stroke="#000"/>
+<text x="46" y="322" font-size="7">S</text>
+<text x="90" y="336" font-size="9" font-weight="bold" text-anchor="start">Q6</text>
 <polyline points="106,128 128,128" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="128" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="128" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="138" font-size="9" font-weight="bold" text-anchor="start">R20</text>
-<polyline points="84,106 62,106" fill="none" stroke="#444" stroke-width="3"/>
-<circle cx="84" cy="106" r="4" fill="#fff" stroke="#000"/>
+<polyline points="62,106 40,106" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="106" r="4" fill="#fff" stroke="#000"/>
-<text x="90" y="116" font-size="9" font-weight="bold" text-anchor="start">R21</text>
+<circle cx="40" cy="106" r="4" fill="#fff" stroke="#000"/>
+<text x="68" y="116" font-size="9" font-weight="bold" text-anchor="start">R21</text>
 <polyline points="106,436 106,458" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="436" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="458" r="4" fill="#fff" stroke="#000"/>
@@ -935,14 +947,14 @@
 <text x="70" y="382" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
 <path d="M62,121L69,128L62,135L55,128z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="70" y="140" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
-<path d="M62,187L69,194L62,201L55,194z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="206" font-size="7" fill="#c0c" text-anchor="start">FAN1_PWM</text>
+<path d="M62,209L69,216L62,223L55,216z" fill="none" stroke="#c0c" stroke-width="2"/>
+<text x="70" y="228" font-size="7" fill="#c0c" text-anchor="start">D3</text>
 <path d="M62,165L69,172L62,179L55,172z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="70" y="184" font-size="7" fill="#c0c" text-anchor="start">TACH1</text>
 <path d="M62,231L69,238L62,245L55,238z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="70" y="250" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
-<path d="M62,297L69,304L62,311L55,304z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="316" font-size="7" fill="#c0c" text-anchor="start">FAN2_PWM</text>
+<path d="M62,319L69,326L62,333L55,326z" fill="none" stroke="#c0c" stroke-width="2"/>
+<text x="70" y="338" font-size="7" fill="#c0c" text-anchor="start">D11</text>
 <path d="M62,275L69,282L62,289L55,282z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="70" y="294" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
 <path d="M128,451L135,458L128,465L121,458z" fill="none" stroke="#c0c" stroke-width="2"/>
@@ -1215,10 +1227,16 @@
 <circle cx="84" cy="106" r="3" fill="#555"/>
 <circle cx="62" cy="106" r="3" fill="#555"/>
 <circle cx="40" cy="106" r="3" fill="#555"/>
+<circle cx="106" cy="216" r="3" fill="#555"/>
+<circle cx="128" cy="216" r="3" fill="#555"/>
+<circle cx="150" cy="216" r="3" fill="#555"/>
+<circle cx="106" cy="326" r="3" fill="#555"/>
+<circle cx="128" cy="326" r="3" fill="#555"/>
+<circle cx="150" cy="326" r="3" fill="#555"/>
 <circle cx="84" cy="128" r="3" fill="#555"/>
 <circle cx="62" cy="128" r="3" fill="#555"/>
-<circle cx="106" cy="106" r="3" fill="#555"/>
 <circle cx="128" cy="106" r="3" fill="#555"/>
+<circle cx="150" cy="106" r="3" fill="#555"/>
 <circle cx="84" cy="436" r="3" fill="#555"/>
 <circle cx="84" cy="458" r="3" fill="#555"/>
 <circle cx="62" cy="436" r="3" fill="#555"/>
@@ -1243,14 +1261,14 @@
 <text x="136" y="382" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
 <path d="M128,121L135,128L128,135L121,128z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="136" y="140" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
-<path d="M128,187L135,194L128,201L121,194z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="206" font-size="7" fill="#c0c" text-anchor="start">FAN1_PWM</text>
+<path d="M128,209L135,216L128,223L121,216z" fill="none" stroke="#c0c" stroke-width="2"/>
+<text x="136" y="228" font-size="7" fill="#c0c" text-anchor="start">D3</text>
 <path d="M128,165L135,172L128,179L121,172z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="136" y="184" font-size="7" fill="#c0c" text-anchor="start">TACH1</text>
 <path d="M128,231L135,238L128,245L121,238z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="136" y="250" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
-<path d="M128,297L135,304L128,311L121,304z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="316" font-size="7" fill="#c0c" text-anchor="start">FAN2_PWM</text>
+<path d="M128,319L135,326L128,333L121,326z" fill="none" stroke="#c0c" stroke-width="2"/>
+<text x="136" y="338" font-size="7" fill="#c0c" text-anchor="start">D11</text>
 <path d="M128,275L135,282L128,289L121,282z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="136" y="294" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
 <path d="M62,451L69,458L62,465L55,458z" fill="none" stroke="#c0c" stroke-width="2"/>
@@ -1614,7 +1632,7 @@
 <circle cx="40" cy="40" r="4" fill="none" stroke="#b08850"/>
 <polyline points="260,172 260,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="252" y="166" font-size="8" fill="#603" text-anchor="end">D2</text>
-<polyline points="238,172 238,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="238,172 238,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="230" y="166" font-size="8" fill="#603" text-anchor="end">D3</text>
 <polyline points="216,172 216,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="208" y="166" font-size="8" fill="#603" text-anchor="end">D4</text>
@@ -1624,7 +1642,7 @@
 <text x="120" y="166" font-size="8" fill="#603" text-anchor="end">D8</text>
 <polyline points="84,172 84,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="76" y="166" font-size="8" fill="#603" text-anchor="end">D10</text>
-<polyline points="62,172 62,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="62,172 62,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="54" y="166" font-size="8" fill="#603" text-anchor="end">D11</text>
 <polyline points="260,216 260,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="252" y="210" font-size="8" fill="#603" text-anchor="end">F1G</text>
@@ -1681,8 +1699,6 @@
 <circle cx="40" cy="260" r="3" fill="#555"/>
 <circle cx="260" cy="194" r="3" fill="#555"/>
 <circle cx="260" cy="216" r="3" fill="#555"/>
-<circle cx="238" cy="194" r="3" fill="#555"/>
-<circle cx="238" cy="216" r="3" fill="#555"/>
 <circle cx="216" cy="194" r="3" fill="#555"/>
 <circle cx="216" cy="216" r="3" fill="#555"/>
 <circle cx="194" cy="194" r="3" fill="#555"/>
@@ -1691,8 +1707,6 @@
 <circle cx="128" cy="216" r="3" fill="#555"/>
 <circle cx="84" cy="194" r="3" fill="#555"/>
 <circle cx="84" cy="216" r="3" fill="#555"/>
-<circle cx="62" cy="194" r="3" fill="#555"/>
-<circle cx="62" cy="216" r="3" fill="#555"/>
 <circle cx="260" cy="304" r="3" fill="#555"/>
 <circle cx="260" cy="326" r="3" fill="#555"/>
 <circle cx="194" cy="304" r="3" fill="#555"/>
@@ -1706,13 +1720,13 @@
 <path d="M282,253L289,260L282,267L275,260z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="290" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
 <path d="M238,209L245,216L238,223L231,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="246" y="228" font-size="7" fill="#c0c" text-anchor="start">FAN1_PWM</text>
+<text x="246" y="228" font-size="7" fill="#c0c" text-anchor="start">D3</text>
 <path d="M216,209L223,216L216,223L209,216z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="208" y="228" font-size="7" fill="#c0c" text-anchor="end">TACH1</text>
 <path d="M62,253L69,260L62,267L55,260z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="70" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
 <path d="M62,209L69,216L62,223L55,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="228" font-size="7" fill="#c0c" text-anchor="start">FAN2_PWM</text>
+<text x="70" y="228" font-size="7" fill="#c0c" text-anchor="start">D11</text>
 <path d="M128,209L135,216L128,223L121,216z" fill="none" stroke="#c0c" stroke-width="2"/>
 <text x="136" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
 <path d="M282,33L289,40L282,47L275,40z" fill="none" stroke="#c0c" stroke-width="2"/>
