@@ -187,7 +187,8 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
     - Fans: their own plugs, no change (4-pin, or 3-pin / 2-pin on the first pins, keyed by the header).
     - *Check*, PSU cover back on, mains on, nothing on the board: +12 V on the red wire against the black one.
 11. **12 V alone** (no Nano, no USB): PSU cable into J1, then mains on. *Check:* 12 V on J2 pin 2,
-    J3 pin 2, J4 pin 1 against J1 −, nowhere else; under 0.1 V from main hole C4 to D4 (Q4 drain–source: Q4 on).
+    J3 pin 2, J4 pin 1 against J1 −, nowhere else; 5 to 7 V from main hole B4 to D4 (Q4 gate on: 0 V means W14 or the divider is open; with no load
+    the drain–source drop proves nothing).
 12. **Nano**: in its headers, USB toward the right wall. Plug the USB into the Pi, 12 V off. *Check:* `ls
     /dev/serial/by-id` shows the CH340; 5 V on the panel's 5 V buses (hole T3).
 13. **Flash Klipper** (README, *Klipper config*), then set `serial:` in `klipper/sidekick.cfg`. *Check:* Klipper
