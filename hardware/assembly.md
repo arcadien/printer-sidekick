@@ -64,7 +64,7 @@ rows 1–4 of a free position between connectors (Q5 at I and Q6 at N, rows 2–
 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2); wire W14 takes the 12 V from hole D5 to Q4's gate divider on the
 main board. Return: J1 − (hole C2) is not on the panel GND: wire W1 (0.5 mm²) takes it to Q4's drain on the main
 board; the panel GND bus PB9 (NTC grounds) reaches the main GND through wire W13 (hole D1). F1's disc stands at position A: keep holes B4–B6 free
-of standing parts. Its body (~11 × 17 mm, `MEASURE`) sticks ~19 mm out of the inner face toward Q3, ~2 mm clear by
+of standing parts. Its body (~11 mm wide, `MEASURE`) sticks up to ~19 mm out of the inner face (seated on its leads' kink) toward Q3, ~2 mm clear by
 estimate: check with the boards in the box before soldering it; if it touches, bend it on its leads away from Q3.
 
 Fan control wires: Q5 (BS170, fan 1) standing in holes I2 I3 I4 = D G S, Q6 (fan 2) in holes N2 N3 N4; drain buses
@@ -244,6 +244,6 @@ yet).
 
 `MEASURE` before printing: the main board's grid centring on the board (`main0`), the panel's (`px0`, `pz0`), the
 tallest part (`above`, IRLZ44N standing), the outer-face part sizes (`J1` screw terminal, `FAN_HDR` fan header, `XH2`
-JST-XH), the resettable fuse's body and leads (`ptc`, `ptc_lead`: its tip must clear Q3), the gap from the panel's outer
+JST-XH), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the
 USB axis (`usb_axis`), the TO-220 size (`to220`).
