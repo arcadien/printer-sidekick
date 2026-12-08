@@ -14,6 +14,7 @@ end = right end seen from the front), rows 1..6 across (our convention, not prin
 column A = row 1; panel_name() converts it for everything printed.
 Run: python3 -I tools/board.py  -> checks, then writes renders/board.svg and renders/board_links.md.
 """
+import itertools
 import math
 import sys
 import xml.dom.minidom
@@ -54,7 +55,7 @@ NTC_ROWS = ((1, 17), (2, 20), (3, 23), (4, 26))  # NTCk: position g GND, g+1 div
 
 def part(ref, kind, value, pins, note='', body=()):
     """pins: {pin: (hole, net)}; body: holes covered by the body (no other lead there)."""
-    return dict(ref=ref, kind=kind, value=value, pins=pins, note=note, body=set(body))
+    return {'ref': ref, 'kind': kind, 'value': value, 'pins': pins, 'note': note, 'body': set(body)}
 
 
 def area(c0, c1, r0, r1, cols):
@@ -70,10 +71,10 @@ def to220(ref, g, d, s, body):
 
 
 MAIN_COLS = 'ABCDEFGHIJKLMNOPQRST'
-BOARD = dict(
-    name='main', cols=MAIN_COLS, rows=14,
-    size='20 x 14 holes (60 x 40 mm)',
-    parts=[
+BOARD = {
+    'name': 'main', 'cols': MAIN_COLS, 'rows': 14,
+    'size': '20 x 14 holes (60 x 40 mm)',
+    'parts': [
         part('U1', 'mcu', 'Arduino Nano type (ATmega328P + CH340G)', mcu_pins,
              'on 2 x 15-pin female headers; micro-USB at column T (right wall)',
              body=area('E', 'T', 8, 14, MAIN_COLS) - {h for h, _ in mcu_pins.values()}),
@@ -91,15 +92,15 @@ BOARD = dict(
              'tach series protection, standing (D2 internal pull-up still reads the fan)'),
     ],
     # bare tinned wire on the copper side: (net, polyline of holes, straight segments)
-    buses=[
+    'buses': [
         ('D2', ['J8', 'J7']), ('D3', ['K8', 'K7']), ('D5', ['M8', 'M7']), ('D6', ['N8', 'N7']),
         ('L2G', ['M6', 'M2', 'L2']), ('L1G', ['N6', 'R6', 'R2']),
         ('GND', ['I8', 'I1', 'T1']), ('GND', ['O4', 'O1']), ('GND', ['T4', 'T1']),
     ],
-    links=[],
+    'links': [],
     # holes kept free under the lid's hold-down pins (mechanicals/enclosure.scad)
-    keepout={'A1': 'lid pin', 'A14': 'lid pin', 'T6': 'lid pin'},
-)
+    'keepout': {'A1': 'lid pin', 'A14': 'lid pin', 'T6': 'lid pin'},
+}
 
 PANEL_COLS = 'ABCDEF'  # internal columns = panel rows 1..6 (see panel_name)
 
@@ -118,10 +119,10 @@ xh_parts = [part(ref, 'xh', f'JST-XH {len(nets)}-pin male, vertical, outer face'
                  {str(i + 1): (f'B{r0 + i}', net) for i, net in enumerate(nets)}, use,
                  body={f'{c}{r0 + i}' for c in 'AC' for i in range(len(nets))})
             for ref, use, r0, nets in PANEL]
-PANEL_BOARD = dict(
-    name='panel', cols=PANEL_COLS, rows=28,
-    size='28 x 6 holes (80 x 20 mm)',
-    parts=xh_parts + [
+PANEL_BOARD = {
+    'name': 'panel', 'cols': PANEL_COLS, 'rows': 28,
+    'size': '28 x 6 holes (80 x 20 mm)',
+    'parts': xh_parts + [
         part('R10', 'res', '0R wire link for a 12 V LED strip (R_IR for bare IR LEDs)',
              {'1': ('D10', 'L2-'), '2': ('E10', 'L2D')}, 'light 2 series resistor, at the board end, standing'),
     ] + [p for k, g in NTC_ROWS for p in (
@@ -132,16 +133,16 @@ PANEL_BOARD = dict(
         part(f'R{10 + k}', 'res', '10k', {'1': (f'F{g + 1}', f'NTC{k}'), '2': (f'F{g + 2}', f'A{4 - k}')},
              f'A{4 - k} series protection, standing'))],
     # on the inner face (the outer face carries the XH bodies over rows 1-3)
-    buses=[
+    'buses': [
         ('12V', ['B4', 'F4', 'F14', 'B14']), ('12V', ['F6', 'B6']), ('12V', ['F9', 'B9']),
         ('GND', ['A2', 'A26']), ('GND', ['A2', 'B2']), ('GND', ['A12', 'B12']),
         ('L2-', ['B10', 'D10']),
     ] + [b for k, g in NTC_ROWS for b in (
         ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))],
-    buses_inside=True,  # the buses are drawn on the inner-face view
-    links=[('C19', 'C22', '5V', 'red/white'), ('C22', 'C25', '5V', 'red/white'), ('C25', 'C28', '5V', 'red/white')],
-    keepout={},
-)
+    'buses_inside': True,  # the buses are drawn on the inner-face view
+    'links': [('C19', 'C22', '5V', 'red/white'), ('C22', 'C25', '5V', 'red/white'), ('C25', 'C28', '5V', 'red/white')],
+    'keepout': {},
+}
 
 # insulated wires between the boards: (net, main hole, panel hole, colour, section). On the main board they are
 # soldered on the copper side and leave under the board edge; on the panel, on the inner face.
@@ -199,7 +200,7 @@ def hole(h):
 def bus_holes(points):
     """Holes covered by a bus polyline; every segment must run along a row or a column."""
     out = [hole(points[0])]
-    for a, b in zip(points, points[1:]):
+    for a, b in itertools.pairwise(points):
         (c1, r1), (c2, r2) = hole(a), hole(b)
         assert c1 == c2 or r1 == r2, f'bus segment {a}-{b} is not straight'
         n = max(abs(c2 - c1), abs(r2 - r1))
@@ -298,7 +299,7 @@ def check(b):
 
 # ---- drawing ----
 
-COLOUR = dict(red='#d22', black='#222', white='#fff', yellow='#e6c000', brown='#8b4513', green='#2a2', blue='#24c')
+COLOUR = {'red': '#d22', 'black': '#222', 'white': '#fff', 'yellow': '#e6c000', 'brown': '#8b4513', 'green': '#2a2', 'blue': '#24c'}
 LINK_USE = [('black', 'GND'), ('red', '12 V'), ('red/white', '5 V (red, white band)'), ('yellow', 'fan tach'),
             ('brown', 'PWM, light "-" and analog signals')]
 LINK_LEN_EXTRA = 6  # mm: 3 mm bent into each hole
@@ -353,8 +354,8 @@ def wire_end(h, net, mirror):
 
 def panel(b, mirror):
     w, hgt = len(COLS) * S, ROWS * S
-    out = [f'<rect x="{M - S / 2}" y="{M - S / 2}" width="{w}" height="{hgt}" fill="{"#e8d2a8" if mirror else "#f4ecd8"}" '
-           f'stroke="#999"/>']
+    out = [(f'<rect x="{M - S / 2}" y="{M - S / 2}" width="{w}" height="{hgt}" fill="{"#e8d2a8" if mirror else "#f4ecd8"}" '
+           f'stroke="#999"/>')]
     is_panel = b is PANEL_BOARD  # panel: drawn columns are its rows 1..6, drawn rows its positions A..AB
     for i, c in enumerate(COLS):
         x = M + (len(COLS) - 1 - i if mirror else i) * S
@@ -475,12 +476,12 @@ def legend(x, y):
 def write_links(path):
     """Cut list of the buses, links and inter-board wires (generated from the hole positions)."""
     rows = ['# Wires of the sidekick boards (generated by tools/board.py, do not edit)', '',
-            'Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hole to hole + '
-            f'{LINK_LEN_EXTRA} mm. Insulated wire colours: hardware-rbd-extension plugin default convention.', '',
-            'Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel side), believed to match '
+            ('Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hole to hole + '
+            f'{LINK_LEN_EXTRA} mm. Insulated wire colours: hardware-rbd-extension plugin default convention.'), '',
+            ('Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel side), believed to match '
             'the silkscreen, to confirm on the board. Panel: <position A..AB><row 1..6>; the letters are printed along '
             'the long edge (A at the J1 end), the row numbers are our convention (1 = floor edge, 6 = top edge, not '
-            'printed); printed face to confirm on the board.', '']
+            'printed); printed face to confirm on the board.'), '']
     for b in BOARDS:
         use(b)
         nm = panel_name if b is PANEL_BOARD else str
@@ -489,7 +490,7 @@ def write_links(path):
         rows += [f'## {b["name"].capitalize()} board: bare buses ({side})', '',
                  '| # | Net | Path | Cut length |', '|---|---|---|---|']
         for i, (net, pts) in enumerate(b['buses'], 1):
-            ln = sum(hole_mm(a, c) for a, c in zip(pts, pts[1:])) + LINK_LEN_EXTRA
+            ln = sum(hole_mm(a, c) for a, c in itertools.pairwise(pts)) + LINK_LEN_EXTRA
             rows.append(f'| {pre}B{i} | {net} | {" - ".join(map(nm, pts))} | {ln:.0f} mm |')
         rows.append('')
         if b['links']:
@@ -500,8 +501,8 @@ def write_links(path):
                             f'{hole_mm(a, c) + LINK_LEN_EXTRA:.0f} mm |')
             rows.append('')
     rows += ['## Wires between the boards', '',
-             'Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: route '
-             f'along the box axes + {WIRE_SLACK} mm (ends, slack).', '',
+             ('Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: route '
+             f'along the box axes + {WIRE_SLACK} mm (ends, slack).'), '',
              '| # | Net | Main board | Panel | Colour | Section | Cut length | Marking |',
              '|---|---|---|---|---|---|---|---|']
     for i, (net, m, p, col, sec) in enumerate(WIRES, 1):
@@ -518,17 +519,17 @@ def render(boards, path):
     h = max(b['rows'] for b in boards) * S + 2 * M + 110
     total = sum(widths)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * total + 40}" height="{h}" font-family="sans-serif">',
-           '<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" '
-           'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>',
+           ('<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" '
+           'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>'),
            '<rect width="100%" height="100%" fill="#fff"/>',
-           f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | XH panel, inner face (seen '
-           f'from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>',
-           f'<text x="{total + 40 + M}" y="{h - 26}" font-size="13">Copper side, mirrored: XH panel outer face | main '
-           f'board (bare buses)</text>',
-           f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: '
+           (f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | XH panel, inner face (seen '
+           f'from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>'),
+           (f'<text x="{total + 40 + M}" y="{h - 26}" font-size="13">Copper side, mirrored: XH panel outer face | main '
+           f'board (bare buses)</text>'),
+           (f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: '
            f'renders/board_links.md. Hole names: main &lt;column&gt;&lt;row&gt;, believed to match its silkscreen '
            f'(to confirm on the board); panel &lt;position A..AB, printed&gt;&lt;row 1..6, our convention, not '
-           f'printed&gt;, printed face to confirm on the board.</text>']
+           f'printed&gt;, printed face to confirm on the board.</text>')]
     out += legend(M, h - 92)
     for x0, bs, mirror in ((0, boards, False), (total + 40, boards[::-1], True)):
         for b in bs:
@@ -546,11 +547,11 @@ def render(boards, path):
 
 def self_test():
     """A bad board must be caught: a short, a split net, a shared hole, a link under the MCU, a crooked bus."""
-    bad = dict(parts=[part('X1', 'res', '1k', {'1': ('A1', 'N1'), '2': ('C1', 'N2')}),
+    bad = {'parts': [part('X1', 'res', '1k', {'1': ('A1', 'N1'), '2': ('C1', 'N2')}),
                       part('X2', 'res', '1k', {'1': ('A1', 'N1'), '2': ('A3', 'N1')}),
                       part('U9', 'mcu', 'mcu', {}, body={'B2'})],
-               buses=[('N2', ['C1', 'C3']), ('N9', ['A3', 'B3'])], wires=[], links=[('A2', 'C2', 'N3', 'black')])
-    use(dict(cols='ABC', rows=3))
+               'buses': [('N2', ['C1', 'C3']), ('N9', ['A3', 'B3'])], 'wires': [], 'links': [('A2', 'C2', 'N3', 'black')]}
+    use({'cols': 'ABC', 'rows': 3})
     errs = check(bad)
     try:
         bus_holes(['A1', 'B2'])
