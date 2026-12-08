@@ -5,7 +5,7 @@ Hand-over note for the next session. Last pushed commit: `8a0f4c6`.
 ## Working tree
 
 - `datasheets/carte.avif`: vendor photo of the Nano, **keep untracked** (the user will take their own photo, both
-  faces).
+  faces). It lives on the Windows machine only, so it is absent from this checkout: not an error.
 
 ## Decisions taken (implemented 2026-12-08)
 
