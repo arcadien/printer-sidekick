@@ -302,7 +302,7 @@ def check(b):
         n = 4 * max(abs(x2 - x1), abs(y2 - y1))
         path = {(round(x1 + (x2 - x1) * i / n), round(y1 + (y2 - y1) * i / n)) for i in range(1, n)}
         for pt in b['parts']:
-            if pt['kind'] in ('mcu', 'to220') and path & {hole(h) for h in pt['body']}:
+            if pt['kind'] in ('mcu', 'to220', 'fuse') and path & {hole(h) for h in pt['body']}:
                 errs.append(f"link {a}-{c} runs under {pt['ref']}")
     for h, why in b.get('keepout', {}).items():
         if h in leads or h in ends or any(hole(h) in bus_holes(pts) for _, pts in b['buses']):
@@ -344,7 +344,7 @@ def check(b):
 
 COLOUR = {'red': '#d22', 'black': '#222', 'white': '#fff', 'yellow': '#e6c000', 'brown': '#8b4513', 'green': '#2a2', 'blue': '#24c'}
 LINK_USE = [('black', 'GND'), ('red', '12 V'), ('red/white', '5 V (red, white band)'), ('yellow', 'fan tach'),
-            ('brown', 'PWM, light "-" and analog signals')]
+            ('brown', 'PWM, switched "-" of the light and fans, analog signals')]
 LINK_LEN_EXTRA = 6  # mm: 3 mm bent into each hole
 
 
@@ -506,9 +506,9 @@ def legend(x, y):
                f'<path d="M{x + 606},{y - 7}L{x + 613},{y}L{x + 606},{y + 7}L{x + 599},{y}z" fill="none" stroke="#c0c" '
                f'stroke-width="2"/><text x="{x + 620}" y="{y + 4}" font-size="11">wire to the other board</text>'
                f'<rect x="{x + 790}" y="{y - 6}" width="20" height="12" fill="#888" fill-opacity="0.2" stroke="#888"/>'
-               f'<text x="{x + 816}" y="{y + 4}" font-size="11">body (panel outer face, TO-220, Nano)</text>'
-               f'<circle cx="{x + 1046}" cy="{y}" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>'
-               f'<text x="{x + 1058}" y="{y + 4}" font-size="11">keep free: lid pin</text>')
+               f'<text x="{x + 816}" y="{y + 4}" font-size="11">body (panel connectors, TO-220, Nano; fuse in orange)</text>'
+               f'<circle cx="{x + 1136}" cy="{y}" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>'
+               f'<text x="{x + 1148}" y="{y + 4}" font-size="11">keep free: lid pin</text>')
     y += 18
     out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, '
                f'FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2; '
