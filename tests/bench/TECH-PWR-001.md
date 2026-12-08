@@ -1,0 +1,36 @@
+<!-- @req TECH-PWR-001 -->
+# Bench — TECH-PWR-001 12 V power input
+
+**Requirement:** [TECH-PWR-001](../../requirements/technical.md#tech-pwr-001)
+
+## Equipment
+
+- Bench PSU with current limit, multimeter
+- For step 5: LED bar (or load) at 1 A, two fans or loads at 0.5 A
+
+## Setup
+
+1. Bare board, Nano not plugged. PSU set to 12 V, current limit 0.1 A, output off.
+
+## Steps
+
+1. Inspect the input: 2-pole screw terminal, fuse holder on the board, fuse marked 3 A.
+2. Continuity: input "-" terminal to the Nano socket GND pins; input "+" to the Nano socket 5 V and VIN pins.
+3. Wire the PSU to the terminal with bare wire ends (no crimp), switch on. Read the PSU current and the 12 V at each
+   output connector (fan 12 V pins, LED bar "+").
+4. Switch off.
+5. (End of bring-up, Nano plugged and on USB.) Connect all loads, set the LED bar and both fans to 100 %
+   (`SET_PIN`, `SET_FAN_SPEED`), current limit 3 A, run 10 min.
+
+## Pass criteria
+
+- 2-pole screw terminal, takes bare wires; 3 A fuse on the board.
+- Input "-" continuous with the logic GND; input "+" not continuous with the Nano 5 V or VIN (USB carries no load
+  current).
+- 12 V present at every output 12 V pin with the PSU on.
+- Step 5: 2 A total load (1 A LED + 2 x 0.5 A fans) runs 10 min with the fuse intact.
+
+## Results
+
+| Date | Release (tag / commit) | measurements | Pass | By | Notes |
+|------|------------------------|--------------|------|----|-------|
