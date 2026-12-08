@@ -95,7 +95,7 @@ Shopping status: [`shopping.md`](shopping.md).
 |---|---|---|---|
 | — | 1 | perfboard 20 × 14 holes (60 × 40 mm), double-sided, pad per hole | main board (on hand) |
 | — | 1 | perfboard 28 × 6 holes (80 × 20 mm), double-sided, pad per hole | panel (on hand) |
-| U1 | 1 | Arduino Nano type, ATmega328P + CH340G, 5 V, micro-USB | check the chip marking and the crystal (16 MHz) |
+| U1 | 1 | Arduino Nano type, ATmega328P + CH340G, 5 V, micro-USB | ATmega328P and 16 MHz crystal checked on the received board |
 | — | 2 | 15-pin female header, 2.54 mm | Nano socket, rows 8 and 14, columns F–T |
 | Q1, Q2, Q3, Q4 | 4 | IRLZ44N, TO-220 (logic-level) | light (1 A), fan 1, fan 2 (0.5 A), Q4 reverse-polarity switch in the 12 V return (2 A): RDS(on) ≤ 25 mΩ at VGS 5 V, ≤ 25 mW (Q1–Q3), ≤ 0.1 W (Q4), no heatsink. Pins G D S, tab = drain. Standing, leads ~2 mm above the board. Datasheet in `datasheets/`. |
 | F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
@@ -137,8 +137,8 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
 1. **Main board, resistors** (standing, component side). Rows 6–7, body on the row-6 hole, bent lead on row 7: R4
    in holes J7–J6, R2 M7–M6, R17 R7–R6, and the tach diodes CR1 in L7–L6, CR2 in P7–P6, cathode band on row 6 (the fan
    side). The Nano PCB overhangs row 8 by
-   ~1.5 mm: their clearance under it depends on the Nano height on its headers, `nano_z`, not measured yet; check
-   it with the Nano on its headers before soldering these. Rows 1–2: R3 in holes J2–J1, R1 M2–M1, R16 R2–R1, R21 (47 kΩ) B2–B1; R20 (47 kΩ) in holes B6–B7. Keep
+   ~1.5 mm and sits ~8.5 mm up (`nano_z`, measured): its edge stops ~1 mm short of the row-7 leads, so keep each
+   bent lead's loop between rows 6 and 7, not leaning toward row 8; check with the Nano on its headers before soldering these. Rows 1–2: R3 in holes J2–J1, R1 M2–M1, R16 R2–R1, R21 (47 kΩ) B2–B1; R20 (47 kΩ) in holes B6–B7. Keep
    holes A1, A14 and T6 free. *Check:* each resistor reads its value (220 Ω, 10 kΩ, 47 kΩ); each diode ~0.6 V in diode mode with + on row 7, open the
    other way.
 2. **Q1–Q4** standing, leads ~2 mm above the board: Q4 (reverse polarity) G D S in holes B4 C4 D4, Q1 (light) in
@@ -247,11 +247,11 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
   `FAN 1`, `FAN 2`, `LIGHT 1A MAX`, `TEMP 1`–`TEMP 3`, arrows to the front wall; `USB` with an arrow to the
   notch.
 
-Open: the Nano's mounting holes, whether they land on the main-board grid (no keep-out for them in `board.py`
-yet).
+The Nano's mounting holes are not used: the female headers hold it.
 
 `MEASURE` before printing (the grid margins `main0`, `px0`, `pz0` are measured): the
 tallest part (`above`, IRLZ44N standing), the outer-face part sizes (`J1` screw terminal, `FAN_HDR` fan header, `XH2`
 JST-XH), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
-face to the front wall (`panel_gap`), the Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the
-USB axis (`usb_axis`), the TO-220 size (`to220`).
+face to the front wall (`panel_gap`), the TO-220 size (`to220`). The Nano (1.50 mm PCB, ~8.5 mm up, socket
+3.0 mm high and 1.5 mm past the edge) is measured; the USB notch (`usb_open`, 15 × 11 mm) leaves ≥ 2 mm around a
+~11 × 7 mm plug overmold: check it against your cable.

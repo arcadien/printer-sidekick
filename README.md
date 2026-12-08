@@ -66,7 +66,5 @@ See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi'
 - Fan models: does a 4-wire fan accept ~31 kHz (Klipper's AVR hardware PWM gives 16 MHz / 510 ≈ 31.4 kHz at the shortest cycle, not 25 kHz)?
 - Resettable fuse: body size (RGEF300 class) and its clearance to Q3 (`ptc` in `mechanicals/enclosure.scad`).
 - BS170 old stock: check the marking on the parts (pinout D G S, onsemi TO-92 datasheet in `datasheets/`).
-- Nano mounting holes: do they land on the main-board grid? (no keep-out for them in `tools/board.py` yet)
-- Chip marking: confirm ATmega328P (an ATmega168 has too little flash for Klipper) and the 16 MHz crystal.
 - Fan control source: enclosure temperature, MOSFET temperature, or max of both (`fan_generic` now; a `temperature_fan` later).
 - Next steps: buy the parts ([`hardware/shopping.md`](hardware/shopping.md)), measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (listed in [`hardware/assembly.md`](hardware/assembly.md), *Enclosure*), print the enclosure prototype.

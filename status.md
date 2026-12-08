@@ -16,7 +16,8 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
 - Measurements tagged `MEASURE` in `mechanicals/enclosure.scad` (list in `assembly.md`, *Enclosure*); the scad
   asserts F1's tip stays 1 mm clear of Q3.
 - **Main risk:** the Nano PCB overhangs row 8 by ~1.5 mm, over the standing R2, R4, R17, CR1, CR2 (rows 6-7): clearance
-  depends on `nano_z`, check before soldering them.
+  `nano_z` is ~8.5 mm (measured), so the PCB edge stops ~1 mm short of their row-7 leads: keep the loops between
+  rows 6 and 7, check before soldering them. Nano measured 2026-12-08 (328P, 16 MHz, D13 corner as planned).
 - Main board measured 2026-12-08 (grid margins, letters A..T only, 1.0 mm holes). Panel measured too (margins,
   printed letters and numbers). Thickness measured (main 1.5 mm, panel 1.6 mm);
   panel corner holes Ø2 mm, unused. Main board corner holes Ø2 mm
@@ -25,7 +26,7 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
 
 ## Open design points
 
-- README *Open questions* (fan PWM at ~31 kHz, BS170 marking, Nano holes and chip, fan control source).
+- README *Open questions* (fan PWM at ~31 kHz, BS170 marking, fan control source).
 - Light PWM at ~3.9 kHz below 100 %: watch for camera banding.
 - NTC wires W10-W12 are long (114-135 mm): the Nano's A row is on the far side from the panel. Accepted so far.
 - A broken W14 (Q4 gate) after the bench check would go unnoticed (return current shifts onto the USB ground):

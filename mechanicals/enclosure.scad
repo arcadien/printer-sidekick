@@ -45,13 +45,14 @@ function c_x(c) = (20 - (c[0] + c[1]) / 2) * P;      // body centre along x
 function c_z(c) = pz0 + (c[2] - 1) * P;               // pin line height
 
 // Nano type board (ATmega328P + CH340G) on 15-pin female headers in rows 8 and 14, columns F..T, micro-USB toward
-// the right wall. Board 18.30 x 43.85 mm, USB 1.5 mm past it (parts-inventory, Nano, measured 2026-12-06).
-nano = [43.85, 18.3, 1.6];
-nano_z = 8.5;                               // Nano PCB underside above the main board top face (female header). MEASURE
+// the right wall. Board 18.30 x 43.85 x 1.50 mm, USB 1.5 mm past it (measured 2026-12-06 and 2026-12-08: ATmega328P,
+// 16 MHz; CH340 1.68 mm below the PCB, nothing under it).
+nano = [43.85, 18.3, 1.5];
+nano_z = 8.5;                               // Nano PCB underside above the main board top face (female header, ~8.5 measured)
 nano_c = [12 * P, 10 * P];                  // pin field centre: columns F..T, rows 8..14
-usb_out = 1.5;                              // micro-USB socket past the Nano edge
-usb_open = [12, 8];                         // plug overmold, not the socket. MEASURE
-usb_axis = 3.0;                             // socket axis above the Nano PCB underside (1.6 + 2.8 / 2). MEASURE
+usb_out = 1.5;                              // micro-USB socket past the Nano edge (measured)
+usb_open = [15, 11];                        // plug overmold (cable-dependent, ~11 x 7 assumed) + >= 2 mm all round
+usb_axis = nano[2] + 3.0 / 2;               // socket axis above the Nano PCB underside (socket 3.0 mm high, measured)
 
 // F1 resettable fuse (RGEF300 class) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
 // disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. The height counts
@@ -164,7 +165,7 @@ module ghosts() {
     for (r = [8, 14])                        // Nano female headers, columns F..T
         color("dimgray") translate([5 * P - P / 2, (r - 1) * P - P / 2, 0]) cube([15 * P, P, nano_z]);
     color("steelblue", 0.6) translate([nano_c[0] - nano[0] / 2, nano_c[1] - nano[1] / 2, nano_z]) cube(nano);
-    color("silver") translate([nano_c[0] + nano[0] / 2 + usb_out - 5.9, nano_c[1] - 7.65 / 2, nano_z + nano[2]]) cube([5.9, 7.65, 2.8]);
+    color("silver") translate([nano_c[0] + nano[0] / 2 + usb_out - 5.9, nano_c[1] - 7.65 / 2, nano_z + nano[2]]) cube([5.9, 7.65, 3.0]);
     for (q = Q) color("black") translate([q[0] - to220[0] / 2, q[1] - to220[1] / 2, to220_z]) cube(to220);
 }
 
