@@ -2,12 +2,12 @@
 
 Two double-sided pad-per-hole perfboards (2.54 mm pitch, plated through), joined by twelve insulated wires:
 - **main board**, 20 × 14 holes (60 × 40 mm), flat on four corner posts: the Nano, the three IRLZ44N (fan 1, light,
-  fan 2), their gate resistors, the fan control-wire and tach resistors. Columns `A..T` from the left of the component
+  fan 2), their gate resistors and the fan tach diodes. Columns `A..T` from the left of the component
   side, rows `1..14` from the front edge (the panel side); believed to match its silkscreen, to confirm on the board.
 - **panel**, 28 × 6 holes (80 × 20 mm), standing on the box floor between two rails, against the front wall. Outer
   face: the 12 V screw terminal J1, the fan headers J2 and J3, the light J4 and the thermistor JST-XH J5–J7, out
-  through windows in the wall, and the fuse holder F1 above J2, its fuse pulled out through a window. Inner face: the
-  reverse-polarity switch Q4 (AO3401A) with R20 / R21, and the NTC front end. Hole name = `<position><row>`:
+  through windows in the wall. Inner face: the resettable fuse F1, the reverse-polarity switch Q4 (AO3401A) with
+  R20 / R21, the fan control-wire MOSFETs Q5 / Q6 (BS170) and the NTC front end. Hole name = `<position><row>`:
   positions `A..Z, AA, AB` along the long edge (the printed letters, A at the J1 end = right end seen from the
   front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (our convention, numbers not printed; the
   printed face is to confirm on the board). Example: J1 pin 1 is hole A2.
@@ -21,7 +21,7 @@ mirrored on the right; panel: inner face left, outer face right, position A at t
 list of the main buses MB#, panel buses PB#, panel links PL# and wires W#:
 [`renders/board_links.md`](../renders/board_links.md). Both generated and checked by `python3 -I tools/board.py`: no
 short, no split net, no shared hole, at most two leads / wire ends per hole, nothing under a body (Nano, TO-220,
-panel connectors, fuse holder), no link under a raised body, kept-free holes empty.
+panel connectors, fuse), no link under a raised body, kept-free holes empty.
 
 The MCU is an Arduino Nano type board (ATmega328P + CH340G, micro-USB; 18.30 × 43.85 mm) on two 15-pin female
 headers, lying along the rows, component side up, micro-USB at column T toward the right wall. Before soldering
@@ -37,17 +37,17 @@ under it (columns E–T, rows 8–14).
   Kapton worn through on a part at 12 V or drain potential) only pushes ~0.7 mA into the pin's clamp diode.
 - **Reverse polarity** on J1 powers nothing: Q4 (AO3401A, high side) stays off and its body diode blocks. Still check
   the PSU cable's polarity before it meets the board (build step 10).
-- **Fuse**: 3 A blade fuse F1 on the panel, right after J1 (1 A light + 2 × 0.5 A fans, with margin). Pull it out
-  through its window in the front wall; replace it only with a 3 A one.
+- **Fuse**: resettable PTC fuse F1 (16 V, hold 3 A) on the panel's inner face, right after J1 (1 A light + 2 × 0.5 A
+  fans, with margin). It trips on a short (~5–6 A) and resets once the 12 V is off and it has cooled; it does not trip
+  on a 3–5 A overload (accepted: the wires and MOSFETs are rated above that). Nothing to replace.
 - **Mains**: unplug the printer from the wall before working on the PSU terminals (the 230 V input sits on the same
   terminal strip), and refit the PSU cover before switching it back on.
 - The "−" of the light and pin 1 of each fan header are switched, not ground: never tie them to the PSU −.
 
 ## Panel
 
-Outer face, pins on panel row 2 (the fuse holder on row 5); connector bodies cover rows 1–3, so the inner-face parts
-sit in rows 4–6 only, except under the fuse holder (positions E–H, rows 4–6: buses only). One free position between
-connectors.
+Outer face, pins on panel row 2; connector bodies cover rows 1–3, so the inner-face parts sit in rows 4–6, or in
+rows 1–3 of a free position between connectors (R21 at D, Q5 at I, Q6 at N). One free position between connectors.
 
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
@@ -58,12 +58,18 @@ connectors.
 | J5 | R–S | GND, NTC1 | thermistor 1 (TEMP 1), JST-XH 2 |
 | J6 | U–V | GND, NTC2 | thermistor 2 (TEMP 2) |
 | J7 | X–Y | GND, NTC3 | thermistor 3 (TEMP 3) |
-| F1 | E–H (pins E5, H5) | 12V_IN, 12V_F | fuse holder, outer face, row 5; pin spacing `MEASURE` on the holder |
 
-12 V path: J1 + (hole A2) → bus PB1 → F1 (holes E5 → H5) → bus PB2 → Q4 drain (hole K4); Q4 source (hole K5) → buses
-PB3–PB5 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2). Q4 standing on its SOT-23 adapter, G S D in holes K6 K5 K4;
-R20 47 kΩ gate–source in holes L6–L5; R21 47 kΩ gate–ground in holes P6–Q6 (gate bus PB6 from K6 to P6, GND bus PB9
-from Q6 to R5).
+12 V path: J1 + (hole A2) → bus PB1 → F1 (holes A4 → A6, resettable fuse standing on the inner face) → bus PB2 → Q4
+drain (hole D6); Q4 source (hole D5) → buses PB4–PB7 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2). Q4 standing on
+its SOT-23 adapter, G S D in holes D4 D5 D6; R20 47 kΩ gate–source in holes E4–E5; R21 47 kΩ gate–ground in holes
+D2–D1 (gate bus PB3 from E4 to D2; D1 is on the GND bus PB11). F1's disc stands at position A: keep holes B4–B6 free
+of standing parts. Its body (~11 × 17 mm, `MEASURE`) sticks ~19 mm out of the inner face toward Q3, ~2 mm clear by
+estimate: check with the boards in the box before soldering it; if it touches, bend it on its leads away from Q3.
+
+Fan control wires: Q5 (BS170, fan 1) standing in holes I1 I2 I3 = S G D, Q6 (fan 2) in holes N1 N2 N3; drain buses
+PB8 / PB9 to J2 / J3 pin 4 (holes H2, M2); the gates take the wires W4 / W7 (D3 / D11), the sources sit on the GND
+bus PB11. BS170 pins D G S with the flat face toward you, leads down: check it on the datasheet of the stock part
+before soldering (a 2N7000 is S G D).
 
 NTC channels J5–J7: GND at position R, U, X, node at the next position (S, V, Y), 5 V at the one after (T, W, Z).
 Panel holes for J5 (J6, J7 the same, three positions further each): node bus S2–S6; C1 100 nF in holes S5–R5, to
@@ -88,14 +94,14 @@ Shopping status: [`shopping.md`](shopping.md).
 | — | 2 | 15-pin female header, 2.54 mm | Nano socket, rows 8 and 14, columns F–T |
 | Q1, Q2, Q3 | 3 | IRLZ44N, TO-220 (logic-level) | light (1 A), fan 1, fan 2 (0.5 A): RDS(on) ≤ 25 mΩ at VGS 5 V, ≤ 25 mW, no heatsink. Pins G D S, tab = drain. Standing, leads ~2 mm above the board. Datasheet in `datasheets/`. |
 | Q4 | 1 | AO3401A, P-channel, SOT-23, on a SOT-23 to 3-pin SIL adapter (2.54 mm) | reverse-polarity switch, ~0.2 W at 2 A |
-| F1 | 1 | PCB holder for blade fuses (mini ATM assumed) + 3 A blade fuse | size and pin spacing `MEASURE` on the received holder |
+| F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
+| Q5, Q6 | 2 | BS170, N-MOSFET, TO-92, 60 V (old stock) | fan control wires, open drain; pins D G S (check the datasheet) |
 | J1 | 1 | screw terminal 2-pole, 5.08 mm pitch, PCB | 12 V in; size `MEASURE` |
 | J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053 style, keyed) | fans; size `MEASURE` |
 | J4–J7 | 4 | JST-XH 2-pin male, vertical (B2B-XH-A) | light, thermistors |
 | R1, R3, R16 | 3 | 10 kΩ | gate pull-downs (outputs off at boot) |
 | R2, R4, R17 | 3 | 220 Ω | gate series (gate-charge peak under the pin's 40 mA) |
-| R5, R18 | 2 | 1 kΩ | fan control-wire series |
-| R15, R19 | 2 | 4.7 kΩ | tach series protection (the pin's internal pull-up reads the fan) |
+| CR1, CR2 | 2 | 1N4148 (old stock) | tach inputs: anode on D4 / D8 (internal pull-up), cathode band toward the fan wire |
 | R6–R8 | 3 | 47 kΩ | NTC pull-ups (not 4.7 kΩ, see README) |
 | R11–R13 | 3 | 10 kΩ | analog pin series protection |
 | R20, R21 | 2 | 47 kΩ | Q4 gate divider (VGS ≈ −6 V at 12 V) |
@@ -111,7 +117,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | — | 3 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7 (on hand) |
 | — | — | Kapton tape, thermal paste | thermistor mounting (README, *Sensor mounting*) |
 
-Ref numbers R9, R10, R14 are unused (parts of the previous design).
+Ref numbers R5, R9, R10, R14, R15, R18, R19 are unused (parts of previous designs); diodes are CR# because D# names Nano pins.
 
 Wire colours (default convention of the `hardware-rbd-extension` plugin): black GND, red 12 V, red with a white band
 5 V, yellow tach, brown PWM, switched "−" (light, fans) and analog. The AKZ692 screw terminals
@@ -123,10 +129,12 @@ Each step ends with its check; do not go on with a failed check. Unpowered check
 the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
 
 1. **Main board, resistors** (standing, component side). Rows 6–7, body on the row-6 hole, bent lead on row 7: R4
-   in holes J7–J6, R5 K7–K6, R15 L7–L6, R2 M7–M6, R19 P7–P6, R17 R7–R6, R18 S7–S6. The Nano PCB overhangs row 8 by
+   in holes J7–J6, R2 M7–M6, R17 R7–R6, and the tach diodes CR1 in L7–L6, CR2 in P7–P6, cathode band on row 6 (the fan
+   side). The Nano PCB overhangs row 8 by
    ~1.5 mm: their clearance under it depends on the Nano height on its headers, `nano_z`, not measured yet; check
    it with the Nano on its headers before soldering these. Rows 1–2: R3 in holes J2–J1, R1 M2–M1, R16 R2–R1. Keep
-   holes A1, A14 and T6 free. *Check:* each reads its value (220 Ω, 1 kΩ, 4.7 kΩ, 10 kΩ).
+   holes A1, A14 and T6 free. *Check:* each resistor reads its value (220 Ω, 10 kΩ); each diode ~0.6 V in diode mode with + on row 7, open the
+   other way.
 2. **Q1, Q2, Q3** standing, leads ~2 mm above the board: Q1 (light) G D S in holes M4 N4 O4 and Q3 (fan 2) in holes
    R4 S4 T4, tab (drain) toward the back (row 5); Q2 (fan 1) turned round, tab toward the front (row 3), G D S in
    holes J4 I4 H4. *Check:* gate to source open; drain to source open with the meter + on the drain, a diode drop
@@ -142,28 +150,32 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    wires) with their W number at both ends. These joints sit under the board once it is in the box: make them now.
    *Check:* continuity from each wire end to its hole (W1 N1 GND, W2 N4 Q1 drain, W3 I4 Q2 drain, W4 K6, W5 L6,
    W6 S4 Q3 drain, W7 S6, W8 P6, W9 I14 5V, W10–W12 N14–P14).
-6. **Panel, outer face**: J1–J7 with their pins on row 2, F1 with its pins in holes E5 and H5 (table above), all
-   soldered on the inner face. *Check:* no continuity between neighbouring pins.
-7. **Panel, inner face** (standing, rows 4–6 only): Q4 on its adapter (holes K6 K5 K4 = G S D), R20, R21, then
+6. **Panel, outer face**: J1–J7 with their pins on row 2 (table above), all soldered on the inner face. *Check:* no continuity between neighbouring pins.
+7. **Panel, inner face** (standing): F1 (holes A4, A6), Q4 on its adapter (holes D4 D5 D6 = G S D), R20, R21, Q5 and
+   Q6 (holes I1 I2 I3 and N1 N2 N3 = S G D), then
    R6–R8, C1–C3, R11–R13 (NTC section above); trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the
-   front wall, `panel_gap`, `MEASURE`). Then **buses PB1–PB18** (inner face) and the **5 V links PL1–PL2** (red with
+   front wall, `panel_gap`, `MEASURE`). Then **buses PB1–PB20** (inner face) and the **5 V links PL1–PL2** (red with
    white bands, insulated: they cross the GND and node buses). Then the **panel ends of W1–W12** on the inner face
-   (panel holes D1, P2, E2, H2, G2, J2, M2, L2, T5, T6, W6, Z6), before the panel stands in its rails. *Check:* each
+   (panel holes D1, P2, E2, I2, G2, J2, N2, L2, T5, T6, W6, Z6), before the panel stands in its rails. *Check:* each
    flagged wire's W number matches its panel hole (`renders/board_links.md`); continuity J1 + (hole A2) to F1 (hole
-   E5); continuity between panel holes K5, F2, K2, O2 (12V after Q4); continuity between panel holes C2, R2, U2,
-   X2, D1 (GND); in diode mode ~0.6 V from hole K4 (+, Q4 drain) to K5 (Q4 source, body diode), open the other way;
-   47 kΩ from K6 to K5 and 47 kΩ from K6 to C2; ~94 kΩ (R20 + R21) from K5 to GND, not a short; each thermistor pin 2 reads
+   A4); F1 under 0.1 Ω from A4 to A6; continuity between panel holes D5, F2, K2, O2 (12V after Q4); continuity between panel holes C2, R2, U2,
+   X2, D1 (GND); in diode mode ~0.6 V from hole D6 (+, Q4 drain) to D5 (Q4 source, body diode), open the other way;
+   47 kΩ from D4 to D5 and 47 kΩ from D4 to C2; ~94 kΩ (R20 + R21) from D5 to GND; Q5: open from H2 (J2 pin 4, +) to
+   I1 (GND), ~0.5 V with + on I1 (body diode), Q6 the same from M2 to N1, not a short; each thermistor pin 2 reads
    47 kΩ to panel hole T3 and 10 kΩ to its panel hole T6, W6, Z6; continuity J4 pin 2 to main hole N4, J2 pin 1 to
-   I4, J3 pin 1 to S4, J2 pin 4 to K6, J2 pin 3 to L6, J3 pin 4 to S6, J3 pin 3 to P6, J1 − to main hole I8.
+   I4, J3 pin 1 to S4, J2 pin 4 to Q5 drain (panel hole I3), J3 pin 4 to Q6
+   drain (N3), main hole K6 to Q5 gate (I2), S6 to Q6 gate (N2), J2 pin 3 to L6, J3 pin 3 to P6, J1 − to main hole I8.
 8. **Before the Nano goes in**, with the meter on the header sockets:
    - 12V to 5 V, 5 V to GND: no continuity (with no thermistor plugged the 47 kΩ pull-ups end on an open node);
      12V to GND: ~94 kΩ (R20 + R21), not a short;
    - no continuity from J1 + to any Nano header socket;
    - each XH thermistor pin 2 reaches its analog socket through 10 kΩ (J5 → A3, J6 → A2, J7 → A1);
    - D2 socket → 220 Ω → Q2 gate (hole J4), D5 socket → 220 Ω → Q1 gate (hole M4), D10 socket → 220 Ω → Q3 gate
-     (hole R4); D3 → 1 kΩ → J2 pin 4, D11 → 1 kΩ → J3 pin 4; D4 → 4.7 kΩ → J2 pin 3, D8 → 4.7 kΩ → J3 pin 3.
-9. **Into the box**: the panel in its rails, outer face to the front wall, connectors and fuse holder through their
-   windows; then the main board on its corner posts, wires folded under it. *Check:* the boards sit flat, no wire
+     (hole R4); D3 socket to Q5 gate (panel hole I2) and D11 to Q6 gate (N2): continuity; D3 / D11 to J2 / J3 pin 4: open
+     (the BS170 isolates them); D4 → J2 pin 3 and D8 → J3 pin 3: ~0.6 V in diode mode with + on the socket, open
+     the other way (CR1, CR2).
+9. **Into the box**: the panel in its rails, outer face to the front wall, connectors through their windows; then
+   the main board on its corner posts, wires folded under it. *Check:* the boards sit flat, no wire
    pinched under a corner.
 10. **Cables**, printer unplugged from the wall while you work on the PSU terminals (Safety):
     - PSU cable, red / black 0.5 mm²: ring or spade terminals on the PSU's V+ / V−; the board end stripped ~6 mm,
@@ -171,7 +183,7 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
     - Light cable: red to J4 pin 1 (+12 V), brown to pin 2 (−); the far end soldered at the LED bar.
     - Fans: their own plugs, no change (4-pin, or 3-pin / 2-pin on the first pins, keyed by the header).
     - *Check*, PSU cover back on, mains on, nothing on the board: +12 V on the red wire against the black one.
-11. **12 V alone** (no Nano, no USB): 3 A fuse in F1, PSU cable into J1, then mains on. *Check:* 12 V on J2 pin 2,
+11. **12 V alone** (no Nano, no USB): PSU cable into J1, then mains on. *Check:* 12 V on J2 pin 2,
     J3 pin 2, J4 pin 1 against J1 −, nowhere else.
 12. **Nano**: in its headers, USB toward the right wall. Plug the USB into the Pi, 12 V off. *Check:* `ls
     /dev/serial/by-id` shows the CH340; 5 V on the panel's 5 V buses (hole T3).
@@ -200,8 +212,9 @@ The light's "−" is switched, not ground: it is brown, never black.
 ## Klipper
 
 Pins and settings: [`klipper/sidekick.cfg`](../klipper/sidekick.cfg). NTC1 = A3 = `PC3` (J5), NTC2 = A2 = `PC2` (J6),
-NTC3 = A1 = `PC1` (J7); light (Q1) D5 = `PD5`; fan 1: switch (Q2) D2 = `PD2`, control wire D3 = `PD3`, tach D4 =
-`^PD4`; fan 2: switch (Q3) D10 = `PB2`, control wire D11 = `PB3`, tach D8 = `^PB0`. Each fan has a 4-wire and a
+NTC3 = A1 = `PC1` (J7); light (Q1) D5 = `PD5`; fan 1: switch (Q2) D2 = `PD2`, control wire D3 = `!PD3`, tach D4 =
+`^PD4`; fan 2: switch (Q3) D10 = `PB2`, control wire D11 = `!PB3`, tach D8 = `^PB0`; the control wires are
+inverted (`!`: the BS170 pulls the wire low when the pin is high). Each fan has a 4-wire and a
 2/3-wire variant in the cfg. The 10 kΩ series resistors carry no current: no Klipper setting for them.
 
 ## Enclosure (prototype)
@@ -215,11 +228,11 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
   the wires leaving under it).
 - Panel standing on the floor between two rails, against the front wall; one window per connector in that wall
   (plugs go in from outside, the box stays closed). Above J1 the window leaves room for the wires entering the
-  terminal from above; the fuse window above J2 runs down into J2's.
+  terminal from above.
 - Right wall: a notch for the Nano's micro-USB plug, open to the top, closed by the lid (its lip has a gap there).
 - Lid: friction fit on a locating lip; hold-down pins on main holes A1, A14, T6; three slotted blocks capturing the
   panel's top edge; engraved 0.6 mm along each connector's axis: `12V IN` with `+` / `-` at the terminal pins,
-  `FAN 1  FUSE 3A`, `FAN 2`, `LIGHT 1A MAX`, `TEMP 1`–`TEMP 3`, arrows to the front wall; `USB` with an arrow to the
+  `FAN 1`, `FAN 2`, `LIGHT 1A MAX`, `TEMP 1`–`TEMP 3`, arrows to the front wall; `USB` with an arrow to the
   notch.
 
 Open: the Nano's mounting holes, whether they land on the main-board grid (no keep-out for them in `board.py`
@@ -227,6 +240,6 @@ yet).
 
 `MEASURE` before printing: the main board's grid centring on the board (`main0`), the panel's (`px0`, `pz0`), the
 tallest part (`above`, IRLZ44N standing), the outer-face part sizes (`J1` screw terminal, `FAN_HDR` fan header, `XH2`
-JST-XH, `F1` fuse holder; also F1's pin spacing in `tools/board.py`, drawn 7.62 mm), the gap from the panel's outer
+JST-XH), the resettable fuse's body and leads (`ptc`, `ptc_lead`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the
 USB axis (`usb_axis`), the TO-220 size (`to220`).

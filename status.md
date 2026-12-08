@@ -2,6 +2,18 @@
 
 Hand-over note for the next session. Last pushed commit: `8a0f4c6`; later commits are local, not pushed.
 
+## Design change 2026-12-08 (local commits, not pushed): PTC fuse, tach diodes, BS170
+
+Same requirements (TECH-PWR-001, FUNC-FAN-001, FUNC-FAN-002), user-approved:
+- F1: resettable PTC 16 V / hold 3 A (RGEF300 class) standing on the panel inner face at position A (holes A4, A6);
+  Q4 moved to D4-D6, R20 E4-E5, R21 D2-D1; 12 V runs along panel row 5. Fuse window and `FUSE 3A` label gone.
+- Tach: 1N4148 CR1 / CR2 replace R15 / R19 (same holes, cathode on row 6), `^` kept.
+- PWM: BS170 Q5 / Q6 open-drain on the panel (holes I1-I3, N1-N3 = S G D), gates on W4 / W7 (D3 / D11 direct),
+  R5 / R18 gone; cfg PWM pins inverted (`!PD3`, `!PB3`).
+- Open: PTC body size and its ~2 mm clearance to Q3 (`ptc` in the scad, estimate); BS170 stock pinout to check;
+  bench sheets TECH-PWR-001 (fuse holder / "fuse intact") and FUNC-FAN-001 step 1 (pins 3-4 "continuity to the
+  Nano") no longer match: to update through the test workflow.
+
 ## Hardware change for the 9 validated requirements: DONE 2026-12-08 (local commits, not pushed)
 
 - Sources implement `docs/architecture.md`: 2 fans (PC fan headers J2/J3, IRLZ44N Q2/Q3 low side, D2/D3/D4 and
@@ -9,8 +21,8 @@ Hand-over note for the next session. Last pushed commit: `8a0f4c6`; later commit
   screw terminal J1 -> 3 A blade fuse F1 (panel outer face, above fan 1, window) -> AO3401A Q4 high side on a SOT-23
   adapter, 47k/47k gate divider.
 - Shopping list: `hardware/shopping.md`. IRLZ44N quantity now 3.
-- Open: fuse size (mini ATM assumed) and holder; outer-face part sizes `J1`, `FAN_HDR`, `XH2`, `F1` (`MEASURE` in the
-  scad) and F1 pin spacing (board.py, drawn 7.62 mm); `renders/board.svg` label overlaps not checked visually.
+- Open (fuse items superseded by the PTC above): outer-face part sizes `J1`, `FAN_HDR`, `XH2` (`MEASURE` in the
+  scad); `renders/board.svg` label overlaps not checked visually.
 - Next: buy, measure, then the bench sheets (`tests/bench/bring-up.md`).
 
 The sections below describe the previous design (4 NTC, 1 fan, 2 lights, XH-3 power input), kept for reference.
