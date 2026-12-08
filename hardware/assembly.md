@@ -250,8 +250,8 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 The Nano's mounting holes are not used: the female headers hold it.
 
 `MEASURE` before printing (the grid margins `main0`, `px0`, `pz0` are measured): the
-tallest part (`above`, IRLZ44N standing), the outer-face part sizes (`J1` screw terminal, `FAN_HDR` fan header; `XH2`
-JST-XH is measured), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
+tallest part (`above`, IRLZ44N standing), the outer-face sizes (`J1` screw terminal; the fan header `FAN_HDR`, 10.20 × 5.84 × 7.50 mm, only for its pin
+line offset; `XH2` JST-XH is measured), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the TO-220 size (`to220`). The Nano (1.50 mm PCB, ~8.5 mm up, socket
 3.0 mm high and 1.5 mm past the edge) is measured; the USB notch (`usb_open`, 15 × 11 mm) leaves ≥ 2 mm around a
 ~11 × 7 mm plug overmold: check it against your cable.
