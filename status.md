@@ -1,6 +1,19 @@
 # Status (2026-12-08)
 
-Hand-over note for the next session. Last pushed commit: `8a0f4c6`.
+Hand-over note for the next session. Last pushed commit: `8a0f4c6`; later commits are local, not pushed.
+
+## Hardware change for the 9 validated requirements: DONE 2026-12-08 (local commits, not pushed)
+
+- Sources implement `docs/architecture.md`: 2 fans (PC fan headers J2/J3, IRLZ44N Q2/Q3 low side, D2/D3/D4 and
+  D10/D11/D8), 1 light (Q1, D5, ~3.9 kHz), 3 NTC (A3-A1; the 4th is dropped, no room on the panel), 12 V on a 5.08 mm
+  screw terminal J1 -> 3 A blade fuse F1 (panel outer face, above fan 1, window) -> AO3401A Q4 high side on a SOT-23
+  adapter, 47k/47k gate divider.
+- Shopping list: `hardware/shopping.md`. IRLZ44N quantity now 3.
+- Open: fuse size (mini ATM assumed) and holder; outer-face part sizes `J1`, `FAN_HDR`, `XH2`, `F1` (`MEASURE` in the
+  scad) and F1 pin spacing (board.py, drawn 7.62 mm); `renders/board.svg` label overlaps not checked visually.
+- Next: buy, measure, then the bench sheets (`tests/bench/bring-up.md`).
+
+The sections below describe the previous design (4 NTC, 1 fan, 2 lights, XH-3 power input), kept for reference.
 
 ## Working tree
 

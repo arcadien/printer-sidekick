@@ -1,6 +1,6 @@
 # printer-sidekick
 
-Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the embedded Raspberry Pi 4, driving the enclosure fan, two lights and several temperature sensors from two small perfboards: a main board, and an XH panel standing against the box's front wall that carries every outside connection as a JST-XH ([`hardware/assembly.md`](hardware/assembly.md)).
+Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the embedded Raspberry Pi 4, driving two 12 V fans, one LED bar and three temperature sensors from two small perfboards: a main board, and a panel standing against the box's front wall that carries every outside connection (12 V screw terminal and fuse, PC fan headers, JST-XH) ([`hardware/assembly.md`](hardware/assembly.md)). Requirements: `requirements/`; design: [`docs/architecture.md`](docs/architecture.md); bench sheets: `tests/bench/`; shopping list: [`hardware/shopping.md`](hardware/shopping.md).
 
 Status: **design notes only** (2026-11-28), nothing built or flashed yet. To revisit.
 
@@ -33,28 +33,27 @@ Klipper uses timer1 for its system clock on AVR, so **D9/D10 cannot do hardware 
 
 | Function | Nano pin | Klipper name |
 |---|---|---|
-| Fan PWM | D3 | `PD3` |
-| Fan tach | D2 | `^PD2` |
-| Light 1 | D6 | `PD6` |
-| Light 2 | D5 | `PD5` |
-| Temperatures 1-4 (NTC 100k 3950) | A3-A0 | `PC3`-`PC0` |
-| Spare (I²C later) | A4, A5 | `PC4`, `PC5` |
+| Fan 1 supply switch / control wire / tach | D2 / D3 / D4 | `PD2` / `PD3` / `^PD4` |
+| Light | D5 | `PD5` |
+| Fan 2 tach / supply switch / control wire | D8 / D10 / D11 | `^PB0` / `PB2` / `PB3` |
+| Temperatures 1-3 (NTC 100k or 50k, beta 3950) | A3-A1 | `PC3`-`PC1` |
+| Spare (I²C later on A4, A5) | D6, D7, D9, D12, A0, A4, A5 | |
+
+A fan supply switch needs no hardware PWM: on/off `enable_pin` for a 4-wire fan, Klipper software PWM for a 2/3-wire
+fan. Each MOSFET gate lies in the column of its Nano pin on the main board ([`docs/architecture.md`](docs/architecture.md)).
 
 DS18B20 is not an option on the Nano: Klipper supports it only through the Linux host MCU.
 
 ## Circuit
 
-- **12 V in**: JST-XH 3-pin (12 V on pin 3, so it cannot go into a 2-pin thermistor socket), 3 A inline blade fuse at the PSU (two lights at 1 A max each, plus the fan). 12 V ground tied to the Nano GND.
+- **12 V in**: 2-pole screw terminal (5.08 mm), then a 3 A blade fuse in a PCB holder on the panel (1 A light + 2 × 0.5 A fans, with margin; pulled out through a window in the front wall), then the reverse-polarity switch: AO3401A P-MOSFET on the high side, drain on the fuse side, source on the load side, gate on a 47 kΩ / 47 kΩ divider (VGS ≈ −6 V at 12 V, half its ±12 V rating). Reversed, the body diode blocks and VGS is 0: nothing is powered. High side because the 12 V ground is the USB ground: a switch in the ground return would be bypassed through the USB cable. The fuse comes first so it protects the switch too. 12 V ground tied to the Nano GND.
 - **Link to the Pi**: Pi USB → the Nano's micro-USB (CH340G on board). DTR resets the ATmega through the on-board 100 nF: Klipper restarts the MCU this way and avrdude uses it to flash.
 - **Nano power**: 5 V from USB only, nothing on VIN (12 V on VIN would heat the regulator for nothing). Its CH340G is tied to the 5 V rail: the board stays USB-powered, as here.
-- **Each light**: JST-XH "+12 V / − switched", **1 A max**, low-side logic-level N-MOSFET IRLZ44N (TO-220, to order; RDS(on) ≤ 25 mΩ at a 5 V gate, so ~25 mW at 1 A, no heatsink; standing, leads ~2 mm above the board). The 12 V LED strip draws 5.76 W/m = 0.48 A/m, so ~2 m per light. 220 Ω gate series resistor (100 Ω let the gate-charge peak reach ~50 mA, above the ATmega's 40 mA), 10 kΩ gate pull-down (off at boot). The old-stock IRFZ44N / IRF540N / IRF520 need a 10 V gate and the BS170 / BC337 only switch ~0.2 A from a pin: not used.
-- **4-wire fan**: JST-XH 4, re-crimped in the order GND, PWM, 12 V, tach (a forced 12 V plug then meets GND/12 V, or the 1 kΩ / 4.7 kΩ series resistors), 12 V permanent, PWM wire to D3 through 1 kΩ, tach to D2 through 4.7 kΩ (internal pull-up). Many 4-wire fans do not stop at 0 % PWM: add a MOSFET on the fan 12 V if a full stop is needed.
-- **Each NTC**: 5 V → 47 kΩ → node → NTC → GND (47 kΩ, not the usual hotend 4.7 kΩ: with a 100k NTC, 4.7 kΩ puts the node at 4.78 V at 25 °C, no resolution; 47 kΩ gives 3.4 V at 25 °C, 0.65 V at 100 °C), 100 nF node–GND against bed switching noise, 10 kΩ from the node to An (12 V on a node, from a worn Kapton or a wrong plug, then only pushes ~0.7 mA into the clamp diode), JST-XH 2 (the thermistors are already crimped).
+- **Light**: JST-XH "+12 V / − switched", **1 A max**, low-side logic-level N-MOSFET IRLZ44N (TO-220; RDS(on) ≤ 25 mΩ at a 5 V gate, so ~25 mW at 1 A, no heatsink; standing, leads ~2 mm above the board). The 12 V LED strip draws 5.76 W/m = 0.48 A/m, so ~2 m. 220 Ω gate series resistor (100 Ω let the gate-charge peak reach ~50 mA, above the ATmega's 40 mA), 10 kΩ gate pull-down (off at boot). The old-stock IRFZ44N / IRF540N / IRF520 need a 10 V gate and the BS170 / BC337 only switch ~0.2 A from a pin: not used.
+- **Each fan** (2 outputs): 4-pin PC fan header, 2.54 mm (Molex 47053 style): pin 1 GND switched, 2 +12 V, 3 tach, 4 PWM control wire; a 2- or 3-pin fan plug fits the first pins, keyed. Low-side IRLZ44N in the fan's ground (0.5 A max, ~6 mW), same gate network as the light. Control wire driven from a hardware PWM pin through 1 kΩ (the fan pulls it up to ≤ 5 V; the resistor bounds the current when the fan's ground is switched off). Tach through 4.7 kΩ to a pin with its internal pull-up. Fan type chosen in Klipper: 4-wire = PWM on the control wire, MOSFET as `enable_pin` (0 % stops even a fan that idles at 0 % PWM); 2/3-wire = MOSFET switched by software PWM, tach valid at 100 % only.
+- **Each NTC**: 5 V → 47 kΩ → node → NTC → GND (47 kΩ, not the usual hotend 4.7 kΩ: with a 100k NTC, 4.7 kΩ puts the node at 4.78 V at 25 °C, no resolution; 47 kΩ gives 3.4 V at 25 °C, 0.65 V at 100 °C), 100 nF node–GND against bed switching noise, 10 kΩ from the node to An (12 V on a node, from a worn Kapton, then only pushes ~0.7 mA into the clamp diode), JST-XH 2 (the thermistors are already crimped). Thermistor type (100k or 50k, beta 3950) chosen in the Klipper config. Three inputs: a fourth does not fit on the panel's 28 positions.
 - **Sensor mounting**: on the heatsink close to the MOSFET tab, second one on the "−" bed screw terminal (a loose terminal heats before the MOSFET and is what usually burns). Kapton + a dab of thermal paste: tab and "−" terminal are at drain potential, not ground.
-- **Light 2 series resistor R10** (on the XH panel): a 0 Ω wire link for a 12 V LED strip (its resistors are on the strip). For bare IR LEDs, a resistor sized from their current and count, or a constant-current driver.
-- **IR LEDs** (if light 2 drives them): Only useful if the camera is a NoIR ov5647 (standard one has an IR-cut filter; test: point a TV remote at it, the camera must see its LED blink).
-  - Wavelength: **850/875 nm**. CMOS sensors like the ov5647 are roughly twice as sensitive there as at 940 nm, so a brighter, less noisy image for the same LED power. 940 nm is fully invisible to the eye, 850/875 nm shows a faint red glow: irrelevant inside a printer.
-- **PWM frequency**: Klipper's AVR hardware PWM is phase-correct and `cycle_time` only selects the prescaler: on timer0 (D5/D6), `0.001` gives 16 MHz / 510 / 8 ≈ 3.9 kHz (IRLZ44N switching loss ~60 mW, no heatsink), `0.002` gives ≈ 490 Hz, the old `0.0001` gave ≈ 31 kHz (~0.5 W). 3.9 kHz is kept: low loss, and less camera banding than 490 Hz. If a camera still shows banding below 100 % duty, run the lights at 100 % while filming.
+- **PWM frequency**: Klipper's AVR hardware PWM is phase-correct and `cycle_time` only selects the prescaler: on timer0 (D5, the light), `0.001` gives 16 MHz / 510 / 8 ≈ 3.9 kHz (IRLZ44N switching loss ~60 mW, no heatsink), `0.002` gives ≈ 490 Hz, the old `0.0001` gave ≈ 31 kHz (~0.5 W). 3.9 kHz is kept: low loss, and less camera banding than 490 Hz. If a camera still shows banding below 100 % duty, run the light at 100 % while filming.
 
 ## Klipper config (draft)
 
@@ -62,8 +61,10 @@ See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi'
 
 ## Open questions
 
-- Fan model (does it accept ~31 kHz; Klipper's AVR hardware PWM gives 16 MHz / 510 ≈ 31.4 kHz at the shortest cycle, not 25 kHz).
+- Fan models: does a 4-wire fan accept ~31 kHz (Klipper's AVR hardware PWM gives 16 MHz / 510 ≈ 31.4 kHz at the shortest cycle, not 25 kHz)?
+- Fuse holder: blade size of the ordered fuses (mini ATM assumed), holder included or not, its pin spacing.
+- AO3401A at 2 A: ~0.2 W in a SOT-23 on an adapter, not measured (bench sheet TECH-PWR-001, step 5).
 - Nano mounting holes: do they land on the main-board grid? (no keep-out for them in `tools/board.py` yet)
 - Chip marking: confirm ATmega328P (an ATmega168 has too little flash for Klipper) and the 16 MHz crystal.
-- Fan control source: enclosure temperature, MOSFET temperature, or max of both.
-- Next steps: measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (main board and panel grid centring `main0`, `px0`, `pz0`, `above`, `xh_h`, `panel_gap`, `nano_z`, `usb_open`, `usb_axis`, `to220`), print the enclosure prototype ([`hardware/assembly.md`](hardware/assembly.md)); a KiCad schematic later.
+- Fan control source: enclosure temperature, MOSFET temperature, or max of both (`fan_generic` now; a `temperature_fan` later).
+- Next steps: buy the parts ([`hardware/shopping.md`](hardware/shopping.md)), measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (listed in [`hardware/assembly.md`](hardware/assembly.md), *Enclosure*), print the enclosure prototype; a KiCad schematic later.
