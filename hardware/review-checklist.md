@@ -33,7 +33,7 @@ comments of `mechanicals/enclosure.scad`.
   in the docs, never as facts; every `MEASURE` listed in `assembly.md` is tagged `MEASURE` in the scad.
 - Transistor current claims follow from the drive the circuit gives (pin current, gate voltage), not from the part's
   absolute maximum.
-- Board sizes are written columns × rows, holes then mm, as in `board.py`.
+- Board sizes are written long side × short side (positions × rows for the panel), holes then mm, as in `board.py`.
 - Net names in tables are spelled as in `board.py` (ASCII `-`, real net names, not "fan" / "NTC").
 - Enclosure: the outside size in `assembly.md` matches the scad's `outside_mm` echo; the 3MF holds two objects
   (base, lid); scad ghosts match `board.py` sizes; no part outside the walls the docs don't mention.

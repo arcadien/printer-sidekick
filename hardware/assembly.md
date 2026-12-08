@@ -15,7 +15,7 @@ No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) s
 the main board) or an inter-board wire W1–W10.
 
 Hole plan of both boards: [`renders/board.svg`](../renders/board.svg) (component sides on the left, copper sides
-mirrored on the right; key under the drawing). Cut list of the main buses MB#, panel buses PB#, panel links PL#
+mirrored on the right; panel: inner face left, outer face right, position A at the top; key under the drawing). Cut list of the main buses MB#, panel buses PB#, panel links PL#
 and wires W#:
 [`renders/board_links.md`](../renders/board_links.md). Both generated and checked by `python3 -I tools/board.py`: no
 short, no split net, no shared hole, at most two leads / wire ends per hole, nothing under a body (Nano, TO-220, XH),
@@ -138,7 +138,7 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    `MEASURE`). Then **buses PB1–PB19** (inner face) and the **5 V links PL1–PL3** (red with white bands, insulated:
    they cross the GND and node buses). Then the **panel ends of W1–W10** on the inner face (panel holes E1, G2, J5,
    M2, O2, S5, S6, V6, Y6, AB6), before the panel stands in its rails. *Check:* each brown wire's W flag matches its
-   panel hole (W2 G2, W3 J5, W4 M2, W7 S6, W8 V6, W9 Y6, W10 AB6); continuity between panel holes D2, F2, I2, N2
+   panel hole (wire W2 → hole G2, W3 → J5, W4 → M2, W7 → S6, W8 → V6, W9 → Y6, W10 → AB6); continuity between panel holes D2, F2, I2, N2
    (12V); continuity between panel holes B2, L2, Q2, T2, W2, Z2 (GND); no continuity 12V to GND; each thermistor
    pin 2 reads 47 kΩ to panel hole S3 and 10 kΩ to its panel hole S6, V6, Y6, AB6; continuity J2 pin 2 to main hole
    S4, J3 pin 2 to main hole N4 (through R10, 0 Ω), J4 pin 2 to main hole K6 (R5's lead), J4 pin 4 to main hole J6

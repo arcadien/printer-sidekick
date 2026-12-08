@@ -1,6 +1,6 @@
 # Status (2026-12-08)
 
-Hand-over note for the next session. Last pushed commit: `870c213`; the doc review fixes below are committed after it.
+Hand-over note for the next session. Last pushed commit: `8a0f4c6`.
 
 ## Working tree
 
@@ -101,7 +101,7 @@ Next: per finding choose fix / accepted / false positive (accepted -> project ch
 
 ## Still open (questions for the user, 2026-12-08)
 
-- Pushed 2026-12-08: `50039cc`, `cc2c856`, `36d19ee` (perfboard redesign).
+- Pushed 2026-12-08: `50039cc`, `cc2c856`, `36d19ee` (perfboard redesign); `fd2ba90`, `7a5391b`, `8a0f4c6` (doc review).
 - **Measure on the real parts** (tagged `MEASURE` in `mechanicals/enclosure.scad`):
   - hole grid centring on the 60 x 40 and 80 x 20 perfboards (`main0`, `px0`, `pz0`);
   - IRLZ44N standing height, leads + body + tab (`to220`, `above` = 19 mm under the lid);
@@ -126,6 +126,9 @@ User chose: panel standing, XH out through the front-wall window; J1 stays XH-3.
 Pad-per-hole PTH boards: model `buses` (net, polyline of holes, bare tinned wire) instead of strip `cuts`; links
 (insulated) and inter-board `wires` count as hole ends (max 2 per hole with a lead).
 
+Panel hole names in these notes are the INTERNAL `board.py` names `<col A-F><pos 1-28>`
+(`panel_name()` converts: B4 -> D2).
+
 **Main 20 x 14 (cols A-T, rows 1-14), real board 60 x 40 (grid centred: margins 5.87 x, 3.49 y).**
 - Nano rotated (USB +x, no mirror): NANO_RIGHT[i] at col T-i row 8 (D6 N8, D5 M8, D3 K8, D2 J8, GND I8);
   NANO_LEFT[i] at col T-i row 14 (A0 Q14, A1 P14, A2 O14, A3 N14, 5V I14, GND G14). Body keep-out cols E-T rows 8-14.
@@ -140,10 +143,10 @@ Pad-per-hole PTH boards: model `buses` (net, polyline of holes, bare tinned wire
 - 12V: B4-F4-F14-B14, F6-B6, F9-B9. GND: A2-A26, A2-B2, A12-B12, A(g)-E(g) for g = 17, 20, 23, 26.
 - L2-: B10-D10, R10 0R D10-E10 (L2D). NTC k (g = 17, 20, 23, 26): node bus B(g+1)-F(g+1); Ck E(g+1)-E(g);
   47k D(g+1)-D(g+2); 10k F(g+1)-F(g+2) = A(4-k) pad; 5V bus C(g+2)-E(g+2); 5V links C19-C22-C25-C28.
-- Inter-board wires (main -> panel): GND N1-A5 (0.5 mm2), L1- S4-B7, L2D N4-E10, FAN_PWM K6-B13, TACH J6-B15,
+- Inter-board wires (main -> panel): GND N1-A5 (0.5 mm²), L1- S4-B7, L2D N4-E10, FAN_PWM K6-B13, TACH J6-B15,
   5V I14-E19, A3 N14-F19, A2 O14-F22, A1 P14-F25, A0 Q14-F28. Length = Manhattan + 20 mm.
 **Box geometry (origin main A1 top face):** panel position k at x = (20 - k) * 2.54, outer face y = -17.6, bottom on
 floor top z = -5.6 (col A z = -1.95, XH line col B z = 0.59); floor rails both sides of the panel; inner x
-[-26.5, 54.6], y [-18.8, 37.0]; above = 19 (TO-220 top ~17.6, MEASURE); outside ~85 x 60 x 28.6. USB notch right wall
+[-26.5, 54.6], y [-18.8, 37.0]; above = 19 (TO-220 top ~17.2, MEASURE); outside ~85 x 60 x 28.6. USB notch right wall
 at y 25.4, z 11.5. Lid labels rotated 90 deg along y at each XH x, arrows to the front wall.
 Then: docs via a subagent (assembly.md rewrite, README), doc-reviewer, commits.
