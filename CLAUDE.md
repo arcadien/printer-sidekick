@@ -20,7 +20,7 @@ state of the current session: `status.md` (read it first when resuming).
 ## Conventions
 - Hardware changes go through `/hardware-rbd-extension:hw-change`; docs in English.
 - Wire colours: plugin defaults (red/black 12 V pairs, red/brown light cables: a light's "-" is switched, brown, never
-  black; yellow D2 tach, brown other signals).
+  black; yellow fan tach (D4 / D8), brown other signals).
 - Unknown dimensions are tagged `MEASURE` in the scad and written as open in the docs, never as facts.
 - Requirement-based development (`/rbd`, `.rbd/config.yml`, `requirements/`): every change comes from a requirement
   ID (`FUNC-LIGHT-001`, levels: subsystem). Commits `req|test|feat|tech|perf|ui|conf|plat|arch(<ID>):`, `plan:` for
