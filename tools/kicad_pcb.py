@@ -5,8 +5,8 @@ them; bare buses are 0.6 mm tracks on the face they are soldered on (B.Cu on bot
 tracks on F.Cu routed between the pads; inter-board wires are only their end pads, labelled W# on the silkscreen.
 Main board: F = component side, B = copper side. Panel: F = outer face (connectors), B = inner face (fuse, BS170,
 NTC front end, buses), so the bottom view is the inner face seen from inside the box.
-Not a board to manufacture: the copper side is made of wires. Main-board grid offsets measured (enclosure.scad
-`main0`); the panel's assumed centred (MEASURE).
+Not a board to manufacture: the copper side is made of wires. Grid offsets measured (enclosure.scad
+`main0`, `px0`, `pz0`).
 
 Run from the repository root with the python bundled in the KiCad AppImage (extract it once with --appimage-extract):
   <squashfs-root>/bin/python3.11 tools/kicad_pcb.py
@@ -64,12 +64,12 @@ class Layout:
     def __init__(self, b):
         self.b, self.is_panel = b, b is bd.PANEL_BOARD
         n_c, n_r = len(b['cols']), b['rows']
-        # panel: grid centred on the board (MEASURE, as in enclosure.scad), drawn from the front: A at the right
-        # main: margins measured, as enclosure.scad main0: column A 6.0 mm from its edge, column T 5.5, rows 3.5
+        # margins measured, as enclosure.scad: panel (drawn from the front, A at the right) hole A 5.5 mm from its
+        # edge, row 1 3.5 mm; main column A 6.0 mm from its edge, column T 5.5, rows 3.5
         if self.is_panel:
             self.w, self.h = 80.0, 20.0
-            self.x0 = ORIGIN + (self.w - (n_r - 1) * bd.P) / 2
-            self.y0 = ORIGIN + self.h - (self.h - (n_c - 1) * bd.P) / 2
+            self.x0 = ORIGIN + self.w - 5.5 - (n_r - 1) * bd.P
+            self.y0 = ORIGIN + self.h - 3.5
         else:
             self.w, self.h = 6.0 + (n_c - 1) * bd.P + 5.5, 3.5 + (n_r - 1) * bd.P + 3.5
             self.x0, self.y0 = ORIGIN + 6.0, ORIGIN + self.h - 3.5

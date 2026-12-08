@@ -12,7 +12,7 @@ P = 2.54;
 // main board: pad-per-hole perfboard 60 x 40 mm, 20 x 14 holes, 1.0 mm holes. Grid measured 2026-12-08: column A
 // 6.0 mm from its edge, column T 5.5 mm, rows 1 and 14 ~3.5 mm from theirs.
 main0 = [-6.0, -3.5];                       // board corner (hole A1 at the origin)
-main = [6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5, 1.6];   // 59.76 x 40.02 from the margins; thickness MEASURE
+main = [6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5, 1.5];   // 59.76 x 40.02 from the margins; 1.5 mm thick (measured)
 
 wall = 2;
 floor_t = 2;
@@ -22,13 +22,14 @@ zf = -main[2] - standoff;                   // floor top
 zb = zf - floor_t;                          // outside bottom
 
 // Panel: perfboard 80 x 20 mm, 28 x 6 holes, standing on the floor between two rails, outer face toward the
-// front wall. Position k (letter A..AB, A = 1, printed along the long edge) at x = (20 - k) * P; row n (1..6, our
-// convention: 1 = bottom on the floor, numbers not printed, printed face to confirm) at z = pz0 + (n - 1) * P.
-panel = [80, 1.6, 20];
+// front wall. Position k (letter A..AB, A = 1, printed along the top long edge) at x = (20 - k) * P; row n (1..6,
+// printed on the short edge, 6 next to A: 1 = bottom on the floor) at z = pz0 + (n - 1) * P. Printed face = inner face.
+// Grid measured 2026-12-08: hole A 5.5 mm from its short edge, row 1 3.5 mm from its long edge (taken as the floor edge).
+panel = [80, 1.6, 20];                      // 1.6 mm thick (measured)
 panel_y = -17.6;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
-px0 = (20 - 28) * P - (panel[0] - 27 * P) / 2;   // board corner, grid assumed centred. MEASURE
-pz0 = zf + (panel[2] - 5 * P) / 2;          // row 1, grid assumed centred. MEASURE
+px0 = 19 * P + 5.5 - panel[0];             // board corner (AB end): hole A (x = 19 P) 5.5 mm from the A edge
+pz0 = zf + 3.5;                             // row 1
 // outer-face parts (tools/board.py PANEL): [first position, last position, row of the pins, body along the
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
 // J1 screw terminal 5.08 mm, wire entry up: room above it for the wire. Sizes MEASURE on the received parts.
