@@ -54,3 +54,13 @@
 **Dependencies:** [FUNC-LINK-001](#func-link-001), [TECH-PWR-001](technical.md#tech-pwr-001)
 
 **Description:** The device has one output for a 12 V LED bar, supplied from the 12 V input. Klipper dims it from 0 % to 100 % by PWM, so that the print area is lit for the user and the camera. The output carries 1 A continuous at any duty cycle. Its PWM frequency is at least 3.5 kHz, to limit banding on the camera image.
+
+### FUNC-SAFE-001
+
+**Title:** Power outputs off without host control
+
+**Status:** validated
+
+**Dependencies:** [FUNC-FAN-001](#func-fan-001), [FUNC-LIGHT-001](#func-light-001)
+
+**Description:** The fan and LED outputs stay off from power-up, during a reset and while the firmware is not running, and go off when Klipper shuts the device down or loses the USB link. Reason: no load runs without host control.
