@@ -3,15 +3,15 @@
 Last updated: 2026-12-08 — requirement: [FUNC-LINK-001](../requirements/functional.md#func-link-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
 [TECH-PWR-002](../requirements/technical.md#tech-pwr-002), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001))
 
-Target design. The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `README.md`, `hardware/assembly.md`)
-still describe the previous design (4 NTC, 1 fan, 2 lights, XH-3 power input) until the hardware change lands.
+The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `mechanicals/enclosure.scad`) implement this design;
+`tools/board.py` is the source of truth for holes and nets.
 
 ## Component Diagram
 
 ```mermaid
 graph TD
   Host["Klipper host (Pi 4, printer.cfg)"] -->|USB serial, Klipper protocol| MCU["Nano MCU (ATmega328P + CH340G, Klipper firmware)"]
-  MCU -->|ADC pins| NTC["NTC front end x3 (+1 if room)"]
+  MCU -->|ADC pins| NTC["NTC front end x3"]
   MCU -->|PWM + digital pins| Fan["Fan stage x2"]
   MCU -->|hardware PWM pin| Light["Light stage"]
   Power["Power input (screw terminal, fuse, reverse-polarity switch)"] -->|protected 12 V| Fan
@@ -29,9 +29,9 @@ other component is hardware; the interfaces are nets and pins.
 | Klipper host | Declares the device as MCU `aux`, reads temperatures and fan speeds, sets duty cycles, shuts down on link loss or out-of-range reading | [FUNC-LINK-001](../requirements/functional.md#func-link-001), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Nano MCU | Klipper MCU firmware on the existing Nano; USB link, logic powered from USB only (nothing on VIN); DTR reset | [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001) |
 | NTC front end | Per input: 5 V → 47 kΩ → node → NTC → GND, 100 nF node–GND, 10 kΩ node → ADC pin (protects the pin from a stray 12 V). Suits 100k and 50k beta 3950 over 20–100 °C (≥ 1.8 counts/K) | [FUNC-NTC-001](../requirements/functional.md#func-ntc-001) |
-| Fan stage (x2) | 4-pin PC fan connector (GND, 12 V, tach, PWM). Low-side logic-level N-MOSFET in the fan ground return, gate pull-down. PWM control-wire drive from a hardware PWM pin through 1 kΩ. Tach input through 4.7 kΩ, internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
+| Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control-wire drive from a hardware PWM pin through 1 kΩ. Tach input through 4.7 kΩ, internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Light stage | Low-side IRLZ44N, 220 Ω gate series, 10 kΩ gate pull-down, hardware PWM at ~3.9 kHz (`cycle_time: 0.001`, timer0), 1 A continuous | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
-| Power input | 2-pole screw terminal, 3 A fuse on the board, high-side P-MOSFET reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
+| Power input | 2-pole screw terminal (5.08 mm), then a 3 A blade fuse in a PCB holder on the panel, then a high-side AO3401A reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
 
 ### Fan stage, per fan type (Klipper `fan_generic`)
 
@@ -55,19 +55,35 @@ Its gate is rated ±12 V only, and the input can reach 12.6 V, so the gate sits 
 gate to source, 47 kΩ gate to ground. VGS ≈ -6 V at 12 V (-6.3 V at 12.6 V): fully on (RDS(on) well under 100 mΩ,
 ~0.2 W at the 2 A real maximum load), half the gate rating, ~0.13 mA quiescent. Reversed supply: VGS ≈ 0, off.
 
-### Pin assignment (provisional, fixed by the hardware change)
+### Pin assignment
 
 | Function | Pin | Note |
 |----------|-----|------|
-| Fan 1 control wire | D3 | timer2 hardware PWM |
-| Fan 2 control wire | D11 | timer2, same frequency as D3 |
-| Fan 1 / fan 2 supply switch | D7 / D8 | software PWM |
-| Fan 1 / fan 2 tach | D2 / D4 | Klipper counter, internal pull-up |
-| Light | D6 | timer0 hardware PWM |
-| NTC 1-3 | A3-A1 | A0 = optional 4th input (e.g. light MOSFET) |
-| Spare | D5, A4, A5 | D5 shares timer0 with D6 |
+| Fan 1 supply switch / control wire / tach | D2 / D3 / D4 | D3 timer2 hardware PWM |
+| Light | D5 | timer0 hardware PWM (~3.9 kHz) |
+| Fan 2 tach / supply switch / control wire | D8 / D10 / D11 | D11 timer2, same frequency as D3 |
+| NTC 1-3 | A3-A1 | |
+| Spare | D6, D7, D9, D12, A0, A4, A5 | D6 shares timer0 with D5 |
 
-D9/D10 have no hardware PWM (timer1 is Klipper's clock); D13 drives the on-board LED.
+D9/D10 have no hardware PWM (timer1 is Klipper's clock), but work as plain outputs and inputs; D13 drives the
+on-board LED. A supply switch needs no hardware PWM: on a 4-wire fan it is the on/off `enable_pin`, on a 2/3-wire fan
+Klipper drives it with software PWM (`fan_generic` default, any pin, `cycle_time` 0.010 = 100 Hz, fine for a fan).
+The pins are chosen so that each MOSFET gate lies in the column of its Nano pin on the main board (D2, D5, D10):
+straight gate buses, no crossing.
+
+### Design decisions (hardware change of 2026-12-08)
+
+- **Fuse before the switch**: terminal → fuse → AO3401A. The fuse then protects everything after the terminal,
+  the switch included; reversed, the switch blocks and no current flows, so the order does not matter there.
+- **Fuse**: blade fuse in a PCB holder on the panel's outer face, above fan 1, pulled out through a window in the
+  front wall (mini ATM size assumed: holder size and pin spacing to measure). Blade fuses are what the user orders.
+- **AO3401A** (SOT-23) on a SOT-23 to 3-pin SIL adapter, standing on the panel's inner face.
+- **Fan MOSFET: IRLZ44N**, as the light (one part type, ~6 mW at 0.5 A). BS170 rejected: ~0.2 A at a 5 V gate.
+- **Fan connector: PC fan header 4-pin, 2.54 mm (Molex 47053 style)**: takes 2-, 3- and 4-pin fan plugs as they
+  come (keyed, no re-crimping), and its 2.54 mm pitch matches the grid. JST-XH 4 rejected: every fan re-crimped.
+- **Three NTC inputs only**: the panel's 28 positions hold the terminal, two fan headers, the light and three NTC
+  connectors with their free 5 V position (26 positions); a fourth NTC needs three more.
+- **Tach pull-up**: the pin's internal pull-up through the 4.7 kΩ series resistor (no external resistor).
 
 ## Dependency Injection Map
 
