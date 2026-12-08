@@ -85,9 +85,16 @@ straight gate buses, no crossing.
 
 ### Design decisions (hardware change of 2026-12-08)
 
-- **Fault current**: a short after F1 returns through Q4. The PTC can take ~10 s to trip at fault current (FRU300
-  datasheet): roughly 15 A × ~35 mΩ (hot, VGS 6 V) ≈ 8 W for up to ~10.8 s ≈ 85 J into a TO-220 without heatsink (~1 J/K): ~+90 °C by estimate, under its 175 °C junction limit; a larger fault trips the PTC faster (roughly constant I²t), so about the same energy. With the USB plugged in, part of the fault current also returns through the USB ground and the Pi during that time, and all of it if W1 opens. The SOT-23 AO3401A of the previous design (−4 A) would have failed first (review
-  2026-12-08, finding 3).
+- **Fault current**: a short after F1 returns through Q4. A hard short pulls the 12 V rail down, and with it the
+  gate divider: Q4 turns off and the current flows through its body diode (~1 V; 47 A continuous rating). It lasts
+  until a PTC trips, the LP300 at the PSU end first (≤ 4 s at 15 A against ~10.8 s for F1, faster above: roughly
+  constant I²t), or until the PSU's own short protection acts: ~15-30 W for 1-4 s, a few tens of J into a TO-220
+  without heatsink (~1 J/K): +30-60 °C by estimate, under its 175 °C junction limit. The board GND then sits ~1 V
+  above J1 −, so the USB ground and the Pi, in parallel (~0.2-0.5 Ω by estimate), carry a few amps during that time,
+  and all the return current if W1 opens: accepted residual risk (review 2026-12-08-2, finding 1). A soft short that
+  leaves the rail above ~4 V keeps Q4 on. Rejected: a capacitor holding the gate up through the fault: at 15-30 A even
+  a fully-on Q4 drops 0.4-0.75 V, so the USB share barely changes, and the capacitor slows the turn-on. The SOT-23
+  AO3401A of the previous design (−4 A) would have failed first (review 2026-12-08, finding 3).
 - **Fuse: resettable PTC, 16 V, hold 3 A** (e.g. Littelfuse RGEF300, radial, lead pitch 5.08 mm, body size to
   measure), soldered on the panel's inner face, next to J1: nothing to replace, so no window and no outer-face access.
   Hold 3 A, trip ~5-6 A; derated to ~2.4 A hold at 40 °C, still above the 2 A real maximum load; ~0.1-0.2 W
