@@ -19,7 +19,8 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
   depends on `nano_z`, check before soldering them.
 - Main board measured 2026-12-08 (grid margins, letters A..T only, 1.0 mm holes). Panel measured too (margins,
   printed letters and numbers). Thickness measured (main 1.5 mm, panel 1.6 mm);
-  panel corner holes Ø2 mm, unused. Still open on the boards: the main board's corner holes (its posts pocket the corners).
+  panel corner holes Ø2 mm, unused. Main board corner holes Ø2 mm
+  (3 mm from the edges at A, 2.7 mm at T), unused. Nothing left to measure on the bare boards.
 - `parts-inventory.md` (Synology): add the IRLZ44N, screw terminals, PTCs once received and measured.
 
 ## Open design points

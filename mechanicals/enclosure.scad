@@ -10,7 +10,8 @@ part = "assembly";
 
 P = 2.54;
 // main board: pad-per-hole perfboard 60 x 40 mm, 20 x 14 holes, 1.0 mm holes. Grid measured 2026-12-08: column A
-// 6.0 mm from its edge, column T 5.5 mm, rows 1 and 14 ~3.5 mm from theirs.
+// 6.0 mm from its edge, column T 5.5 mm, rows 1 and 14 ~3.5 mm from theirs. Corner holes Ø2 mm, centres 3 mm from
+// both edges at the A corners, 2.7 mm at the T corners: unused (the corner posts pocket the corners).
 main0 = [-6.0, -3.5];                       // board corner (hole A1 at the origin)
 main = [6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5, 1.5];   // 59.76 x 40.02 from the margins; 1.5 mm thick (measured)
 
