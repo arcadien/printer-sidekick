@@ -34,3 +34,13 @@
 **Dependencies:** [FUNC-LINK-001](#func-link-001), [TECH-PWR-001](technical.md#tech-pwr-001)
 
 **Description:** The device has two independent fan outputs, each on a 4-pin fan connector with the common PC fan pinout (ground, 12 V, speed signal, PWM control), so that any common 12 V fan can be used for cooling: a 2- or 3-wire fan uses the first 2 or 3 pins. Klipper sets each output from 0 % to 100 %, through the control wire of a 4-wire fan or by switching the 12 V of a 2- or 3-wire fan; the fan type is chosen in Klipper's configuration, with no hardware change. 0 % stops the fan. Each output supplies up to 0.5 A.
+
+### FUNC-FAN-002
+
+**Title:** Fan speed reported when the fan has a speed signal
+
+**Status:** validated
+
+**Dependencies:** [FUNC-FAN-001](#func-fan-001)
+
+**Description:** When a fan has a speed signal, Klipper reports its speed in RPM so that a stalled fan can be detected: at any setting for a 4-wire fan, and at 100 % for a 3-wire fan, whose switched supply makes the signal unreliable below that. A fan without a speed signal reports 0 RPM and works normally.
