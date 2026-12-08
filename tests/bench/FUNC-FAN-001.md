@@ -15,8 +15,9 @@
 
 ## Steps
 
-1. 12 V on, no fan: on each connector, pin 1 to pin 2 reads 12 V when the output is at 100 %; pins 3 and 4 go to the
-   tach and control-wire pins (continuity to the Nano).
+1. 12 V on, no fan: on each connector, pin 1 to pin 2 reads 12 V when the output is at 100 %; pin 3 to the tach pin
+   (D4 / D8) reads as a diode (multimeter diode mode, anode on the Nano side); pin 4 goes to the BS170 drain, and pin 4
+   to D3 / D11 reads open.
 2. For each output and each fan type (config change only, `FIRMWARE_RESTART`):
    `SET_FAN_SPEED FAN=<fan> SPEED=` 0, 0.25, 0.5, 1.
 3. 4-wire fan on fan 1 at 1, 2-wire fan on fan 2: set fan 2 to 0, then 1, and watch fan 1.
