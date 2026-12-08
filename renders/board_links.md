@@ -2,7 +2,7 @@
 
 Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hole to hole + 6 mm. Insulated wire colours: hardware-rbd-extension plugin default convention.
 
-Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel side), believed to match the silkscreen, to confirm on the board. Panel: <position A..AB><row 1..6>; the letters are printed along the long edge (A at the J1 end), the row numbers are our convention (1 = floor edge, 6 = top edge, not printed); printed face to confirm on the board.
+Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = the printed edge, not printed>, A1 = front-left corner (panel side). Panel: <position A..AB><row 1..6>; the letters are printed along the long edge (A at the J1 end), the row numbers are our convention (1 = floor edge, 6 = top edge, not printed); printed face to confirm on the board.
 
 ## Main board: bare buses (copper side)
 
