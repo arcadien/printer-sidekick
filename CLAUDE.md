@@ -1,6 +1,8 @@
 # printer-sidekick
 
-Arduino Nano (ATmega328P + CH340G) running Klipper as an aux MCU of a CR-10: 2 PWM lights, 4-wire fan, 4 NTC. Hand-over
+Arduino Nano (ATmega328P + CH340G) running Klipper as an aux MCU of a CR-10: 2 fan outputs on 4-pin PC fan headers
+(2/3/4-wire fans, tach), 1 dimmable 12 V LED bar (1 A), 3 NTC inputs, 12 V on a screw terminal with a resettable fuse and
+reverse-polarity protection. Hand-over
 state of the current session: `status.md` (read it first when resuming).
 
 ## Map
