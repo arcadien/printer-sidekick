@@ -55,10 +55,10 @@ usb_axis = 3.0;                             // socket axis above the Nano PCB un
 ptc = [3.0, 11.4, 19.3];                    // MEASURE (datasheet FRU300 max 3.0 x 11.4 x 17.3; Conrad FRG300-16F listing 19.3 high). Its tip must stay clear of Q3 (front face y 5.27)
 ptc_lead = 2;                               // lead length between the inner face and the disc. MEASURE
 
-// IRLZ44N standing: Q2 leads H4 I4 J4 (fan 1), Q1 leads M4 N4 O4 (light), Q3 leads R4 S4 T4 (fan 2)
+// IRLZ44N standing: Q4 leads B4 C4 D4 (reverse polarity), Q2 H4 I4 J4 (fan 1), Q1 M4 N4 O4 (light), Q3 R4 S4 T4 (fan 2)
 to220 = [10.54, 4.69, 15.24];               // MEASURE (datasheet maximums; 10.5 wide measured)
 to220_z = 2;                                // body bottom above the board
-Q = [[8 * P, 3 * P], [13 * P, 3 * P], [18 * P, 3 * P]];
+Q = [[2 * P, 3 * P], [8 * P, 3 * P], [13 * P, 3 * P], [18 * P, 3 * P]];
 
 in0 = [px0 - 0.5, panel_y - panel_gap];
 in1 = [max(main0[0] + main[0], px0 + panel[0]) + 0.5, main0[1] + main[1] + 0.5];
@@ -165,7 +165,7 @@ module ghosts() {
     for (q = Q) color("black") translate([q[0] - to220[0] / 2, q[1] - to220[1] / 2, to220_z]) cube(to220);
 }
 
-echo(ptc_tip_y = panel_y + panel[1] + ptc_lead + ptc[2], q3_front_y = Q[2][1] - to220[1] / 2);
+echo(ptc_tip_y = panel_y + panel[1] + ptc_lead + ptc[2], q3_front_y = Q[3][1] - to220[1] / 2);
 echo(outside_mm = [o1[0] - o0[0], o1[1] - o0[1], H + 2]);
 
 if (part == "base") translate([0, 0, -zb]) base();

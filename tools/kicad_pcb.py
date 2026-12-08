@@ -3,7 +3,7 @@
 Every perfboard hole is a plated pad; parts are stock footprints whose pads are snapped onto the holes board.py gives
 them; bare buses are 0.6 mm tracks on the face they are soldered on (B.Cu on both boards), insulated links 0.5 mm
 tracks on F.Cu routed between the pads; inter-board wires are only their end pads, labelled W# on the silkscreen.
-Main board: F = component side, B = copper side. Panel: F = outer face (connectors), B = inner face (fuse, Q4, BS170,
+Main board: F = component side, B = copper side. Panel: F = outer face (connectors), B = inner face (fuse, BS170,
 NTC front end, buses), so the bottom view is the inner face seen from inside the box.
 Not a board to manufacture: the copper side is made of wires, and the grid offsets are assumed (centred, MEASURE).
 
@@ -40,14 +40,13 @@ FOOTPRINT = {
     'res': ('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical'),
     'cap': ('Capacitor_THT', 'C_Disc_D3.8mm_W2.6mm_P2.50mm'),
     'fuse': ('Capacitor_THT', 'C_Disc_D10.0mm_W2.5mm_P5.00mm'),  # radial PTC disc: closest stock outline
-    'sot23': ('Connector_PinHeader_2.54mm', 'PinHeader_1x03_P2.54mm_Vertical'),
     'screw': ('TerminalBlock_Phoenix', 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal'),
     'fan': ('Connector', 'FanPinHeader_1x04_P2.54mm_Vertical'),
     'jst': ('Connector_JST', 'JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'),
 }
 # board.py pin name -> footprint pad number, by kind (others: same name). Diode pad 1 = cathode (body on it, band
 # side); standing resistor: body (pad 1) on pin 2, the row-6 hole of the gate resistors.
-PIN_ORDER = {'to220': 'GDS', 'to92': 'DGS', 'diode': 'KA', 'sot23': 'GSD', 'res': '21'}
+PIN_ORDER = {'to220': 'GDS', 'to92': 'DGS', 'diode': 'KA', 'res': '21'}
 
 
 def mm(v):

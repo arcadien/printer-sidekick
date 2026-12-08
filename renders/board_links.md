@@ -22,35 +22,36 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 | MB12 | GND | H1 - T1 | 36 mm |
 | MB13 | GND | O4 - O1 | 14 mm |
 | MB14 | GND | T4 - T1 | 14 mm |
+| MB15 | Q4G | B6 - B2 | 16 mm |
+| MB16 | GND | B1 - H1 | 21 mm |
+| MB17 | GND | D4 - D1 | 14 mm |
 
 ## Panel board: bare buses (inner face)
 
 | # | Net | Path | Cut length |
 |---|---|---|---|
 | PB1 | 12V_IN | A2 - A4 | 11 mm |
-| PB2 | 12V_F | A6 - D6 | 14 mm |
-| PB3 | Q4G | C4 - D4 - D2 | 14 mm |
-| PB4 | 12V | O5 - C5 | 36 mm |
-| PB5 | 12V | O5 - O2 | 14 mm |
-| PB6 | 12V | F5 - F2 | 14 mm |
-| PB7 | 12V | K5 - K2 | 14 mm |
-| PB8 | FAN1_PWM | H2 - I2 | 9 mm |
-| PB9 | FAN2_PWM | M2 - N2 | 9 mm |
-| PB10 | GND | C1 - C2 | 9 mm |
-| PB11 | GND | C1 - X1 | 59 mm |
-| PB12 | GND | R1 - R5 | 16 mm |
-| PB13 | NTC1 | S2 - S6 | 16 mm |
-| PB14 | 5V | T3 - T5 | 11 mm |
-| PB15 | GND | U1 - U5 | 16 mm |
-| PB16 | NTC2 | V2 - V6 | 16 mm |
-| PB17 | 5V | W3 - W5 | 11 mm |
-| PB18 | GND | X1 - X5 | 16 mm |
-| PB19 | NTC3 | Y2 - Y6 | 16 mm |
-| PB20 | 5V | Z3 - Z5 | 11 mm |
-| PB21 | FAN1- | E2 - E4 | 11 mm |
-| PB22 | FAN1- | G4 - I4 | 11 mm |
-| PB23 | FAN2- | J2 - J4 | 11 mm |
-| PB24 | FAN2- | L4 - N4 | 11 mm |
+| PB2 | 12V | A6 - C6 - C5 | 14 mm |
+| PB3 | 12V | O5 - C5 | 36 mm |
+| PB4 | 12V | O5 - O2 | 14 mm |
+| PB5 | 12V | F5 - F2 | 14 mm |
+| PB6 | 12V | K5 - K2 | 14 mm |
+| PB7 | FAN1_PWM | H2 - I2 | 9 mm |
+| PB8 | FAN2_PWM | M2 - N2 | 9 mm |
+| PB9 | GND | D1 - X1 | 57 mm |
+| PB10 | GND | R1 - R5 | 16 mm |
+| PB11 | NTC1 | S2 - S6 | 16 mm |
+| PB12 | 5V | T3 - T5 | 11 mm |
+| PB13 | GND | U1 - U5 | 16 mm |
+| PB14 | NTC2 | V2 - V6 | 16 mm |
+| PB15 | 5V | W3 - W5 | 11 mm |
+| PB16 | GND | X1 - X5 | 16 mm |
+| PB17 | NTC3 | Y2 - Y6 | 16 mm |
+| PB18 | 5V | Z3 - Z5 | 11 mm |
+| PB19 | FAN1- | E2 - E4 | 11 mm |
+| PB20 | FAN1- | G4 - I4 | 11 mm |
+| PB21 | FAN2- | J2 - J4 | 11 mm |
+| PB22 | FAN2- | L4 - N4 | 11 mm |
 
 ## Panel board: insulated links
 
@@ -67,7 +68,7 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 
 | # | Net | Main board | Panel | Colour | Section | Cut length | Marking |
 |---|---|---|---|---|---|---|---|
-| W1 | GND | N1 | D1 | black | 0.5 mm² | 44 mm | colour |
+| W1 | GND_IN | C4 | C2 | black | 0.5 mm² | 84 mm | W1 flag, both ends |
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 69 mm | W2 flag, both ends |
 | W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 64 mm | W3 flag, both ends |
 | W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 56 mm | W4 flag, both ends |
@@ -79,3 +80,5 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 114 mm | W10 flag, both ends |
 | W11 | A2 | O14 | W6 | brown | 0.14–0.25 mm² | 125 mm | W11 flag, both ends |
 | W12 | A1 | P14 | Z6 | brown | 0.14–0.25 mm² | 135 mm | W12 flag, both ends |
+| W13 | GND | N1 | D1 | black | 0.14–0.25 mm² | 44 mm | W13 flag, both ends |
+| W14 | 12V | B7 | D5 | red | 0.14–0.25 mm² | 99 mm | colour |
