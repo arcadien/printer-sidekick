@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-08 — requirement: [FUNC-FAN-001](../requirements/functional.md#func-fan-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
+Last updated: 2026-12-08 — requirement: [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
 [TECH-PWR-002](../requirements/technical.md#tech-pwr-002), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001))
 
 The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `mechanicals/enclosure.scad`) implement this design;
@@ -31,7 +31,7 @@ other component is hardware; the interfaces are nets and pins.
 | NTC front end | Per input: 5 V → 47 kΩ → node → NTC → GND, 100 nF node–GND, 10 kΩ node → ADC pin (protects the pin from a stray 12 V). Suits 100k and 50k beta 3950 over 20–100 °C (≥ 1.8 counts/K) | [FUNC-NTC-001](../requirements/functional.md#func-ntc-001) |
 | Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control wire driven open-drain by a BS170 on the panel (gate straight on a hardware PWM pin, source on the fan's switched ground, connector pin 1, drain on connector pin 4; the fan's own pull-up sets the high level), logic inverted. Tach input through a 1N4148 (anode on the pin, cathode on the tach wire), internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Light stage | Low-side IRLZ44N, 220 Ω gate series, 10 kΩ gate pull-down, hardware PWM at ~3.9 kHz (`cycle_time: 0.001`, timer0), 1 A continuous | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
-| Power input | 2-pole screw terminal (5.08 mm), then a resettable PTC fuse (16 V, hold 3 A) on the panel's inner face, then a high-side AO3401A reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
+| Power input | 2-pole screw terminal (5.08 mm), then a resettable PTC fuse (16 V, hold 3 A) on the panel's inner face, then the 12 V rail; reverse-polarity switch in the return: IRLZ44N between J1 − (drain) and the logic ground (source) | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
 
 ### Fan stage, per fan type (Klipper `fan_generic`)
 
@@ -51,14 +51,21 @@ current through the BS170 while the supply switch is off. On shutdown or link lo
 
 ### Reverse polarity
 
-The protection is high-side (P-MOSFET in the 12 V line), not an N-MOSFET in the ground return: the 12 V ground is
-shared with the USB ground ([TECH-PWR-001](../requirements/technical.md#tech-pwr-001)), so with a reversed supply a low-side switch would let the return current
-bypass it through the USB cable and the Pi. Part: AO3401A from stock (P-channel, SOT-23, -30 V, -4 A; as in the Spit
-project), drain on the terminal side, source on the load side, so its body diode conducts in the right polarity.
+The protection is an N-MOSFET in the ground return, not a P-MOSFET in the 12 V line. The logic ground is shared with
+the 12 V ground ([TECH-PWR-001](../requirements/technical.md#tech-pwr-001)) and with the USB ground, which the Pi ties to the printer PSU's V−. With J1 reversed,
+PSU V+ reaches J1 −: a high-side switch leaves J1 − on the board GND, so the PSU is shorted through the board, the
+USB cable and the Pi (review 2026-12-08, finding 2). In the return, the switch sits between J1 − and the board GND:
+reversed, J1 − is at +12 V, its body diode is reverse-biased and VGS ≈ 0, so no current enters the board, whether
+the USB is plugged in or not; J1 + then sits at the PSU's V−, the same potential as the board GND, so nothing flows
+there either.
 
-Its gate is rated ±12 V only, and the input can reach 12.6 V, so the gate sits on a 47 kΩ / 47 kΩ divider: 47 kΩ
-gate to source, 47 kΩ gate to ground. VGS ≈ -6 V at 12 V (-6.3 V at 12.6 V): fully on (RDS(on) well under 100 mΩ,
-~0.2 W at the 2 A real maximum load), half the gate rating, ~0.13 mA quiescent. Reversed supply: VGS ≈ 0, off.
+Part: IRLZ44N (as Q1–Q3; 55 V, TO-220), standing on the main board, drain on J1 − (wire W1, 0.5 mm²), source on
+the GND bus, so its body diode conducts the return current in the right polarity before the channel turns on. Gate
+on a 47 kΩ / 47 kΩ divider from the 12 V rail (wire W14): VGS ≈ 6 V (6.3 V at 12.6 V), fully on (RDS(on) ≤ 25 mΩ at
+5 V: ≤ 50 mV and ≤ 0.1 W at the 2 A real maximum load), well under the ±16 V gate rating, ~0.13 mA quiescent.
+Rejected: a Schottky in the return blocks too, but its ~0.45 V drop raises the board GND above the PSU's V−, and the
+USB ground, in parallel, would then carry a large share of the return current. The low drop of the MOSFET keeps the
+USB share small, though not zero: the board GND still meets the PSU's V− through the USB cable.
 
 ### Pin assignment
 
@@ -78,14 +85,14 @@ straight gate buses, no crossing.
 
 ### Design decisions (hardware change of 2026-12-08)
 
-- **Fuse before the switch**: terminal → fuse → AO3401A. The fuse then protects everything after the terminal,
-  the switch included; reversed, the switch blocks and no current flows, so the order does not matter there.
+- **Fault current**: a short after F1 returns through Q4. The PTC can take ~10 s to trip at fault current (FRU300
+  datasheet): roughly 15 A × ~35 mΩ (hot, VGS 6 V) ≈ 8 W for up to ~10.8 s ≈ 85 J into a TO-220 without heatsink (~1 J/K): ~+90 °C by estimate, under its 175 °C junction limit; a larger fault trips the PTC faster (roughly constant I²t), so about the same energy. With the USB plugged in, part of the fault current also returns through the USB ground and the Pi during that time, and all of it if W1 opens. The SOT-23 AO3401A of the previous design (−4 A) would have failed first (review
+  2026-12-08, finding 3).
 - **Fuse: resettable PTC, 16 V, hold 3 A** (e.g. Littelfuse RGEF300, radial, lead pitch 5.08 mm, body size to
   measure), soldered on the panel's inner face, next to J1: nothing to replace, so no window and no outer-face access.
   Hold 3 A, trip ~5-6 A; derated to ~2.4 A hold at 40 °C, still above the 2 A real maximum load; ~0.1-0.2 W
   dissipated at 2 A. It protects against shorts, not against a 3-5 A overload: accepted, the wires (0.5 mm²) and the
   MOSFETs are rated above that. Replaces the blade fuse in a PCB holder (outer face, window in the front wall).
-- **AO3401A** (SOT-23) on a SOT-23 to 3-pin SIL adapter, standing on the panel's inner face.
 - **Fan MOSFET: IRLZ44N**, as the light (one part type, ~6 mW at 0.5 A). BS170 rejected for the supply switch:
   ~0.2 A at a 5 V gate.
 - **Control wire: BS170 open-drain** (old stock, TO-92, pins D G S, 60 V), one per fan, replacing the 1 kΩ series
@@ -126,4 +133,4 @@ No code is written for this device ([PLAT-MCU-001](../requirements/platform.md#p
 | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001) | Light stage, Power input | 1 A continuous, PWM ≥ 3.5 kHz |
 | [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) | Fan stage, Light stage, Klipper host | gate pull-downs, shutdown value 0 |
 | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) | Power input | screw terminal, 3 A (hold) resettable fuse on the board, shared ground |
-| [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) | Power input | high-side reverse-polarity switch |
+| [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) | Power input | reverse-polarity switch in the 12 V return |
