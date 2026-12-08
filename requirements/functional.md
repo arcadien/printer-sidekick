@@ -44,3 +44,13 @@
 **Dependencies:** [FUNC-FAN-001](#func-fan-001)
 
 **Description:** When a fan has a speed signal, Klipper reports its speed in RPM so that a stalled fan can be detected: at any setting for a 4-wire fan, and at 100 % for a 3-wire fan, whose switched supply makes the signal unreliable below that. A fan without a speed signal reports 0 RPM and works normally.
+
+### FUNC-LIGHT-001
+
+**Title:** Dimmable 12 V LED bar output, 1 A max
+
+**Status:** validated
+
+**Dependencies:** [FUNC-LINK-001](#func-link-001), [TECH-PWR-001](technical.md#tech-pwr-001)
+
+**Description:** The device has one output for a 12 V LED bar, supplied from the 12 V input. Klipper dims it from 0 % to 100 % by PWM, so that the print area is lit for the user and the camera. The output carries 1 A continuous at any duty cycle. Its PWM frequency is at least 3.5 kHz, to limit banding on the camera image.
