@@ -52,7 +52,7 @@ usb_axis = 3.0;                             // socket axis above the Nano PCB un
 
 // F1 resettable fuse (RGEF300 class) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
 // disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. MEASURE
-ptc = [3.5, 11.5, 17];                      // MEASURE (estimate). Its tip must stay clear of Q3 (front face y 5.27)
+ptc = [3.0, 11.4, 19.3];                    // MEASURE (datasheet FRU300 max 3.0 x 11.4 x 17.3; Conrad FRG300-16F listing 19.3 high). Its tip must stay clear of Q3 (front face y 5.27)
 ptc_lead = 2;                               // lead length between the inner face and the disc. MEASURE
 
 // IRLZ44N standing: Q2 leads H4 I4 J4 (fan 1), Q1 leads M4 N4 O4 (light), Q3 leads R4 S4 T4 (fan 2)
