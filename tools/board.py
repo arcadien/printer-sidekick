@@ -3,8 +3,8 @@
 Two double-sided pad-per-hole perfboards (plated through, 2.54 mm pitch):
 - main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the light and fan MOSFETs, gate, PWM and tach resistors;
 - panel, 28 x 6 holes on an 80 x 20 mm board, standing against the front wall, connectors out through windows: the
-  12 V screw terminal, the fuse holder, the fan headers, the light and NTC JST-XH (outer face); the reverse-polarity
-  switch and the NTC front end (inner face).
+  12 V screw terminal, the fan headers, the light and NTC JST-XH (outer face); the resettable fuse, the
+  reverse-polarity switch and the NTC front end (inner face).
 Nothing is joined by copper: every connection is a bare tinned bus wire soldered along a row of pads (BUS), an
 insulated link (LINK) or one of the insulated wires between the boards (WIRES).
 Main board: columns A..T from the left of the component side, rows 1..14 from the front (panel) edge, A1 = front-left
@@ -138,16 +138,16 @@ PANEL_BOARD = {
     'name': 'panel', 'cols': PANEL_COLS, 'rows': 28,
     'size': '28 x 6 holes (80 x 20 mm)',
     'parts': [connector(*c) for c in PANEL] + [
-        # 12 V in: J1 + -> F1 fuse (outer face, above fan 1, pulled from outside) -> Q4 high-side P-MOSFET, drain on the
-        # fuse side, source on the load side: reversed input -> body diode blocks, VGS 0, nothing powered (TECH-PWR-002)
-        part('F1', 'fuse', 'PCB holder for a 3 A blade fuse (mini ATM assumed), outer face',
-             {'1': ('E5', '12V_IN'), '2': ('E8', '12V_F')}, 'fuse, pin spacing and body MEASURE on the holder',
-             area('D', 'F', 5, 8, PANEL_COLS) - {'E5', 'E8'}),
+        # 12 V in: J1 + -> F1 resettable fuse (inner face, behind J1) -> Q4 high-side P-MOSFET, drain on the fuse side,
+        # source on the load side: reversed input -> body diode blocks, VGS 0, nothing powered (TECH-PWR-002)
+        part('F1', 'fuse', 'resettable PTC fuse 16 V, hold 3 A (e.g. Littelfuse RGEF300), radial, 5.08 mm',
+             {'1': ('D1', '12V_IN'), '2': ('F1', '12V_F')}, 'standing on the inner face, body size MEASURE',
+             area('D', 'F', 1, 2, PANEL_COLS) - {'D1', 'F1'}),  # position 2 kept clear of the disc
         part('Q4', 'sot23', 'AO3401A on a SOT-23 to 3-pin SIL adapter',
-             {'G': ('F11', 'Q4G'), 'S': ('E11', '12V'), 'D': ('D11', '12V_F')}, 'reverse-polarity switch, standing'),
+             {'G': ('D4', 'Q4G'), 'S': ('E4', '12V'), 'D': ('F4', '12V_F')}, 'reverse-polarity switch, standing'),
         # gate divider: VGS ~ -6 V at 12 V, under the +-12 V gate rating (docs/architecture.md)
-        part('R20', 'res', '47k', {'1': ('F12', 'Q4G'), '2': ('E12', '12V')}, 'Q4 gate-source, standing'),
-        part('R21', 'res', '47k', {'1': ('F16', 'Q4G'), '2': ('F17', 'GND')}, 'Q4 gate-ground, standing'),
+        part('R20', 'res', '47k', {'1': ('D5', 'Q4G'), '2': ('E5', '12V')}, 'Q4 gate-source, standing'),
+        part('R21', 'res', '47k', {'1': ('C4', 'Q4G'), '2': ('B4', 'GND')}, 'Q4 gate-ground, standing'),
     ] + [p for k, g in NTC_ROWS for p in (
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{g + 1}', f'NTC{k}'), '2': (f'D{g + 2}', '5V')},
              f'NTC{k} pull-up, standing'),
@@ -155,12 +155,11 @@ PANEL_BOARD = {
         # 10k between the divider node and the analog pin: limits the current if 12 V ever reaches the node
         part(f'R{10 + k}', 'res', '10k', {'1': (f'F{g + 1}', f'NTC{k}'), '2': (f'F{g + 2}', f'A{4 - k}')},
              f'A{4 - k} series protection, standing'))],
-    # on the inner face (the outer face carries the connector bodies over rows 1-3 and the fuse holder)
+    # on the inner face (the outer face carries the connector bodies over rows 1-3)
     'buses': [
-        ('12V_IN', ['B1', 'C1', 'C4', 'E4', 'E5']), ('12V_F', ['E8', 'D8', 'D11']),
-        ('12V', ['E11', 'E12', 'C12']), ('12V', ['B6', 'C6', 'C15', 'B15']), ('12V', ['B11', 'C11']),
-        ('Q4G', ['F11', 'F16']),
-        ('GND', ['A3', 'B3']), ('GND', ['A3', 'A24']), ('GND', ['F17', 'E17', 'E18']),
+        ('12V_IN', ['B1', 'D1']), ('12V_F', ['F1', 'F4']), ('Q4G', ['C4', 'D4', 'D5']),
+        ('12V', ['E4', 'E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
+        ('GND', ['A3', 'B3']), ('GND', ['A3', 'A24']), ('GND', ['B4', 'A4']),
     ] + [b for k, g in NTC_ROWS for b in (
         ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))],
     'buses_inside': True,  # the buses are drawn on the inner-face view

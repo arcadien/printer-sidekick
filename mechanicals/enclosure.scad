@@ -1,7 +1,7 @@
 // printer-sidekick enclosure, prototype. Board plan: tools/board.py, hardware/assembly.md.
 // Print file: python3 -I tools/enclosure_3mf.py -> mechanicals/enclosure.3mf (base and lid as two objects).
 // Origin: centre of hole A1 on the main board's top face; x along the columns (A..T), y along the rows (1..14), z up.
-// The panel stands against the front wall (y min), its connectors and the fuse out through windows.
+// The panel stands against the front wall (y min), its connectors out through windows.
 // part = "base" | "lid" (each in print orientation) | "print" (both, side by side: preview) | "assembly"
 // | "open" (base, lid off, parts inside: opaque walls) | "open_ghost" (same, see-through walls).
 // The lid is flipped for printing with rotate([180, 0, 0]) (never mirror()).
@@ -28,13 +28,12 @@ panel_y = -17.6;                            // outer face; the inner face parts 
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
 px0 = (20 - 28) * P - (panel[0] - 27 * P) / 2;   // board corner, grid assumed centred. MEASURE
 pz0 = zf + (panel[2] - 5 * P) / 2;          // row 1, grid assumed centred. MEASURE
-// outer-face parts (tools/board.py PANEL, F1): [first position, last position, row of the pins, body along the
+// outer-face parts (tools/board.py PANEL): [first position, last position, row of the pins, body along the
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
 // J1 screw terminal 5.08 mm, wire entry up: room above it for the wire. Sizes MEASURE on the received parts.
 J1 = [1, 3, 2, 10.2, 7.6, 10, 8, "12V IN"];          // MEASURE
 FAN_HDR = [10.2, 5.9, 11.5, 0];                       // PC fan header 4-pin, Molex 47053 style. MEASURE
 XH2 = [7.4, 5.75, 7, 0];                              // JST-XH 2-pin; across: MEASURE (pin line off-centre?)
-F1 = [5, 8, 5, 14, 6, 9, 0, "FUSE 3A"];              // mini blade (ATM) PCB holder, pins on row 5. MEASURE
 CONN = [J1,
         concat([5, 8, 2], FAN_HDR, ["FAN 1"]), concat([10, 13, 2], FAN_HDR, ["FAN 2"]),
         concat([15, 16, 2], XH2, ["LIGHT 1A MAX"]),
@@ -50,6 +49,11 @@ nano_c = [12 * P, 10 * P];                  // pin field centre: columns F..T, r
 usb_out = 1.5;                              // micro-USB socket past the Nano edge
 usb_open = [12, 8];                         // plug overmold, not the socket. MEASURE
 usb_axis = 3.0;                             // socket axis above the Nano PCB underside (1.6 + 2.8 / 2). MEASURE
+
+// F1 resettable fuse (RGEF300 class) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
+// disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. MEASURE
+ptc = [3.5, 11.5, 17];                      // MEASURE (estimate). Its tip must stay clear of Q3 (front face y 5.27)
+ptc_lead = 2;                               // lead length between the inner face and the disc. MEASURE
 
 // IRLZ44N standing: Q2 leads H4 I4 J4 (fan 1), Q1 leads M4 N4 O4 (light), Q3 leads R4 S4 T4 (fan 2)
 to220 = [10.54, 4.69, 15.24];               // MEASURE (datasheet maximums; 10.5 wide measured)
@@ -87,19 +91,17 @@ module base() {
             box([px0, in0[1]], [px0 + panel[0], panel_y], zf, zf + 2);
             box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 1.7], zf, zf + 2);
         }
-        // one window per outer-face part: plugs and wires go in from outside, the fuse comes out, the box stays
-        // closed. The fuse window runs down into the fan 1 one: no thin strip of wall between them.
+        // one window per outer-face part: plugs and wires go in from outside, the box stays closed
         for (c = CONN) window(c);
-        window([F1[0], F1[1], F1[2], F1[3], F1[4] + (F1[2] - 2) * P, F1[5], 0], dz = -(F1[2] - 2) * P / 2);
         // USB plug: a notch in the right wall, open to the top, closed by the lid
         translate([in1[0] - 1, nano_c[1] - usb_open[0] / 2, nano_z + usb_axis - usb_open[1] / 2])
             cube([wall + 2, usb_open[0], zb + H - (nano_z + usb_axis - usb_open[1] / 2) + 1]);
     }
 }
 
-module window(c, dz = 0)
+module window(c)
     box([c_x(c) - c[3] / 2 - 0.5, o0[1] - 1], [c_x(c) + c[3] / 2 + 0.5, in0[1] + 0.1],
-        c_z(c) + dz - c[4] / 2 - 0.5, c_z(c) + dz + c[4] / 2 + 0.5 + c[6]);
+        c_z(c) - c[4] / 2 - 0.5, c_z(c) + c[4] / 2 + 0.5 + c[6]);
 
 label_depth = 0.6;
 label_h = 3.6;                              // cap height; connectors are 7.6 mm apart at the closest
@@ -112,7 +114,7 @@ module labels() {
                 text(m[1], size = label_h, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
         else translate([0, 1.5]) polygon([[0, 0], [-2.2, 3.5], [2.2, 3.5]]);   // arrow to the front wall
         translate([0, 6.5]) rotate(90)
-            text(c == CONN[1] ? str(c[7], "  ", F1[7]) : c[7], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
+            text(c[7], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
     }
     translate([o1[0], nano_c[1], z]) linear_extrude(label_depth + 1) {
         translate([-1.5, 0]) polygon([[0, 0], [-3.5, -2.2], [-3.5, 2.2]]);   // arrow to the USB notch
@@ -152,9 +154,10 @@ module lid_print() translate([0, 0, zb + H + 2]) rotate([180, 0, 0]) lid();
 module ghosts() {
     color("tan", 0.6) translate([main0[0], main0[1], -main[2]]) cube(main);
     color("tan", 0.6) translate([px0, panel_y, zf]) cube(panel);
-    for (c = concat(CONN, [F1]))             // connector and fuse holder bodies on the outer face
-        color(c == F1 ? "orange" : "white")
-            translate([c_x(c) - c[3] / 2, panel_y - c[5], c_z(c) - c[4] / 2]) cube([c[3], c[5], c[4]]);
+    for (c = CONN)                           // connector bodies on the outer face
+        color("white") translate([c_x(c) - c[3] / 2, panel_y - c[5], c_z(c) - c[4] / 2]) cube([c[3], c[5], c[4]]);
+    color("orange") translate([19 * P - ptc[0] / 2, panel_y + panel[1] + ptc_lead, pz0 + 4 * P - ptc[1] / 2])
+        cube([ptc[0], ptc[2], ptc[1]]);       // F1 on the inner face, centred on row 5
     for (r = [8, 14])                        // Nano female headers, columns F..T
         color("dimgray") translate([5 * P - P / 2, (r - 1) * P - P / 2, 0]) cube([15 * P, P, nano_z]);
     color("steelblue", 0.6) translate([nano_c[0] - nano[0] / 2, nano_c[1] - nano[1] / 2, nano_z]) cube(nano);
@@ -162,6 +165,7 @@ module ghosts() {
     for (q = Q) color("black") translate([q[0] - to220[0] / 2, q[1] - to220[1] / 2, to220_z]) cube(to220);
 }
 
+echo(ptc_tip_y = panel_y + panel[1] + ptc_lead + ptc[2], q3_front_y = Q[2][1] - to220[1] / 2);
 echo(outside_mm = [o1[0] - o0[0], o1[1] - o0[1], H + 2]);
 
 if (part == "base") translate([0, 0, -zb]) base();

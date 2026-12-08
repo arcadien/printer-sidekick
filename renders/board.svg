@@ -771,24 +771,24 @@
 <text x="95.0" y="679.0" font-size="10" fill="#036" text-anchor="middle">6 holes</text>
 <line x1="187.0" y1="29.0" x2="187.0" y2="645.0" stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="197.0" y="337.0" font-size="10" fill="#036" text-anchor="middle" transform="rotate(90 197.0 337.0)">28 holes, board 28 x 6 holes (80 x 20 mm)</text>
-<polyline points="62,40 84,40 84,106 128,106 128,128" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="62,40 106,40" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="73.0" y="52" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V_IN</text>
-<polyline points="128,194 106,194 106,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="117.0" y="206" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V_F</text>
-<polyline points="128,260 128,282 84,282" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="254" font-size="8" fill="#603" text-anchor="end">12V</text>
-<polyline points="62,150 84,150 84,348 62,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="73.0" y="162" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
-<polyline points="62,260 84,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="73.0" y="272" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
-<polyline points="150,260 150,370" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="254" font-size="8" fill="#603" text-anchor="end">Q4G</text>
+<polyline points="150,40 150,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142" y="34" font-size="8" fill="#603" text-anchor="end">12V_F</text>
+<polyline points="84,106 106,106 106,128" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95.0" y="118" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">Q4G</text>
+<polyline points="128,106 128,348 62,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120" y="100" font-size="8" fill="#603" text-anchor="end">12V</text>
+<polyline points="128,150 62,150" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="117.0" y="162" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
+<polyline points="128,260 62,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="117.0" y="272" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="40,84 62,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="51.0" y="96" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,84 40,546" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="32" y="78" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="150,392 128,392 128,414" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="139.0" y="404" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="62,106 40,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="118" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,414 128,414" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="51.0" y="426" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="62,436 150,436" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -864,27 +864,27 @@
 <circle cx="62" cy="568" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="564" font-size="7">2</text>
 <text x="68" y="556" font-size="9" font-weight="bold" text-anchor="start">J7</text>
-<rect x="97.0" y="119.0" width="62" height="84" fill="#c60" fill-opacity="0.2" stroke="#c60"/>
-<polyline points="128,128 128,194" fill="none" stroke="#444" stroke-width="3"/>
+<rect x="97.0" y="31.0" width="62" height="40" fill="#c60" fill-opacity="0.2" stroke="#c60"/>
+<polyline points="106,40 150,40" fill="none" stroke="#444" stroke-width="3"/>
+<circle cx="106" cy="40" r="4" fill="#fff" stroke="#000"/>
+<circle cx="150" cy="40" r="4" fill="#fff" stroke="#000"/>
+<text x="112" y="50" font-size="9" font-weight="bold" text-anchor="start">F1</text>
+<polyline points="106,106 128,106 150,106" fill="none" stroke="#444" stroke-width="3"/>
+<circle cx="106" cy="106" r="4" fill="#fff" stroke="#000"/>
+<text x="112" y="102" font-size="7">G</text>
+<circle cx="128" cy="106" r="4" fill="#fff" stroke="#000"/>
+<text x="134" y="102" font-size="7">S</text>
+<circle cx="150" cy="106" r="4" fill="#fff" stroke="#000"/>
+<text x="156" y="102" font-size="7">D</text>
+<text x="112" y="116" font-size="9" font-weight="bold" text-anchor="start">Q4</text>
+<polyline points="106,128 128,128" fill="none" stroke="#444" stroke-width="3"/>
+<circle cx="106" cy="128" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="128" r="4" fill="#fff" stroke="#000"/>
-<circle cx="128" cy="194" r="4" fill="#fff" stroke="#000"/>
-<text x="134" y="138" font-size="9" font-weight="bold" text-anchor="start">F1</text>
-<polyline points="150,260 128,260 106,260" fill="none" stroke="#444" stroke-width="3"/>
-<circle cx="150" cy="260" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="256" font-size="7">G</text>
-<circle cx="128" cy="260" r="4" fill="#fff" stroke="#000"/>
-<text x="134" y="256" font-size="7">S</text>
-<circle cx="106" cy="260" r="4" fill="#fff" stroke="#000"/>
-<text x="112" y="256" font-size="7">D</text>
-<text x="156" y="270" font-size="9" font-weight="bold" text-anchor="start">Q4</text>
-<polyline points="150,282 128,282" fill="none" stroke="#444" stroke-width="3"/>
-<circle cx="150" cy="282" r="4" fill="#fff" stroke="#000"/>
-<circle cx="128" cy="282" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="292" font-size="9" font-weight="bold" text-anchor="start">R20</text>
-<polyline points="150,370 150,392" fill="none" stroke="#444" stroke-width="3"/>
-<circle cx="150" cy="370" r="4" fill="#fff" stroke="#000"/>
-<circle cx="150" cy="392" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="380" font-size="9" font-weight="bold" text-anchor="start">R21</text>
+<text x="112" y="138" font-size="9" font-weight="bold" text-anchor="start">R20</text>
+<polyline points="84,106 62,106" fill="none" stroke="#444" stroke-width="3"/>
+<circle cx="84" cy="106" r="4" fill="#fff" stroke="#000"/>
+<circle cx="62" cy="106" r="4" fill="#fff" stroke="#000"/>
+<text x="90" y="116" font-size="9" font-weight="bold" text-anchor="start">R21</text>
 <polyline points="106,436 106,458" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="436" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="458" r="4" fill="#fff" stroke="#000"/>
@@ -1206,15 +1206,15 @@
 <circle cx="128" cy="502" r="3" fill="#555"/>
 <circle cx="128" cy="546" r="3" fill="#555"/>
 <circle cx="128" cy="568" r="3" fill="#555"/>
+<circle cx="84" cy="40" r="3" fill="#555"/>
+<circle cx="40" cy="40" r="3" fill="#555"/>
+<circle cx="84" cy="106" r="3" fill="#555"/>
+<circle cx="62" cy="106" r="3" fill="#555"/>
+<circle cx="40" cy="106" r="3" fill="#555"/>
+<circle cx="84" cy="128" r="3" fill="#555"/>
 <circle cx="62" cy="128" r="3" fill="#555"/>
-<circle cx="62" cy="194" r="3" fill="#555"/>
-<circle cx="40" cy="260" r="3" fill="#555"/>
-<circle cx="62" cy="260" r="3" fill="#555"/>
-<circle cx="84" cy="260" r="3" fill="#555"/>
-<circle cx="40" cy="282" r="3" fill="#555"/>
-<circle cx="62" cy="282" r="3" fill="#555"/>
-<circle cx="40" cy="370" r="3" fill="#555"/>
-<circle cx="40" cy="392" r="3" fill="#555"/>
+<circle cx="106" cy="106" r="3" fill="#555"/>
+<circle cx="128" cy="106" r="3" fill="#555"/>
 <circle cx="84" cy="436" r="3" fill="#555"/>
 <circle cx="84" cy="458" r="3" fill="#555"/>
 <circle cx="62" cy="436" r="3" fill="#555"/>

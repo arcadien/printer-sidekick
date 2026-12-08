@@ -27,15 +27,15 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 
 | # | Net | Path | Cut length |
 |---|---|---|---|
-| PB1 | 12V_IN | A2 - A3 - D3 - D5 - E5 | 24 mm |
-| PB2 | 12V_F | H5 - H4 - K4 | 16 mm |
-| PB3 | 12V | K5 - L5 - L3 | 14 mm |
-| PB4 | 12V | F2 - F3 - O3 - O2 | 34 mm |
-| PB5 | 12V | K2 - K3 | 9 mm |
-| PB6 | Q4G | K6 - P6 | 19 mm |
+| PB1 | 12V_IN | A2 - A4 | 11 mm |
+| PB2 | 12V_F | A6 - D6 | 14 mm |
+| PB3 | Q4G | D3 - D4 - E4 | 11 mm |
+| PB4 | 12V | D5 - O5 - O2 | 42 mm |
+| PB5 | 12V | F5 - F2 | 14 mm |
+| PB6 | 12V | K5 - K2 | 14 mm |
 | PB7 | GND | C1 - C2 | 9 mm |
 | PB8 | GND | C1 - X1 | 59 mm |
-| PB9 | GND | Q6 - Q5 - R5 | 11 mm |
+| PB9 | GND | D2 - D1 | 9 mm |
 | PB10 | GND | R1 - R5 | 16 mm |
 | PB11 | NTC1 | S2 - S6 | 16 mm |
 | PB12 | 5V | T3 - T5 | 11 mm |
