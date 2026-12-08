@@ -1,8 +1,16 @@
 # Status (2026-12-08)
 
-Hand-over note for the next session. Last pushed commit: `8a0f4c6`; later commits are local, not pushed.
+Hand-over note for the next session. Last pushed commit: `6d3393e`.
 
-## Design change 2026-12-08 (local commits, not pushed): PTC fuse, tach diodes, BS170
+## Design change 2026-12-08: BS170 sources on the fan's switched ground
+
+From the full review of 2026-12-08 (finding 1): with the BS170 source on GND, a 4-wire fan at 0 % / shutdown (BS170
+on, supply switch off) could take its ground through its PWM pin. Q5 / Q6 now D G S in panel holes I2-I4 / N2-N4,
+source to header pin 1 via buses PB21-PB24 and brown links PL3 / PL4 over the 12 V branches; R20 moved to C4-C5.
+FUNC-FAN-001 bench step 5 checks a 4-wire fan stays still at 0 %. Other review findings (reverse polarity with USB
+plugged, PTC does not protect Q4, PTC vs Q3 clearance, PSU cable fuse, stale docs) still open.
+
+## Design change 2026-12-08: PTC fuse, tach diodes, BS170 (pushed)
 
 Same requirements (TECH-PWR-001, FUNC-FAN-001, FUNC-FAN-002), user-approved:
 - F1: resettable PTC 16 V / hold 3 A (RGEF300 class) standing on the panel inner face at position A (holes A4, A6);

@@ -13,7 +13,7 @@ Two double-sided pad-per-hole perfboards (2.54 mm pitch, plated through), joined
   printed face is to confirm on the board). Example: J1 pin 1 is hole A2.
 
 No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) soldered on each pad it crosses
-(copper side of the main board, inner face of the panel), an insulated link (two 5 V links on the panel, none on
+(copper side of the main board, inner face of the panel), an insulated link (four on the panel: two 5 V, two fan "−"; none on
 the main board) or an inter-board wire W1–W12.
 
 Hole plan of both boards: [`renders/board.svg`](../renders/board.svg) (component sides on the left, copper sides
@@ -47,7 +47,7 @@ under it (columns E–T, rows 8–14).
 ## Panel
 
 Outer face, pins on panel row 2; connector bodies cover rows 1–3, so the inner-face parts sit in rows 4–6, or in
-rows 1–3 of a free position between connectors (R21 at D, Q5 at I, Q6 at N). One free position between connectors.
+rows 1–4 of a free position between connectors (R21 at D, rows 1–2; Q5 at I and Q6 at N, rows 2–4). One free position between connectors.
 
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
@@ -61,14 +61,15 @@ rows 1–3 of a free position between connectors (R21 at D, Q5 at I, Q6 at N). O
 
 12 V path: J1 + (hole A2) → bus PB1 → F1 (holes A4 → A6, resettable fuse standing on the inner face) → bus PB2 → Q4
 drain (hole D6); Q4 source (hole D5) → buses PB4–PB7 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2). Q4 standing on
-its SOT-23 adapter, G S D in holes D4 D5 D6; R20 47 kΩ gate–source in holes E4–E5; R21 47 kΩ gate–ground in holes
-D2–D1 (gate bus PB3 from E4 to D2; D1 is on the GND bus PB11). F1's disc stands at position A: keep holes B4–B6 free
+its SOT-23 adapter, G S D in holes D4 D5 D6; R20 47 kΩ gate–source in holes C4–C5; R21 47 kΩ gate–ground in holes
+D2–D1 (gate bus PB3 from C4 to D2; D1 is on the GND bus PB11). F1's disc stands at position A: keep holes B4–B6 free
 of standing parts. Its body (~11 × 17 mm, `MEASURE`) sticks ~19 mm out of the inner face toward Q3, ~2 mm clear by
 estimate: check with the boards in the box before soldering it; if it touches, bend it on its leads away from Q3.
 
-Fan control wires: Q5 (BS170, fan 1) standing in holes I1 I2 I3 = S G D, Q6 (fan 2) in holes N1 N2 N3; drain buses
-PB8 / PB9 to J2 / J3 pin 4 (holes H2, M2); the gates take the wires W4 / W7 (D3 / D11), the sources sit on the GND
-bus PB11. BS170 pins D G S with the flat face toward you, leads down: check it on the datasheet of the stock part
+Fan control wires: Q5 (BS170, fan 1) standing in holes I2 I3 I4 = D G S, Q6 (fan 2) in holes N2 N3 N4; drain buses
+PB8 / PB9 to J2 / J3 pin 4 (holes H2, M2); the gates take the wires W4 / W7 (D3 / D11). Each source goes to its
+header's pin 1 (FAN1- / FAN2-, the fan's switched ground), never to GND: bus PB22 (I4–G4), brown insulated link PL3
+(G4–E4) over the 12 V bus PB6, bus PB21 (E4–E2) to J2 pin 1; fan 2 the same with PB24, PL4, PB23 (N4–L4–J4–J2). BS170 pins D G S with the flat face toward you, leads down: check it on the datasheet of the stock part
 before soldering (a 2N7000 is S G D).
 
 NTC channels J5–J7: GND at position R, U, X, node at the next position (S, V, Y), 5 V at the one after (T, W, Z).
@@ -109,7 +110,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | — | 1 | JST-XH 2-pin female housing with crimp contacts | light cable (the thermistors are already crimped; fans plug in as they come) |
 | — | ~0.6 m | bare tinned copper wire, ~0.6 mm | buses MB#, PB# (cut list) |
 | — | — | insulated stranded wire: black and brown 0.5 mm²; brown, yellow, red 0.14–0.25 mm² | inter-board wires W1–W12 (cut list) |
-| — | — | insulated solid wire, red | 5 V links PL1–PL2 on the panel |
+| — | — | insulated solid wire, red and brown | 5 V links PL1–PL2 (red), fan "−" links PL3–PL4 (brown) on the panel |
 | — | — | red / black flexible wire, 0.5 mm²; red / brown flexible wire, 0.25–0.5 mm² | PSU cable (2 A); light cable, 1 A max (lengths `MEASURE`) |
 | — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
 | — | — | heat-shrink: white (5 V band); label tape or heat-shrink flags for the W# wires flagged in the cut list | markings |
@@ -152,26 +153,29 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    W6 S4 Q3 drain, W7 S6, W8 P6, W9 I14 5V, W10–W12 N14–P14).
 6. **Panel, outer face**: J1–J7 with their pins on row 2 (table above), all soldered on the inner face. *Check:* no continuity between neighbouring pins.
 7. **Panel, inner face** (standing): F1 (holes A4, A6), Q4 on its adapter (holes D4 D5 D6 = G S D), R20, R21, Q5 and
-   Q6 (holes I1 I2 I3 and N1 N2 N3 = S G D), then
+   Q6 (holes I2 I3 I4 and N2 N3 N4 = D G S), then
    R6–R8, C1–C3, R11–R13 (NTC section above); trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the
-   front wall, `panel_gap`, `MEASURE`). Then **buses PB1–PB20** (inner face) and the **5 V links PL1–PL2** (red with
+   front wall, `panel_gap`, `MEASURE`). Then **buses PB1–PB24** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
+   buses PB6 / PB7) and the **5 V links PL1–PL2** (red with
    white bands, insulated: they cross the GND and node buses). Then the **panel ends of W1–W12** on the inner face
-   (panel holes D1, P2, E2, I2, G2, J2, N2, L2, T5, T6, W6, Z6), before the panel stands in its rails. *Check:* each
+   (panel holes D1, P2, E2, I3, G2, J2, N3, L2, T5, T6, W6, Z6), before the panel stands in its rails. *Check:* each
    flagged wire's W number matches its panel hole (`renders/board_links.md`); continuity J1 + (hole A2) to F1 (hole
    A4); F1 under 0.1 Ω from A4 to A6; continuity between panel holes D5, F2, K2, O2 (12V after Q4); continuity between panel holes C2, R2, U2,
    X2, D1 (GND); in diode mode ~0.6 V from hole D6 (+, Q4 drain) to D5 (Q4 source, body diode), open the other way;
    47 kΩ from D4 to D5 and 47 kΩ from D4 to C2; ~94 kΩ (R20 + R21) from D5 to GND; Q5: open from H2 (J2 pin 4, +) to
-   I1 (GND), ~0.5 V with + on I1 (body diode), Q6 the same from M2 to N1, not a short; each thermistor pin 2 reads
+   E2 (J2 pin 1), ~0.5 V with + on E2 (body diode), Q6 the same from panel hole M2 to panel hole J2 (J3 pin 1), not a short; J2 pin 1
+   (panel hole E2) to Q5 source (panel hole I4) and J3 pin 1 (panel hole J2) to Q6 source (panel hole N4): continuity; I4 and N4 to GND (C2): open with
+   + on I4 / N4, the Q2 / Q3 body diode (~0.5 V) with + on GND; each thermistor pin 2 reads
    47 kΩ to panel hole T3 and 10 kΩ to its panel hole T6, W6, Z6; continuity J4 pin 2 to main hole N4, J2 pin 1 to
-   I4, J3 pin 1 to S4, J2 pin 4 to Q5 drain (panel hole I3), J3 pin 4 to Q6
-   drain (N3), main hole K6 to Q5 gate (I2), S6 to Q6 gate (N2), J2 pin 3 to L6, J3 pin 3 to P6, J1 − to main hole I8.
+   main hole I4, J3 pin 1 to S4, J2 pin 4 to Q5 drain (panel hole I2), J3 pin 4 to Q6
+   drain (N2), main hole K6 to Q5 gate (I3), S6 to Q6 gate (N3), J2 pin 3 to L6, J3 pin 3 to P6, J1 − to main hole I8.
 8. **Before the Nano goes in**, with the meter on the header sockets:
    - 12V to 5 V, 5 V to GND: no continuity (with no thermistor plugged the 47 kΩ pull-ups end on an open node);
      12V to GND: ~94 kΩ (R20 + R21), not a short;
    - no continuity from J1 + to any Nano header socket;
    - each XH thermistor pin 2 reaches its analog socket through 10 kΩ (J5 → A3, J6 → A2, J7 → A1);
    - D2 socket → 220 Ω → Q2 gate (hole J4), D5 socket → 220 Ω → Q1 gate (hole M4), D10 socket → 220 Ω → Q3 gate
-     (hole R4); D3 socket to Q5 gate (panel hole I2) and D11 to Q6 gate (N2): continuity; D3 / D11 to J2 / J3 pin 4: open
+     (hole R4); D3 socket to Q5 gate (panel hole I3) and D11 to Q6 gate (N3): continuity; D3 / D11 to J2 / J3 pin 4: open
      (the BS170 isolates them); D4 → J2 pin 3 and D8 → J3 pin 3: ~0.6 V in diode mode with + on the socket, open
      the other way (CR1, CR2).
 9. **Into the box**: the panel in its rails, outer face to the front wall, connectors through their windows; then
