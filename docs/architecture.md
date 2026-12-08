@@ -29,7 +29,7 @@ other component is hardware; the interfaces are nets and pins.
 | Klipper host | Declares the device as MCU `aux`, reads temperatures and fan speeds, sets duty cycles, shuts down on link loss or out-of-range reading | [FUNC-LINK-001](../requirements/functional.md#func-link-001), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Nano MCU | Klipper MCU firmware on the existing Nano; USB link, logic powered from USB only (nothing on VIN); DTR reset | [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001) |
 | NTC front end | Per input: 5 V → 47 kΩ → node → NTC → GND, 100 nF node–GND, 10 kΩ node → ADC pin (protects the pin from a stray 12 V). Suits 100k and 50k beta 3950 over 20–100 °C (≥ 1.8 counts/K) | [FUNC-NTC-001](../requirements/functional.md#func-ntc-001) |
-| Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control wire driven open-drain by a BS170 on the panel (gate straight on a hardware PWM pin, source to GND, drain on connector pin 4; the fan's own pull-up sets the high level), logic inverted. Tach input through a 1N4148 (anode on the pin, cathode on the tach wire), internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
+| Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control wire driven open-drain by a BS170 on the panel (gate straight on a hardware PWM pin, source on the fan's switched ground, connector pin 1, drain on connector pin 4; the fan's own pull-up sets the high level), logic inverted. Tach input through a 1N4148 (anode on the pin, cathode on the tach wire), internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Light stage | Low-side IRLZ44N, 220 Ω gate series, 10 kΩ gate pull-down, hardware PWM at ~3.9 kHz (`cycle_time: 0.001`, timer0), 1 A continuous | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Power input | 2-pole screw terminal (5.08 mm), then a resettable PTC fuse (16 V, hold 3 A) on the panel's inner face, then a high-side AO3401A reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
 
@@ -45,7 +45,9 @@ other component is hardware; the interfaces are nets and pins.
 Every power MOSFET gate (the IRLZ44N supply and light switches) has a pull-down, so all outputs are off while the
 pins are high-impedance (power-up, reset, no firmware). The control-wire BS170 gates have none: with the BS170 off
 (or floating) a 4-wire fan would run full, but its supply switch is off until Klipper enables it, so the fan stays
-still ([FUNC-SAFE-001](../requirements/functional.md#func-safe-001) holds). On shutdown or link loss Klipper drives the pins to their shutdown value, 0 ([FUNC-SAFE-001](../requirements/functional.md#func-safe-001)).
+still ([FUNC-SAFE-001](../requirements/functional.md#func-safe-001) holds). With the BS170 on (0 % and shutdown, the inverted pin is high) the fan still finds
+no ground: the BS170 source is on the fan's switched ground, not GND, so the fan's PWM pin cannot return its supply
+current through the BS170 while the supply switch is off. On shutdown or link loss Klipper drives the pins to their shutdown value, 0 ([FUNC-SAFE-001](../requirements/functional.md#func-safe-001)).
 
 ### Reverse polarity
 
@@ -89,7 +91,11 @@ straight gate buses, no crossing.
 - **Control wire: BS170 open-drain** (old stock, TO-92, pins D G S, 60 V), one per fan, replacing the 1 kΩ series
   resistor: the Intel 4-wire spec asks for an open-drain drive, and the 60 V drain isolates the Nano pin from the fan
   wire whatever the Klipper config (e.g. a 4-wire fan run with the 2/3-wire variant, D3 / D11 undriven). Placed on the
-  panel inner face next to its fan header; the inter-board wire carries the pin (D3 / D11) to the gate.
+  panel inner face next to its fan header; the inter-board wire carries the pin (D3 / D11) to the gate. Source on
+  the fan's switched ground (connector pin 1), not GND: with the supply switch off and the BS170 on (0 %, shutdown),
+  a source on GND would hand the fan a ground through its PWM input (protection diode or pull-up) and it could hum or
+  turn; on pin 1 the BS170 only joins two fan-side nodes. With the supply switch on, pin 1 is ~10 mV above GND: same
+  drive. On the panel the source reaches pin 1 through an insulated link over the 12 V branch to pin 2.
 - **Fan connector: PC fan header 4-pin, 2.54 mm (Molex 47053 style)**: takes 2-, 3- and 4-pin fan plugs as they
   come (keyed, no re-crimping), and its 2.54 mm pitch matches the grid. JST-XH 4 rejected: every fan re-crimped.
 - **Three NTC inputs only**: the panel's 28 positions hold the terminal, two fan headers, the light and three NTC
