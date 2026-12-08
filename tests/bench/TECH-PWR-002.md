@@ -23,7 +23,7 @@
 
 - Reversed: no output 12 V pin powered (output pins near 0 V), PSU stays out of current limit, nothing heats.
 - Then the right way round: 12 V present at every output 12 V pin (nothing damaged).
-- |VGS| of the AO3401A stays well below its 12 V maximum, both polarities, at 12.6 V input.
+- |VGS| of the AO3401A is 7 V or less (divider: ~6.3 V expected), both polarities, at 12.6 V input.
 
 ## Results
 
