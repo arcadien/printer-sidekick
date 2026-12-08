@@ -48,7 +48,12 @@ firmware). On shutdown or link loss Klipper drives the pins to their shutdown va
 
 The protection is high-side (P-MOSFET in the 12 V line), not an N-MOSFET in the ground return: the 12 V ground is
 shared with the USB ground ([TECH-PWR-001](../requirements/technical.md#tech-pwr-001)), so with a reversed supply a low-side switch would let the return current
-bypass it through the USB cable and the Pi. Part: from stock, to identify (the listed stock is N-channel only).
+bypass it through the USB cable and the Pi. Part: AO3401A from stock (P-channel, SOT-23, -30 V, -4 A; as in the Spit
+project), drain on the terminal side, source on the load side, so its body diode conducts in the right polarity.
+
+Its gate is rated ±12 V only, and the input can reach 12.6 V, so the gate sits on a 47 kΩ / 47 kΩ divider: 47 kΩ
+gate to source, 47 kΩ gate to ground. VGS ≈ -6 V at 12 V (-6.3 V at 12.6 V): fully on (RDS(on) well under 100 mΩ,
+~0.2 W at the 2 A real maximum load), half the gate rating, ~0.13 mA quiescent. Reversed supply: VGS ≈ 0, off.
 
 ### Pin assignment (provisional, fixed by the hardware change)
 
