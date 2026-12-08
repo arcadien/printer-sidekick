@@ -3,15 +3,15 @@
 Two double-sided pad-per-hole perfboards (2.54 mm pitch, 1.0 mm holes, plated through), joined by fourteen insulated wires:
 - **main board**, 20 × 14 holes (60 × 40 mm), flat on four corner posts: the Nano, the four IRLZ44N (fan 1, light,
   fan 2, and Q4, the reverse-polarity switch in the 12 V return), their gate resistors and the fan tach diodes. Columns `A..T` from the left of the component
-  side (the letters printed along one 60 mm edge: that edge is the front, the panel side), rows `1..14` from that
+  side (the letters printed along one 60 mm edge, on both faces: that edge is the front, the panel side), rows `1..14` from that
   edge (our convention, not printed: pen a `1` under the `A`). Column A sits 6.0 mm from its edge, column T 5.5 mm.
 - **panel**, 28 × 6 holes (80 × 20 mm), standing on the box floor between two rails, against the front wall. Outer
   face: the 12 V screw terminal J1, the fan headers J2 and J3, the light J4 and the thermistor JST-XH J5–J7, out
   through windows in the wall. Inner face: the resettable fuse F1, the fan control-wire MOSFETs Q5 / Q6
   (BS170) and the NTC front end. Hole name = `<position><row>`:
   positions `A..Z, AA, AB` along the long edge (the printed letters, A at the J1 end = right end seen from the
-  front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (printed on the short edge, 6 next to A). The
-  printed face is the inner face (letters upright seen from inside the box). Hole A sits 5.5 mm from its short edge,
+  front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (printed on the short edge, 6 next to A). Both
+  faces are printed, mirrored: a hole has the same name from either face. Hole A sits 5.5 mm from its short edge,
   row 1 3.5 mm from the floor edge. Example: J1 pin 1 is hole A2.
 
 No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) soldered on each pad it crosses

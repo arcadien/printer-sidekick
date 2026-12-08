@@ -24,7 +24,7 @@ zb = zf - floor_t;                          // outside bottom
 
 // Panel: perfboard 80 x 20 mm, 28 x 6 holes, standing on the floor between two rails, outer face toward the
 // front wall. Position k (letter A..AB, A = 1, printed along the top long edge) at x = (20 - k) * P; row n (1..6,
-// printed on the short edge, 6 next to A: 1 = bottom on the floor) at z = pz0 + (n - 1) * P. Printed face = inner face.
+// printed on the short edge, 6 next to A: 1 = bottom on the floor) at z = pz0 + (n - 1) * P. Printed on both faces, mirrored.
 // Grid measured 2026-12-08: hole A 5.5 mm from its short edge, row 1 3.5 mm from its long edge (taken as the floor edge).
 panel = [80, 1.6, 20];                      // 1.6 mm thick (measured); corner holes Ø2 mm, centres 2 mm from the edges: unused (rails and lid blocks hold it)
 panel_y = -17.6;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side

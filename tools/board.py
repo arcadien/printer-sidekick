@@ -9,11 +9,12 @@ Two double-sided pad-per-hole perfboards (plated through, 2.54 mm pitch):
 Nothing is joined by copper: every connection is a bare tinned bus wire soldered along a row of pads (BUS), an
 insulated link (LINK) or one of the insulated wires between the boards (WIRES).
 Main board: columns A..T from the left of the component side, rows 1..14 from the front (panel) edge, A1 = front-left
-corner. Only the letters A..T are printed, along the 60 mm edge (measured 2026-12-08): that edge is row 1, the front;
+corner. Only the letters A..T are printed, along one 60 mm edge (measured 2026-12-08): that edge is row 1, the front;
 the row numbers are ours (1 penned under A). Holes 1.0 mm.
 Panel: hole name <position letter><row>: positions A..Z, AA, AB along the long edge (printed on the board, A at the J1
 end = right end seen from the front), rows 1..6 across (printed on the short edge, 6 next to A: 6 = the letter edge, at
-the top, 1 = bottom edge on the box floor). Printed face = inner face (letters upright seen from inside the box).
+the top, 1 = bottom edge on the box floor). Both boards are printed on both faces, mirrored: a hole has the same name
+from either face.
 Measured 2026-12-08. Internally (data below) a panel hole is <column A..F><position 1..28>,
 column A = row 1; panel_name() converts it for everything printed.
 Run: python3 -I tools/board.py  -> checks, then writes renders/board.svg and renders/board_links.md.
@@ -519,8 +520,8 @@ def write_links(path):
             f'{LINK_LEN_EXTRA} mm. Insulated wire colours: hardware-rbd-extension plugin default convention.'), '',
             ('Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = the printed edge, not '
             'printed>, A1 = front-left corner (panel side). Panel: <position A..AB><row 1..6>, both printed: letters along '
-            'the top long edge (A at the J1 end), numbers on the short edge (1 = floor edge, 6 = top edge, next to A); '
-            'printed face = inner face.'), '']
+            'the top long edge (A at the J1 end), numbers on the short edge (1 = floor edge, 6 = top edge, next to A). '
+            'Both boards are printed on both faces, mirrored: a hole has the same name from either face.'), '']
     for b in BOARDS:
         nm = panel_name if b is PANEL_BOARD else str
         side = 'copper side' if b is BOARD else 'inner face'
@@ -565,8 +566,8 @@ def render(boards, path):
            f'board (bare buses)</text>'),
            (f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: '
            f'renders/board_links.md. Hole names: main &lt;column A..T, printed&gt;&lt;row 1..14, '
-           f'our convention, 1 = the printed edge&gt;; panel &lt;position A..AB&gt;&lt;row 1..6&gt;, both printed, '
-           f'on the inner face.</text>')]
+           f'our convention, 1 = the printed edge&gt;; panel &lt;position A..AB&gt;&lt;row 1..6&gt;, both printed. Both '
+           f'boards printed on both faces, mirrored.</text>')]
     out += legend(M, h - 92)
     for x0, bs, mirror in ((0, boards, False), (total + 40, boards[::-1], True)):
         for b in bs:
