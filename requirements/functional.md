@@ -24,3 +24,13 @@
 **Description:** The device has three general-purpose temperature inputs, each for a 2-wire NTC thermistor of 100 kΩ or 50 kΩ at 25 °C (beta 3950), so that Klipper reports temperatures inside the printer. The thermistor type is chosen in Klipper's configuration, with no hardware change. Each input reads from 20 °C to 100 °C within ±2 K of a reference thermometer, with a resolution of 1 K or better. Klipper reports an open or shorted sensor as out of range.
 
 **Examples:** open sensor → reading below the minimum → Klipper error; shorted sensor → reading above the maximum → Klipper error.
+
+### FUNC-FAN-001
+
+**Title:** Two 12 V fan outputs on 4-pin fan connectors
+
+**Status:** validated
+
+**Dependencies:** [FUNC-LINK-001](#func-link-001), [TECH-PWR-001](technical.md#tech-pwr-001)
+
+**Description:** The device has two independent fan outputs, each on a 4-pin fan connector with the common PC fan pinout (ground, 12 V, speed signal, PWM control), so that any common 12 V fan can be used for cooling: a 2- or 3-wire fan uses the first 2 or 3 pins. Klipper sets each output from 0 % to 100 %, through the control wire of a 4-wire fan or by switching the 12 V of a 2- or 3-wire fan; the fan type is chosen in Klipper's configuration, with no hardware change. 0 % stops the fan. Each output supplies up to 0.5 A.
