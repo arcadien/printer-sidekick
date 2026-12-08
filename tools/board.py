@@ -22,7 +22,7 @@ import sys
 import xml.dom.minidom
 
 P = 2.54
-COLS, ROWS = 'ABCDEFGHIJKLMNOPQRST', 14  # current board of the grid helpers (use())
+MAIN_COLS = 'ABCDEFGHIJKLMNOPQRST'
 
 # Arduino Nano type board (ATmega328P + CH340G, micro-USB) on two 15-pin female headers, lying along the rows with
 # the micro-USB end at column T (right wall), component side up. Usual Nano v3 order: check the silkscreen of the
@@ -36,9 +36,9 @@ NANO_NET = {'GND': 'GND', '5V': '5V', 'D2': 'D2', 'D3': 'D3', 'D4': 'D4', 'D5': 
 
 mcu_pins = {}
 for i, name in enumerate(NANO_TOP):
-    mcu_pins['T' + name] = (f'{COLS[19 - i]}14', NANO_NET.get(name, 'NC'))
+    mcu_pins['T' + name] = (f'{MAIN_COLS[19 - i]}14', NANO_NET.get(name, 'NC'))
 for i, name in enumerate(NANO_FRONT):
-    mcu_pins['F' + name] = (f'{COLS[19 - i]}8', NANO_NET.get(name, 'NC'))
+    mcu_pins['F' + name] = (f'{MAIN_COLS[19 - i]}8', NANO_NET.get(name, 'NC'))
 
 # Panel connectors on the outer face, pins in internal column B = row 2, bodies over rows 1-3: ref, part, use, first
 # position, position step between pins, nets in pin order. One free position between connectors.
@@ -73,7 +73,6 @@ def to220(ref, g, d, s, body, tab='back'):
                 body - {h for h, _ in pins.values()})
 
 
-MAIN_COLS = 'ABCDEFGHIJKLMNOPQRST'
 BOARD = {
     'name': 'main', 'cols': MAIN_COLS, 'rows': 14,
     'size': '20 x 14 holes (60 x 40 mm)',
@@ -143,6 +142,7 @@ def connector(ref, value, use_, r0, step, nets):
 
 PANEL_BOARD = {
     'name': 'panel', 'cols': PANEL_COLS, 'rows': 28,
+    'drawn_down': True,  # drawn with position A at the top: a true view of each face
     'size': '28 x 6 holes (80 x 20 mm)',
     'parts': [connector(*c) for c in PANEL] + [
         # 12 V in: J1 + -> F1 resettable fuse (inner face, behind J1) -> 12 V rail; J1 - (GND_IN) goes to the
@@ -227,25 +227,18 @@ def wire_length(m, p):
     return sum(abs(a - b) for a, b in zip(main_xyz(m), panel_xyz(p))) + WIRE_SLACK
 
 
-def use(b):
-    """Point the grid helpers (hole, drawing) at board b."""
-    global COLS, ROWS, ROW_DOWN
-    COLS, ROWS = b['cols'], b['rows']
-    ROW_DOWN = b is PANEL_BOARD  # panel drawn with position A at the top: a true view of each face
-
-
-def hole(h):
-    c, r = COLS.index(h[0]), int(h[1:])
-    assert 1 <= r <= ROWS, h
+def hole(b, h):
+    c, r = b['cols'].index(h[0]), int(h[1:])
+    assert 1 <= r <= b['rows'], h
     return c, r
 
 
-def bus_holes(points):
+def bus_holes(b, points):
     """Holes covered by a bus polyline; every segment must run along a row or a column."""
-    out = [hole(points[0])]
-    for a, b in itertools.pairwise(points):
-        (c1, r1), (c2, r2) = hole(a), hole(b)
-        assert c1 == c2 or r1 == r2, f'bus segment {a}-{b} is not straight'
+    out = [hole(b, points[0])]
+    for a, c in itertools.pairwise(points):
+        (c1, r1), (c2, r2) = hole(b, a), hole(b, c)
+        assert c1 == c2 or r1 == r2, f'bus segment {a}-{c} is not straight'
         n = max(abs(c2 - c1), abs(r2 - r1))
         out += [(c1 + (c2 - c1) * i // n, r1 + (r2 - r1) * i // n) for i in range(1, n + 1)]
     return out
@@ -273,9 +266,9 @@ def check(b):
             if h in leads:
                 errs.append(f'{name}: hole {h} already taken by {leads[h]}')
             leads[h] = name
-            hole(h)
+            hole(b, h)
     for net, pts in b['buses']:
-        hs = bus_holes(pts)
+        hs = bus_holes(b, pts)
         for p in hs:
             union(hs[0], p)
     for h, what in [(h, f'link {a}-{c}') for a, c, _, _ in b['links'] for h in (a, c)] + \
@@ -284,13 +277,13 @@ def check(b):
         if ends[h] + (h in leads) > 2:
             errs.append(f'{what}: hole {h} takes more than two leads / wire ends')
     for a, c, _, _ in b['links']:
-        union(hole(a), hole(c))
+        union(hole(b, a), hole(b, c))
     for pt in b['parts']:  # pins of one net on a module are joined on its own PCB (the Nano's two GND)
         if pt['kind'] == 'mcu':
             first = {}
             for h, net in pt['pins'].values():
                 if net != 'NC':
-                    union(first.setdefault(net, hole(h)), hole(h))
+                    union(first.setdefault(net, hole(b, h)), hole(b, h))
     for pt in b['parts']:
         for h in pt['body']:
             if h in leads and not leads[h].startswith(pt['ref'] + '.'):
@@ -298,21 +291,21 @@ def check(b):
             if h in ends:
                 errs.append(f"wire end in hole {h} under the body of {pt['ref']}")
     for a, c, _, _ in b['links']:  # an insulated link on the component side must not run under a raised body
-        (x1, y1), (x2, y2) = hole(a), hole(c)
+        (x1, y1), (x2, y2) = hole(b, a), hole(b, c)
         n = 4 * max(abs(x2 - x1), abs(y2 - y1))
         path = {(round(x1 + (x2 - x1) * i / n), round(y1 + (y2 - y1) * i / n)) for i in range(1, n)}
         for pt in b['parts']:
-            if pt['kind'] in ('mcu', 'to220', 'fuse') and path & {hole(h) for h in pt['body']}:
+            if pt['kind'] in ('mcu', 'to220', 'fuse') and path & {hole(b, h) for h in pt['body']}:
                 errs.append(f"link {a}-{c} runs under {pt['ref']}")
     for h, why in b.get('keepout', {}).items():
-        if h in leads or h in ends or any(hole(h) in bus_holes(pts) for _, pts in b['buses']):
+        if h in leads or h in ends or any(hole(b, h) in bus_holes(b, pts) for _, pts in b['buses']):
             errs.append(f'hole {h} is kept free ({why}) but holds something')
 
     # nets per connected group
     group_nets = {}
 
     def add(h, net, who):
-        group_nets.setdefault(find(hole(h)), {}).setdefault(net, []).append(who)
+        group_nets.setdefault(find(hole(b, h)), {}).setdefault(net, []).append(who)
 
     for pt in b['parts']:
         for pin, (h, net) in pt['pins'].items():
@@ -324,7 +317,7 @@ def check(b):
     for h, net in b['wires']:
         add(h, net, f'wire at {h}')
     for h, net in b['wires']:  # a wire must land on a pad that leads somewhere
-        if len(group_nets[find(hole(h))].get(net, [])) + sum(len(v) for n, v in group_nets[find(hole(h))].items()
+        if len(group_nets[find(hole(b, h))].get(net, [])) + sum(len(v) for n, v in group_nets[find(hole(b, h))].items()
                                                              if n != net) < 2:
             errs.append(f'wire {net} at {h}: lands on a dead pad')
     where = {}
@@ -358,8 +351,8 @@ def wire(x1, y1, x2, y2, col, width=3):
     return out
 
 
-def hole_mm(a, c):
-    (ca, ra), (cc, rc) = hole(a), hole(c)
+def hole_mm(b, a, c):
+    (ca, ra), (cc, rc) = hole(b, a), hole(b, c)
     return math.hypot(ca - cc, ra - rc) * P
 
 
@@ -367,15 +360,15 @@ S = 22  # px per pitch
 M = 40  # margin
 
 
-def xy(h, mirror=False):
-    c, r = hole(h)
+def xy(b, h, mirror=False):
+    c, r = hole(b, h)
     if mirror:
-        c = len(COLS) - 1 - c
-    return M + c * S, row_y(r)
+        c = len(b['cols']) - 1 - c
+    return M + c * S, row_y(b, r)
 
 
-def row_y(r):
-    return M + ((r - 1) if ROW_DOWN else (ROWS - r)) * S
+def row_y(b, r):
+    return M + ((r - 1) if b.get('drawn_down') else (b['rows'] - r)) * S
 
 
 def esc(s):
@@ -387,8 +380,8 @@ REF_LEFT = {'R4', 'CR1', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the n
 PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main D3 / TACH1 wire ends side by side: labels outside the pair
 
 
-def wire_end(h, net, mirror):
-    x, y = xy(h, mirror)
+def wire_end(b, h, net, mirror):
+    x, y = xy(b, h, mirror)
     side = PAIR_LABEL_SIDE[h] * (-1 if mirror else 1) if h in PAIR_LABEL_SIDE else 1
     lx, anchor = (x - 8, 'end') if side < 0 else (x + 8, 'start')
     return [f'<path d="M{x},{y - 7}L{x + 7},{y}L{x},{y + 7}L{x - 7},{y}z" fill="none" stroke="#c0c" stroke-width="2"/>',
@@ -396,23 +389,23 @@ def wire_end(h, net, mirror):
 
 
 def panel(b, mirror):
-    w, hgt = len(COLS) * S, ROWS * S
+    w, hgt = len(b['cols']) * S, b['rows'] * S
     out = [(f'<rect x="{M - S / 2}" y="{M - S / 2}" width="{w}" height="{hgt}" fill="{"#e8d2a8" if mirror else "#f4ecd8"}" '
            f'stroke="#999"/>')]
     is_panel = b is PANEL_BOARD  # panel: drawn columns are its rows 1..6, drawn rows its positions A..AB
-    for i, c in enumerate(COLS):
-        x = M + (len(COLS) - 1 - i if mirror else i) * S
+    for i, c in enumerate(b['cols']):
+        x = M + (len(b['cols']) - 1 - i if mirror else i) * S
         c = i + 1 if is_panel else c
         out.append(f'<text x="{x}" y="{M - S + 2}" font-size="10" text-anchor="middle">{c}</text>')
-        out.append(f'<text x="{x}" y="{M + ROWS * S + 4}" font-size="10" text-anchor="middle">{c}</text>')
-    for r in range(1, ROWS + 1):
-        y = row_y(r) + 3
+        out.append(f'<text x="{x}" y="{M + b["rows"] * S + 4}" font-size="10" text-anchor="middle">{c}</text>')
+    for r in range(1, b['rows'] + 1):
+        y = row_y(b, r) + 3
         r = pos_letter(r) if is_panel else r
         out.append(f'<text x="{M - S}" y="{y}" font-size="10" text-anchor="end">{r}</text>')
-        out.append(f'<text x="{M + len(COLS) * S}" y="{y}" font-size="10">{r}</text>')
-    for c in range(len(COLS)):
-        for r in range(1, ROWS + 1):
-            x, y = xy(f'{COLS[c]}{r}', mirror)
+        out.append(f'<text x="{M + len(b["cols"]) * S}" y="{y}" font-size="10">{r}</text>')
+    for c in range(len(b['cols'])):
+        for r in range(1, b['rows'] + 1):
+            x, y = xy(b, f'{b["cols"][c]}{r}', mirror)
             out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="none" stroke="#b08850"/>')
     if not mirror:  # hole grid span: width under the column letters, height right of the row numbers
         x0, x1 = M - S / 2, M - S / 2 + w
@@ -421,13 +414,13 @@ def panel(b, mirror):
         arrow = 'stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"'
         out.append(f'<line x1="{x0}" y1="{yd}" x2="{x1}" y2="{yd}" {arrow}/>')
         out.append(f'<text x="{(x0 + x1) / 2}" y="{yd + 12}" font-size="10" fill="#036" text-anchor="middle">'
-                   f'{len(COLS)} holes</text>')
+                   f'{len(b["cols"])} holes</text>')
         out.append(f'<line x1="{xd}" y1="{y0}" x2="{xd}" y2="{y1}" {arrow}/>')
         out.append(f'<text x="{xd + 10}" y="{(y0 + y1) / 2}" font-size="10" fill="#036" text-anchor="middle" '
-                   f'transform="rotate(90 {xd + 10} {(y0 + y1) / 2})">{ROWS} holes, board {b["size"]}</text>')
+                   f'transform="rotate(90 {xd + 10} {(y0 + y1) / 2})">{b["rows"]} holes, board {b["size"]}</text>')
     if mirror != bool(b.get('buses_inside')):  # bare buses on the face they are soldered on; net name near their start
         for net, pts in b['buses']:
-            xys = [xy(h, mirror) for h in pts]
+            xys = [xy(b, h, mirror) for h in pts]
             out.append(f'<polyline points="{" ".join(f"{x},{y}" for x, y in xys)}" fill="none" stroke="#9aa" '
                        f'stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>')
             (x, y), (x2, y2) = xys[:2]
@@ -441,53 +434,53 @@ def panel(b, mirror):
     if mirror:  # copper side / outer face: leads and wire ends
         for pt in b['parts']:
             for pin, (h, net) in pt['pins'].items():
-                x, y = xy(h, True)
+                x, y = xy(b, h, True)
                 out.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#555"/>')
         for h, net in b['wires']:
-            out += wire_end(h, net, True)
+            out += wire_end(b, h, net, True)
         return out
     for pt in b['parts']:
         pins = list(pt['pins'].values())
         if pt['body'] and pt['kind'] in ('xh', 'fuse', 'to220', 'mcu'):  # bodies (outer-face connectors, raised parts)
-            bx = [xy(h)[0] for h in pt['body'] | {h for h, _ in pins}]
-            by = [xy(h)[1] for h in pt['body'] | {h for h, _ in pins}]
+            bx = [xy(b, h)[0] for h in pt['body'] | {h for h, _ in pins}]
+            by = [xy(b, h)[1] for h in pt['body'] | {h for h, _ in pins}]
             fill = {'xh': '#888', 'fuse': '#c60', 'to220': '#333', 'mcu': '#1a5aa8'}[pt['kind']]
             out.append(f'<rect x="{min(bx) - S / 2 + 2}" y="{min(by) - S / 2 + 2}" width="{max(bx) - min(bx) + S - 4}" '
                        f'height="{max(by) - min(by) + S - 4}" fill="{fill}" fill-opacity="0.2" stroke="{fill}"/>')
         if pt['kind'] == 'mcu':
-            xs = [xy(h)[0] for h, _ in pins]
-            ys = [xy(h)[1] for h, _ in pins]
+            xs = [xy(b, h)[0] for h, _ in pins]
+            ys = [xy(b, h)[1] for h, _ in pins]
             out.append(f'<text x="{max(xs) - S * 0.4}" y="{(min(ys) + max(ys)) / 2}" font-size="8" '
                        f'text-anchor="end">micro-USB end &#8594;</text>')
             out.append(f'<text x="{(min(xs) + max(xs)) / 2}" y="{(min(ys) + max(ys)) / 2 + 4}" font-size="11" '
                        f'font-weight="bold" text-anchor="middle">U1 Nano</text>')
             for pin, (h, net) in pt['pins'].items():
-                x, y = xy(h)
+                x, y = xy(b, h)
                 top = pin[0] == 'T'
                 out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#1a5aa8"/>')
                 out.append(f'<text x="{x}" y="{y + (-9 if top else 13)}" font-size="7" text-anchor="middle">'
                            f'{esc(pin[1:])}</text>')
             continue
         if len(pins) >= 2:
-            pts = ' '.join(f'{xy(h)[0]},{xy(h)[1]}' for h, _ in pins)
+            pts = ' '.join(f'{xy(b, h)[0]},{xy(b, h)[1]}' for h, _ in pins)
             out.append(f'<polyline points="{pts}" fill="none" stroke="#444" stroke-width="3"/>')
         for pin, (h, net) in pt['pins'].items():
-            x, y = xy(h)
+            x, y = xy(b, h)
             out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#000"/>')
             if pt['kind'] in ('to220', 'xh', 'diode', 'to92'):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
-        x, y = xy(pins[0][0])
+        x, y = xy(b, pins[0][0])
         lx, anchor = (x - 6, 'end') if pt['ref'] in REF_LEFT else (x + 6, 'start')
         out.append(f'<text x="{lx}" y="{y + 10}" font-size="9" font-weight="bold" text-anchor="{anchor}">{pt["ref"]}'
                    f'</text>')
     for h in b.get('keepout', {}):
-        x, y = xy(h)
+        x, y = xy(b, h)
         out.append(f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>')
     for a, c, net, col in b['links']:
-        (x1, y1), (x2, y2) = xy(a), xy(c)
+        (x1, y1), (x2, y2) = xy(b, a), xy(b, c)
         out += wire(x1 + 3, y1, x2 + 3, y2, col)
     for h, net in b['wires']:
-        out += wire_end(h, net, False)
+        out += wire_end(b, h, net, False)
     return out
 
 
@@ -527,14 +520,13 @@ def write_links(path):
             'the long edge (A at the J1 end), the row numbers are our convention (1 = floor edge, 6 = top edge, not '
             'printed); printed face to confirm on the board.'), '']
     for b in BOARDS:
-        use(b)
         nm = panel_name if b is PANEL_BOARD else str
         side = 'copper side' if b is BOARD else 'inner face'
         pre = 'M' if b is BOARD else 'P'  # MB# / PB# / PL#: never read as a hole name
         rows += [f'## {b["name"].capitalize()} board: bare buses ({side})', '',
                  '| # | Net | Path | Cut length |', '|---|---|---|---|']
         for i, (net, pts) in enumerate(b['buses'], 1):
-            ln = sum(hole_mm(a, c) for a, c in itertools.pairwise(pts)) + LINK_LEN_EXTRA
+            ln = sum(hole_mm(b, a, c) for a, c in itertools.pairwise(pts)) + LINK_LEN_EXTRA
             rows.append(f'| {pre}B{i} | {net} | {" - ".join(map(nm, pts))} | {ln:.0f} mm |')
         rows.append('')
         if b['links']:
@@ -542,7 +534,7 @@ def write_links(path):
                      '| # | From | To | Net | Colour | Cut length |', '|---|---|---|---|---|---|']
             for i, (a, c, net, col) in enumerate(b['links'], 1):
                 rows.append(f'| {pre}L{i} | {nm(a)} | {nm(c)} | {net} | {col.replace("/", ", band ")} | '
-                            f'{hole_mm(a, c) + LINK_LEN_EXTRA:.0f} mm |')
+                            f'{hole_mm(b, a, c) + LINK_LEN_EXTRA:.0f} mm |')
             rows.append('')
     rows += ['## Wires between the boards', '',
              ('Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: route '
@@ -552,7 +544,6 @@ def write_links(path):
     for i, (net, m, p, col, sec) in enumerate(WIRES, 1):
         mark = f'W{i} flag, both ends' if [w[3] for w in WIRES].count(col) > 1 else 'colour'  # look-alikes
         rows.append(f'| W{i} | {net} | {m} | {panel_name(p)} | {col.replace("/", ", band ")} | {sec} | {wire_length(m, p):.0f} mm | {mark} |')
-    use(BOARD)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(rows) + '\n')
 
@@ -577,32 +568,28 @@ def render(boards, path):
     out += legend(M, h - 92)
     for x0, bs, mirror in ((0, boards, False), (total + 40, boards[::-1], True)):
         for b in bs:
-            use(b)
             w = len(b['cols']) * S + 2 * M + 30
             out.append(f'<g transform="translate({x0},0)">')
             out += panel(b, mirror)
             out.append('</g>')
             x0 += w
     out.append('</svg>')
-    use(BOARD)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
 
 
 def self_test():
     """A bad board must be caught: a short, a split net, a shared hole, a link under the MCU, a crooked bus."""
-    bad = {'parts': [part('X1', 'res', '1k', {'1': ('A1', 'N1'), '2': ('C1', 'N2')}),
+    bad = {'cols': 'ABC', 'rows': 3, 'parts': [part('X1', 'res', '1k', {'1': ('A1', 'N1'), '2': ('C1', 'N2')}),
                       part('X2', 'res', '1k', {'1': ('A1', 'N1'), '2': ('A3', 'N1')}),
                       part('U9', 'mcu', 'mcu', {}, body={'B2'})],
                'buses': [('N2', ['C1', 'C3']), ('N9', ['A3', 'B3'])], 'wires': [], 'links': [('A2', 'C2', 'N3', 'black')]}
-    use({'cols': 'ABC', 'rows': 3})
     errs = check(bad)
     try:
-        bus_holes(['A1', 'B2'])
+        bus_holes(bad, ['A1', 'B2'])
         crooked = False
     except AssertionError:
         crooked = True
-    use(BOARD)
     assert any('short' in e for e in errs), errs
     assert any('split' in e for e in errs), errs
     assert any('already taken' in e for e in errs), errs
@@ -615,7 +602,6 @@ def main():
     self_test()
     errs = []
     for b in BOARDS:
-        use(b)
         errs += [f"{b['name']}: {e}" for e in check(b)]
     if errs:
         print('\n'.join(errs))

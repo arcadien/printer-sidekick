@@ -206,7 +206,6 @@ def link_path(lay, a, c):
 
 
 def build(b):
-    bd.use(b)  # board.py grid helpers (bus_holes) on this board
     lay = Layout(b)
     brd = pcbnew.CreateEmptyBoard()
     edge = pcbnew.PCB_SHAPE(brd, pcbnew.SHAPE_T_RECT)
@@ -231,7 +230,7 @@ def build(b):
     # every other hole: a bare pad, carrying the net of the bus or wire on it
     hole_net = {h: n for h, n in b['wires']}
     for net, pts in b['buses']:
-        for c, r in bd.bus_holes(pts):
+        for c, r in bd.bus_holes(b, pts):
             hole_net[f"{b['cols'][c]}{r}"] = net
     perf = pcbnew.FOOTPRINT(brd)
     perf.SetReference('PERF')
