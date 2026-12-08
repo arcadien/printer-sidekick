@@ -93,6 +93,11 @@ straight gate buses, no crossing.
   Hold 3 A, trip ~5-6 A; derated to ~2.4 A hold at 40 °C, still above the 2 A real maximum load; ~0.1-0.2 W
   dissipated at 2 A. It protects against shorts, not against a 3-5 A overload: accepted, the wires (0.5 mm²) and the
   MOSFETs are rated above that. Replaces the blade fuse in a PCB holder (outer face, window in the front wall).
+- **PSU cable fuse: 5 A mini blade in an inline holder on the red wire, at the PSU's V+ terminal**. The 0.5 mm² cable
+  sits upstream of F1, so without it only the PSU's own limit (30 A class) protects the cable against a short along
+  it. 5 A carries the 2 A load and the fans' start-up surge, and protects 0.5 mm² wire. On a hard short after F1 it
+  may blow before the PTC trips (accepted: one blade to replace, and less energy into Q4). Off-board, so not in
+  `tools/board.py` (review 2026-12-08, finding 5).
 - **Fan MOSFET: IRLZ44N**, as the light (one part type, ~6 mW at 0.5 A). BS170 rejected for the supply switch:
   ~0.2 A at a 5 V gate.
 - **Control wire: BS170 open-drain** (old stock, TO-92, pins D G S, 60 V), one per fan, replacing the 1 kΩ series
