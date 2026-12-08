@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-08 — requirement: [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
+Last updated: 2026-12-08 — requirement: [FUNC-FAN-002](../requirements/functional.md#func-fan-002) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
 [TECH-PWR-002](../requirements/technical.md#tech-pwr-002), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001))
 
 The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `mechanicals/enclosure.scad`) implement this design;
@@ -29,7 +29,7 @@ other component is hardware; the interfaces are nets and pins.
 | Klipper host | Declares the device as MCU `aux`, reads temperatures and fan speeds, sets duty cycles, shuts down on link loss or out-of-range reading | [FUNC-LINK-001](../requirements/functional.md#func-link-001), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Nano MCU | Klipper MCU firmware on the existing Nano; USB link, logic powered from USB only (nothing on VIN); DTR reset | [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001) |
 | NTC front end | Per input: 5 V → 47 kΩ → node → NTC → GND, 100 nF node–GND, 10 kΩ node → ADC pin (protects the pin from a stray 12 V). Suits 100k and 50k beta 3950 over 20–100 °C (≥ 1.8 counts/K) | [FUNC-NTC-001](../requirements/functional.md#func-ntc-001) |
-| Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control-wire drive from a hardware PWM pin through 1 kΩ. Tach input through 4.7 kΩ, internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
+| Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control-wire drive from a hardware PWM pin through 1 kΩ. Tach input through a 1N4148 (anode on the pin, cathode on the tach wire), internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Light stage | Low-side IRLZ44N, 220 Ω gate series, 10 kΩ gate pull-down, hardware PWM at ~3.9 kHz (`cycle_time: 0.001`, timer0), 1 A continuous | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Power input | 2-pole screw terminal (5.08 mm), then a resettable PTC fuse (16 V, hold 3 A) on the panel's inner face, then a high-side AO3401A reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
 
@@ -86,7 +86,11 @@ straight gate buses, no crossing.
   come (keyed, no re-crimping), and its 2.54 mm pitch matches the grid. JST-XH 4 rejected: every fan re-crimped.
 - **Three NTC inputs only**: the panel's 28 positions hold the terminal, two fan headers, the light and three NTC
   connectors with their free 5 V position (26 positions); a fourth NTC needs three more.
-- **Tach pull-up**: the pin's internal pull-up through the 4.7 kΩ series resistor (no external resistor).
+- **Tach input: 1N4148 per fan**, anode on the Nano pin (D4 / D8, internal pull-up, `^` in the cfg), cathode on the
+  fan's tach wire. The fan is switched in its ground return: with the switch off, the fan side of the tach wire can
+  rise toward 12 V; the diode blocks it. The fan's open-collector tach pulls the pin low through the diode: low
+  level ≈ 0.6-0.7 V plus the fan transistor's saturation, below the ATmega's VIL (1.5 V). Replaces the 4.7 kΩ series
+  resistor, which only limited the current into the pin's clamp diode.
 
 ## Dependency Injection Map
 
