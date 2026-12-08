@@ -1,7 +1,7 @@
 """Hole-by-hole plan of the printer-sidekick boards: data, checks, SVG, wire list.
 
 Two double-sided pad-per-hole perfboards (plated through, 2.54 mm pitch):
-- main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the light and fan MOSFETs, gate, PWM and tach resistors;
+- main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the light and fan MOSFETs, gate and PWM resistors, tach diodes;
 - panel, 28 x 6 holes on an 80 x 20 mm board, standing against the front wall, connectors out through windows: the
   12 V screw terminal, the fan headers, the light and NTC JST-XH (outer face); the resettable fuse, the
   reverse-polarity switch and the NTC front end (inner face).
@@ -89,11 +89,11 @@ BOARD = {
         # rows 6-7, standing: body on the row-6 hole, bent lead on row 7 (the Nano PCB overhangs row 8)
         part('R4', 'res', '220R', {'1': ('J7', 'D2'), '2': ('J6', 'F1G')}, 'fan 1 gate series, standing'),
         part('R5', 'res', '1k', {'1': ('K7', 'D3'), '2': ('K6', 'FAN1_PWM')}, 'fan 1 control-wire series, standing'),
-        part('R15', 'res', '4.7k', {'1': ('L7', 'D4'), '2': ('L6', 'TACH1')},
-             'fan 1 tach series protection, standing (D4 internal pull-up reads the fan)'),
+        # tach diodes (CR, not D: D2.. name Nano pins): anode on the pin (internal pull-up), cathode on the fan tach
+        # wire; block the wire rising toward 12 V while the fan's ground is switched off
+        part('CR1', 'diode', '1N4148', {'A': ('L7', 'D4'), 'K': ('L6', 'TACH1')}, 'fan 1 tach, standing, band on L6'),
         part('R2', 'res', '220R', {'1': ('M7', 'D5'), '2': ('M6', 'L1G')}, 'light gate series, standing'),
-        part('R19', 'res', '4.7k', {'1': ('P7', 'D8'), '2': ('P6', 'TACH2')},
-             'fan 2 tach series protection, standing (D8 internal pull-up reads the fan)'),
+        part('CR2', 'diode', '1N4148', {'A': ('P7', 'D8'), 'K': ('P6', 'TACH2')}, 'fan 2 tach, standing, band on P6'),
         part('R17', 'res', '220R', {'1': ('R7', 'D10'), '2': ('R6', 'F2G')}, 'fan 2 gate series, standing'),
         part('R18', 'res', '1k', {'1': ('S7', 'D11'), '2': ('S6', 'FAN2_PWM')}, 'fan 2 control-wire series, standing'),
         # gate pull-downs, row 2 -> GND bus on row 1
@@ -365,7 +365,7 @@ def esc(s):
 
 
 # label placement where the default one collides (render only)
-REF_LEFT = {'R4', 'R5', 'R15', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
+REF_LEFT = {'R4', 'R5', 'CR1', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
 PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main FAN1_PWM / TACH1 wire ends side by side: labels outside the pair
 
 
@@ -456,7 +456,7 @@ def panel(b, mirror):
         for pin, (h, net) in pt['pins'].items():
             x, y = xy(h)
             out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#000"/>')
-            if pt['kind'] in ('to220', 'xh', 'sot23'):
+            if pt['kind'] in ('to220', 'xh', 'sot23', 'diode'):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
         x, y = xy(pins[0][0])
         lx, anchor = (x - 6, 'end') if pt['ref'] in REF_LEFT else (x + 6, 'start')
@@ -493,7 +493,7 @@ def legend(x, y):
                f'<text x="{x + 1058}" y="{y + 4}" font-size="11">keep free: lid pin</text>')
     y += 18
     out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, '
-               f'FAN2- switched "-" (drains); FANn_PWM control wire after R5 / R18; TACHn tach before R15 / R19; '
+               f'FAN2- switched "-" (drains); FANn_PWM control wire after R5 / R18; TACHn tach wire at the cathode of CR1 / CR2; '
                f'12V_IN terminal + to fuse F1, 12V_F fuse to Q4, 12V after Q4, Q4G its gate; Dn Nano pins; NTCk '
                f'divider node; A1-A3 analog pins (after R11-R13).</text>')
     return out
