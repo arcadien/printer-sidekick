@@ -185,8 +185,9 @@ def wire_length(m, p):
 
 def use(b):
     """Point the grid helpers (hole, drawing) at board b."""
-    global COLS, ROWS
+    global COLS, ROWS, ROW_DOWN
     COLS, ROWS = b['cols'], b['rows']
+    ROW_DOWN = b is PANEL_BOARD  # panel drawn with position A at the top: a true view of each face
 
 
 def hole(h):
@@ -326,7 +327,11 @@ def xy(h, mirror=False):
     c, r = hole(h)
     if mirror:
         c = len(COLS) - 1 - c
-    return M + c * S, M + (ROWS - r) * S
+    return M + c * S, row_y(r)
+
+
+def row_y(r):
+    return M + ((r - 1) if ROW_DOWN else (ROWS - r)) * S
 
 
 def esc(s):
@@ -357,7 +362,7 @@ def panel(b, mirror):
         out.append(f'<text x="{x}" y="{M - S + 2}" font-size="10" text-anchor="middle">{c}</text>')
         out.append(f'<text x="{x}" y="{M + ROWS * S + 4}" font-size="10" text-anchor="middle">{c}</text>')
     for r in range(1, ROWS + 1):
-        y = M + (ROWS - r) * S + 3
+        y = row_y(r) + 3
         r = pos_letter(r) if is_panel else r
         out.append(f'<text x="{M - S}" y="{y}" font-size="10" text-anchor="end">{r}</text>')
         out.append(f'<text x="{M + len(COLS) * S}" y="{y}" font-size="10">{r}</text>')
@@ -516,8 +521,8 @@ def render(boards, path):
            '<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" '
            'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>',
            '<rect width="100%" height="100%" fill="#fff"/>',
-           f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | XH panel, inner face (unfolded: '
-           f'row 1 on the floor, position A at the right end seen from the front)</text>',
+           f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | XH panel, inner face (seen '
+           f'from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>',
            f'<text x="{total + 40 + M}" y="{h - 26}" font-size="13">Copper side, mirrored: XH panel outer face | main '
            f'board (bare buses)</text>',
            f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: '
