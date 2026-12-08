@@ -464,11 +464,11 @@
 <polyline points="238,194 238,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="238" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="238" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="244" y="204" font-size="9" font-weight="bold" text-anchor="start">R4</text>
+<text x="232" y="204" font-size="9" font-weight="bold" text-anchor="end">R4</text>
 <polyline points="260,194 260,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="260" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="260" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="266" y="204" font-size="9" font-weight="bold" text-anchor="start">R5</text>
+<text x="254" y="204" font-size="9" font-weight="bold" text-anchor="end">R5</text>
 <polyline points="282,194 282,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="282" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="282" cy="216" r="4" fill="#fff" stroke="#000"/>

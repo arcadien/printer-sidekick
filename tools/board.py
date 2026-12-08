@@ -366,7 +366,7 @@ def esc(s):
 
 
 # label placement where the default one collides (render only)
-REF_LEFT = {'R15', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
+REF_LEFT = {'R4', 'R5', 'R15', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
 PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main FAN1_PWM / TACH1 wire ends side by side: labels outside the pair
 
 
