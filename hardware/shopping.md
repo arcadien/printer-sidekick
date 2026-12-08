@@ -6,11 +6,9 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 | Part | Spec | Qty | Used for | Status |
 |---|---|---|---|---|
 | Screw terminal | 2-pole, 5.08 mm pitch, PCB | 1 | J1, 12 V in | in basket |
-| IRLZ44N | N-MOSFET, logic-level, TO-220 | 3 | Q1 light, Q2 / Q3 fans | in basket (check the quantity: 3, not 2) |
+| IRLZ44N | N-MOSFET, logic-level, TO-220 | 4 | Q1 light, Q2 / Q3 fans, Q4 reverse polarity | in basket (check the quantity: 4) |
 | Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | 1 + spare | F1 | to buy |
 | PC fan header | 4-pin, 2.54 mm, vertical, keyed (Molex 47053 style) | 2 | J2, J3 | to buy |
-| SOT-23 adapter | SOT-23 to 3-pin SIL (or DIP), 2.54 mm | 1 | Q4 | to buy |
-| AO3401A | P-MOSFET, SOT-23, -30 V | 1 | Q4 reverse polarity | check (Spit project stock, not in the inventory) |
 | JST-XH 2-pin | male vertical (B2B-XH-A) + 1 female housing with contacts | 4 + 1 | J4–J7, light cable | check |
 | Female header | 15-pin, 2.54 mm | 2 | Nano socket | check |
 | Resistors | 10 kΩ ×6, 47 kΩ ×5, 220 Ω ×3 | 14 | gates, NTC, Q4 divider | check |

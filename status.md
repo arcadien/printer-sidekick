@@ -2,13 +2,20 @@
 
 Hand-over note for the next session. Last pushed commit: `2c58842`. Open review findings: `audits/review-2026-12-08.md`.
 
+## Design change 2026-12-08: reverse-polarity switch in the 12 V return (review findings 2, 3)
+
+The high-side AO3401A could not stop a reversed J1 with the USB plugged in (PSU shorted through the board GND and
+the USB ground), and the PTC was too slow to save it on a short. Q4 is now an IRLZ44N on the main board (holes B4 C4
+D4), drain on J1 − (wire W1, net GND_IN), source on GND, gate divider R20 / R21 (main B6-B7, B2-B1) from 12 V (wire
+W14); the panel GND reaches the main board through wire W13. AO3401A and SOT-23 adapter dropped; IRLZ44N quantity 4.
+TECH-PWR-001 / -002 bench sheets updated (diode-mode GND check; reversed test with the PSU "-" on the board GND).
+
 ## Design change 2026-12-08: BS170 sources on the fan's switched ground
 
 From the full review of 2026-12-08 (finding 1): with the BS170 source on GND, a 4-wire fan at 0 % / shutdown (BS170
 on, supply switch off) could take its ground through its PWM pin. Q5 / Q6 now D G S in panel holes I2-I4 / N2-N4,
-source to header pin 1 via buses PB21-PB24 and brown links PL3 / PL4 over the 12 V branches; R20 moved to C4-C5.
-FUNC-FAN-001 bench step 5 checks a 4-wire fan stays still at 0 %. Other review findings (reverse polarity with USB
-plugged, PTC does not protect Q4, PTC vs Q3 clearance, PSU cable fuse, stale docs) still open.
+source to header pin 1 via buses PB21-PB24 and brown links PL3 / PL4 over the 12 V branches; R20 moved to C4-C5 (superseded: R20 is now on the main board, buses renumbered PB19-PB22).
+FUNC-FAN-001 bench step 5 checks a 4-wire fan stays still at 0 %. Other review findings: see `audits/review-2026-12-08.md`.
 
 ## Design change 2026-12-08: PTC fuse, tach diodes, BS170 (pushed)
 

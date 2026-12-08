@@ -28,7 +28,7 @@ comments of `mechanicals/enclosure.scad`.
   the board goes into the box, the panel's before it stands in its rails; the Nano is plugged in last.
 - Kept-free holes: the list in `assembly.md` (*Kept-free holes*: A1, A14, T6) matches `board.py` `keepout` and the
   lid pins of the scad, and the plan legend names every kind (lid pin).
-- Inter-board wires: `assembly.md` uses the W# numbering, colours and sections of `board_links.md` (0.5 mm² for GND,
+- Inter-board wires: `assembly.md` uses the W# numbering, colours and sections of `board_links.md` (0.5 mm² for GND_IN,
   L1-, FAN1-, FAN2-); both ends named on the right face (main copper side, panel inner face).
 - Open points (`MEASURE` values, crystal, fan PWM frequency, Nano mounting holes on the grid) are written as open
   in the docs, never as facts; every `MEASURE` listed in `assembly.md` is tagged `MEASURE` in the scad.
