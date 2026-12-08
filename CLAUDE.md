@@ -4,7 +4,7 @@ Arduino Nano (ATmega328P + CH340G) running Klipper as an aux MCU of a CR-10: 2 P
 state of the current session: `status.md` (read it first when resuming).
 
 ## Map
-- `tools/board.py`: **source of truth** for the board (nets, parts, cuts, links, keep-outs). `python3 -I tools/board.py`
+- `tools/board.py`: **source of truth** for the board (nets, parts, buses, links, inter-board wires, keep-outs). `python3 -I tools/board.py`
   checks, then writes `renders/board.svg` + `renders/board_links.md` (never edit those by hand).
 - `mechanicals/enclosure.scad` -> `mechanicals/enclosure.3mf` via `python3 -I tools/enclosure_3mf.py [openscad]`.
 - `klipper/sidekick.cfg`: firmware pins (`aux:PDx` / `aux:PCx`).
