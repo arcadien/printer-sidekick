@@ -11,7 +11,7 @@
 ## Setup
 
 1. Two `[fan_generic]`, one per output. 4-wire: `pin` = control-wire pin, `enable_pin` = supply switch.
-   2/3-wire: `pin` = supply switch. Pins from the board (provisional in docs/architecture.md).
+   2/3-wire: `pin` = supply switch. Pins: `klipper/sidekick.cfg` (fan 1: switch D2, PWM D3, tach D4; fan 2: switch D10, PWM D11, tach D8).
 
 ## Steps
 
