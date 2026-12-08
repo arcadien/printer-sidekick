@@ -16,18 +16,19 @@ main0 = [-(main[0] - 19 * P) / 2, -(main[1] - 13 * P) / 2];   // board corner
 wall = 2;
 floor_t = 2;
 standoff = 4;                               // copper side clearance (trimmed leads, buses, wires leaving)
-above = 19;                                 // MEASURE. IRLZ44N standing: leads ~2 mm + 15.6 mm body and tab
+above = 19;                                 // MEASURE. IRLZ44N standing: leads ~2 mm + 15.24 mm body and tab
 zf = -main[2] - standoff;                   // floor top
 zb = zf - floor_t;                          // outside bottom
 
 // XH panel: perfboard 80 x 20 mm, 28 x 6 holes, standing on the floor between two rails, outer face toward the
-// front wall. Position k (tools/board.py rows) at x = (20 - k) * P; its column j (A = 0, bottom) at z = pz0 + j * P.
+// front wall. Position k (letter A..AB, A = 1, printed along the long edge) at x = (20 - k) * P; row n (1..6, our
+// convention: 1 = bottom on the floor, numbers not printed, printed face to confirm) at z = pz0 + (n - 1) * P.
 panel = [80, 1.6, 20];
 panel_y = -17.6;                            // outer face; the inner face parts reach ~12 mm toward the main board
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
-px0 = (20 - 28) * P - (panel[0] - 27 * P) / 2;
-pz0 = zf + (panel[2] - 5 * P) / 2;          // column A
-xh_z = pz0 + P;                             // XH pins in column B
+px0 = (20 - 28) * P - (panel[0] - 27 * P) / 2;   // board corner, grid assumed centred. MEASURE
+pz0 = zf + (panel[2] - 5 * P) / 2;          // row 1, grid assumed centred. MEASURE
+xh_z = pz0 + P;                             // XH pin line on row 2 (our convention, to confirm)
 xh_depth = 7;                               // XH body out of the panel face
 xh_h = 5.75;                                // XH body across the pin line. MEASURE (pin line off-centre?)
 // connectors: [first position, pin count, lid label] (tools/board.py PANEL)
@@ -46,7 +47,7 @@ usb_open = [12, 8];                         // plug overmold, not the socket. ME
 usb_axis = 3.0;                             // socket axis above the Nano PCB underside (1.6 + 2.8 / 2). MEASURE
 
 // IRLZ44N standing: Q2 leads M4 N4 O4, Q1 leads R4 S4 T4
-to220 = [10.16, 4.5, 15.6];                 // MEASURE (datasheet maximums)
+to220 = [10.54, 4.69, 15.24];               // MEASURE (datasheet maximums; 10.5 wide measured)
 to220_z = 2;                                // body bottom above the board
 Q = [[13 * P, 3 * P], [18 * P, 3 * P]];
 
@@ -77,7 +78,7 @@ module base() {
                     }
                 }
             }
-            // panel: front rail fills the gap to the wall, back rail holds the inner face (below column A)
+            // panel: front rail fills the gap to the wall, back rail holds the inner face (below row 1)
             box([px0, in0[1]], [px0 + panel[0], panel_y], zf, zf + 2);
             box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 1.7], zf, zf + 2);
         }
