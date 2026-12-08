@@ -144,14 +144,15 @@ PANEL_BOARD = {
         part('Q4', 'sot23', 'AO3401A on a SOT-23 to 3-pin SIL adapter',
              {'G': ('D4', 'Q4G'), 'S': ('E4', '12V'), 'D': ('F4', '12V_F')}, 'reverse-polarity switch, standing'),
         # gate divider: VGS ~ -6 V at 12 V, under the +-12 V gate rating (docs/architecture.md)
-        # fan control wires, open drain (Intel 4-wire spec): gate straight on D3 / D11 (wire W4 / W7), source on the
-        # GND bus, drain on header pin 4; the fan pulls the wire up. 60 V: the Nano pin never sees the fan wire.
-        # BS170 TO-92 pins D G S (flat face toward you, leads down): check the datasheet of the stock part
-        part('Q5', 'to92', 'BS170', {'D': ('C9', 'FAN1_PWM'), 'G': ('B9', 'D3'), 'S': ('A9', 'GND')},
+        # fan control wires, open drain (Intel 4-wire spec): gate straight on D3 / D11 (wire W4 / W7), drain on header
+        # pin 4, source on the fan's switched ground (header pin 1, FANn-), not GND: with the supply switch off the fan
+        # can then find no ground through its PWM pin. The fan pulls the wire up. 60 V: the Nano pin never sees it.
+        # BS170 TO-92 pins D G S (flat face toward you, leads down), datasheets/
+        part('Q5', 'to92', 'BS170', {'D': ('B9', 'FAN1_PWM'), 'G': ('C9', 'D3'), 'S': ('D9', 'FAN1-')},
              'fan 1 control wire, standing'),
-        part('Q6', 'to92', 'BS170', {'D': ('C14', 'FAN2_PWM'), 'G': ('B14', 'D11'), 'S': ('A14', 'GND')},
+        part('Q6', 'to92', 'BS170', {'D': ('B14', 'FAN2_PWM'), 'G': ('C14', 'D11'), 'S': ('D14', 'FAN2-')},
              'fan 2 control wire, standing'),
-        part('R20', 'res', '47k', {'1': ('D5', 'Q4G'), '2': ('E5', '12V')}, 'Q4 gate-source, standing'),
+        part('R20', 'res', '47k', {'1': ('D3', 'Q4G'), '2': ('E3', '12V')}, 'Q4 gate-source, standing'),
         part('R21', 'res', '47k', {'1': ('B4', 'Q4G'), '2': ('A4', 'GND')}, 'Q4 gate-ground, standing'),
     ] + [p for k, g in NTC_ROWS for p in (
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{g + 1}', f'NTC{k}'), '2': (f'D{g + 2}', '5V')},
@@ -163,14 +164,18 @@ PANEL_BOARD = {
     # on the inner face (the outer face carries the connector bodies over rows 1-3)
     'buses': [
         # polyline start = where the drawing puts the net name: chosen clear of the refs and pin letters
-        ('12V_IN', ['B1', 'D1']), ('12V_F', ['F1', 'F4']), ('Q4G', ['D5', 'D4', 'B4']),
-        ('12V', ['E15', 'E4']), ('12V', ['E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
-        ('FAN1_PWM', ['B8', 'C8', 'C9']), ('FAN2_PWM', ['B13', 'C13', 'C14']),
+        ('12V_IN', ['B1', 'D1']), ('12V_F', ['F1', 'F4']), ('Q4G', ['D3', 'D4', 'B4']),
+        ('12V', ['E15', 'E3']), ('12V', ['E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
+        ('FAN1_PWM', ['B8', 'B9']), ('FAN2_PWM', ['B13', 'B14']),
         ('GND', ['A3', 'B3']), ('GND', ['A3', 'A24']),
     ] + [b for k, g in NTC_ROWS for b in (
-        ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))],
+        ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))] + [
+        # BS170 source to header pin 1, in two halves joined by a link over the 12 V branch to header pin 2; last so
+        # the other PB# keep their numbers
+        ('FAN1-', ['B5', 'D5']), ('FAN1-', ['D7', 'D9']), ('FAN2-', ['B10', 'D10']), ('FAN2-', ['D12', 'D14'])],
     'buses_inside': True,  # the buses are drawn on the inner-face view
-    'links': [('C20', 'C23', '5V', 'red/white'), ('C23', 'C26', '5V', 'red/white')],
+    'links': [('C20', 'C23', '5V', 'red/white'), ('C23', 'C26', '5V', 'red/white'),
+              ('D5', 'D7', 'FAN1-', 'brown'), ('D10', 'D12', 'FAN2-', 'brown')],
     'keepout': {},
 }
 
@@ -180,10 +185,10 @@ WIRES = [
     ('GND', 'N1', 'A4', 'black', '0.5 mm²'),
     ('L1-', 'N4', 'B16', 'brown', '0.5 mm²'),
     ('FAN1-', 'I4', 'B5', 'brown', '0.5 mm²'),
-    ('D3', 'K6', 'B9', 'brown', '0.14–0.25 mm²'),
+    ('D3', 'K6', 'C9', 'brown', '0.14–0.25 mm²'),
     ('TACH1', 'L6', 'B7', 'yellow', '0.14–0.25 mm²'),
     ('FAN2-', 'S4', 'B10', 'brown', '0.5 mm²'),
-    ('D11', 'S6', 'B14', 'brown', '0.14–0.25 mm²'),
+    ('D11', 'S6', 'C14', 'brown', '0.14–0.25 mm²'),
     ('TACH2', 'P6', 'B12', 'yellow', '0.14–0.25 mm²'),
     ('5V', 'I14', 'E20', 'red/white', '0.14–0.25 mm²'),
     ('A3', 'N14', 'F20', 'brown', '0.14–0.25 mm²'),

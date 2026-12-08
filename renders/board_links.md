@@ -29,13 +29,13 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 |---|---|---|---|
 | PB1 | 12V_IN | A2 - A4 | 11 mm |
 | PB2 | 12V_F | A6 - D6 | 14 mm |
-| PB3 | Q4G | E4 - D4 - D2 | 14 mm |
-| PB4 | 12V | O5 - D5 | 34 mm |
+| PB3 | Q4G | C4 - D4 - D2 | 14 mm |
+| PB4 | 12V | O5 - C5 | 36 mm |
 | PB5 | 12V | O5 - O2 | 14 mm |
 | PB6 | 12V | F5 - F2 | 14 mm |
 | PB7 | 12V | K5 - K2 | 14 mm |
-| PB8 | FAN1_PWM | H2 - H3 - I3 | 11 mm |
-| PB9 | FAN2_PWM | M2 - M3 - N3 | 11 mm |
+| PB8 | FAN1_PWM | H2 - I2 | 9 mm |
+| PB9 | FAN2_PWM | M2 - N2 | 9 mm |
 | PB10 | GND | C1 - C2 | 9 mm |
 | PB11 | GND | C1 - X1 | 59 mm |
 | PB12 | GND | R1 - R5 | 16 mm |
@@ -47,6 +47,10 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 | PB18 | GND | X1 - X5 | 16 mm |
 | PB19 | NTC3 | Y2 - Y6 | 16 mm |
 | PB20 | 5V | Z3 - Z5 | 11 mm |
+| PB21 | FAN1- | E2 - E4 | 11 mm |
+| PB22 | FAN1- | G4 - I4 | 11 mm |
+| PB23 | FAN2- | J2 - J4 | 11 mm |
+| PB24 | FAN2- | L4 - N4 | 11 mm |
 
 ## Panel board: insulated links
 
@@ -54,6 +58,8 @@ Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel 
 |---|---|---|---|---|---|
 | PL1 | T3 | W3 | 5V | red, band white | 14 mm |
 | PL2 | W3 | Z3 | 5V | red, band white | 14 mm |
+| PL3 | E4 | G4 | FAN1- | brown | 11 mm |
+| PL4 | J4 | L4 | FAN2- | brown | 11 mm |
 
 ## Wires between the boards
 
@@ -64,10 +70,10 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W1 | GND | N1 | D1 | black | 0.5 mm² | 44 mm | colour |
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 69 mm | W2 flag, both ends |
 | W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 64 mm | W3 flag, both ends |
-| W4 | D3 | K6 | I2 | brown | 0.14–0.25 mm² | 53 mm | W4 flag, both ends |
+| W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 56 mm | W4 flag, both ends |
 | W5 | TACH1 | L6 | G2 | yellow | 0.14–0.25 mm² | 56 mm | W5 flag, both ends |
 | W6 | FAN2- | S4 | J2 | brown | 0.5 mm² | 66 mm | W6 flag, both ends |
-| W7 | D11 | S6 | N2 | brown | 0.14–0.25 mm² | 81 mm | W7 flag, both ends |
+| W7 | D11 | S6 | N3 | brown | 0.14–0.25 mm² | 84 mm | W7 flag, both ends |
 | W8 | TACH2 | P6 | L2 | yellow | 0.14–0.25 mm² | 69 mm | W8 flag, both ends |
 | W9 | 5V | I14 | T5 | red, band white | 0.14–0.25 mm² | 99 mm | colour |
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 114 mm | W10 flag, both ends |
