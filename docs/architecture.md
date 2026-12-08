@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-08 — requirement: [FUNC-LINK-001](../requirements/functional.md#func-link-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
+Last updated: 2026-12-08 — requirement: [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
 [TECH-PWR-002](../requirements/technical.md#tech-pwr-002), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001))
 
 The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `mechanicals/enclosure.scad`) implement this design;
@@ -31,7 +31,7 @@ other component is hardware; the interfaces are nets and pins.
 | NTC front end | Per input: 5 V → 47 kΩ → node → NTC → GND, 100 nF node–GND, 10 kΩ node → ADC pin (protects the pin from a stray 12 V). Suits 100k and 50k beta 3950 over 20–100 °C (≥ 1.8 counts/K) | [FUNC-NTC-001](../requirements/functional.md#func-ntc-001) |
 | Fan stage (x2) | 4-pin PC fan header (1 GND switched, 2 12 V, 3 tach, 4 PWM). Low-side IRLZ44N in the fan ground return, 220 Ω gate series, 10 kΩ gate pull-down. PWM control-wire drive from a hardware PWM pin through 1 kΩ. Tach input through 4.7 kΩ, internal pull-up | [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
 | Light stage | Low-side IRLZ44N, 220 Ω gate series, 10 kΩ gate pull-down, hardware PWM at ~3.9 kHz (`cycle_time: 0.001`, timer0), 1 A continuous | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) |
-| Power input | 2-pole screw terminal (5.08 mm), then a 3 A blade fuse in a PCB holder on the panel, then a high-side AO3401A reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
+| Power input | 2-pole screw terminal (5.08 mm), then a resettable PTC fuse (16 V, hold 3 A) on the panel's inner face, then a high-side AO3401A reverse-polarity switch; 12 V ground tied to logic ground | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001), [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) |
 
 ### Fan stage, per fan type (Klipper `fan_generic`)
 
@@ -75,8 +75,11 @@ straight gate buses, no crossing.
 
 - **Fuse before the switch**: terminal → fuse → AO3401A. The fuse then protects everything after the terminal,
   the switch included; reversed, the switch blocks and no current flows, so the order does not matter there.
-- **Fuse**: blade fuse in a PCB holder on the panel's outer face, above fan 1, pulled out through a window in the
-  front wall (mini ATM size assumed: holder size and pin spacing to measure). Blade fuses are what the user orders.
+- **Fuse: resettable PTC, 16 V, hold 3 A** (e.g. Littelfuse RGEF300, radial, lead pitch 5.08 mm, body size to
+  measure), soldered on the panel's inner face, next to J1: nothing to replace, so no window and no outer-face access.
+  Hold 3 A, trip ~5-6 A; derated to ~2.4 A hold at 40 °C, still above the 2 A real maximum load; ~0.1-0.2 W
+  dissipated at 2 A. It protects against shorts, not against a 3-5 A overload: accepted, the wires (0.5 mm²) and the
+  MOSFETs are rated above that. Replaces the blade fuse in a PCB holder (outer face, window in the front wall).
 - **AO3401A** (SOT-23) on a SOT-23 to 3-pin SIL adapter, standing on the panel's inner face.
 - **Fan MOSFET: IRLZ44N**, as the light (one part type, ~6 mW at 0.5 A). BS170 rejected: ~0.2 A at a 5 V gate.
 - **Fan connector: PC fan header 4-pin, 2.54 mm (Molex 47053 style)**: takes 2-, 3- and 4-pin fan plugs as they
@@ -104,5 +107,5 @@ No code is written for this device ([PLAT-MCU-001](../requirements/platform.md#p
 | [FUNC-FAN-002](../requirements/functional.md#func-fan-002) | Fan stage, Klipper host | RPM at any setting (4-wire) or at 100 % (3-wire) |
 | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001) | Light stage, Power input | 1 A continuous, PWM ≥ 3.5 kHz |
 | [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) | Fan stage, Light stage, Klipper host | gate pull-downs, shutdown value 0 |
-| [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) | Power input | screw terminal, 3 A on-board fuse, shared ground |
+| [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) | Power input | screw terminal, 3 A (hold) resettable fuse on the board, shared ground |
 | [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) | Power input | high-side reverse-polarity switch |
