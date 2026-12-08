@@ -25,7 +25,7 @@ zb = zf - floor_t;                          // outside bottom
 // front wall. Position k (letter A..AB, A = 1, printed along the top long edge) at x = (20 - k) * P; row n (1..6,
 // printed on the short edge, 6 next to A: 1 = bottom on the floor) at z = pz0 + (n - 1) * P. Printed face = inner face.
 // Grid measured 2026-12-08: hole A 5.5 mm from its short edge, row 1 3.5 mm from its long edge (taken as the floor edge).
-panel = [80, 1.6, 20];                      // 1.6 mm thick (measured)
+panel = [80, 1.6, 20];                      // 1.6 mm thick (measured); corner holes Ø2 mm, centres 2 mm from the edges: unused (rails and lid blocks hold it)
 panel_y = -17.6;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
 px0 = 19 * P + 5.5 - panel[0];             // board corner (AB end): hole A (x = 19 P) 5.5 mm from the A edge

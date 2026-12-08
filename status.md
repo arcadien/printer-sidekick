@@ -18,8 +18,8 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
 - **Main risk:** the Nano PCB overhangs row 8 by ~1.5 mm, over the standing R2, R4, R17, CR1, CR2 (rows 6-7): clearance
   depends on `nano_z`, check before soldering them.
 - Main board measured 2026-12-08 (grid margins, letters A..T only, 1.0 mm holes). Panel measured too (margins,
-  printed letters and numbers). Thickness measured (main 1.5 mm, panel 1.6 mm).
-  Still open on the boards: corner holes.
+  printed letters and numbers). Thickness measured (main 1.5 mm, panel 1.6 mm);
+  panel corner holes Ø2 mm, unused. Still open on the boards: the main board's corner holes (its posts pocket the corners).
 - `parts-inventory.md` (Synology): add the IRLZ44N, screw terminals, PTCs once received and measured.
 
 ## Open design points
