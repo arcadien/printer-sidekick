@@ -8,6 +8,8 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 | Screw terminal | 2-pole, 5.08 mm pitch, PCB | 1 | J1, 12 V in | in basket |
 | IRLZ44N | N-MOSFET, logic-level, TO-220 | 4 | Q1 light, Q2 / Q3 fans, Q4 reverse polarity | in basket (check the quantity: 4) |
 | Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | 1 + spare | F1 | to buy |
+| Inline fuse holder | mini blade (ATM), 0.5–1 mm² leads | 1 | PSU cable, at the PSU's V+ | check |
+| Mini blade fuse | ATM, 5 A | 1 + spare | in the inline holder | check |
 | PC fan header | 4-pin, 2.54 mm, vertical, keyed (Molex 47053 style) | 2 | J2, J3 | to buy |
 | JST-XH 2-pin | male vertical (B2B-XH-A) + 1 female housing with contacts | 4 + 1 | J4–J7, light cable | check |
 | Female header | 15-pin, 2.54 mm | 2 | Nano socket | check |

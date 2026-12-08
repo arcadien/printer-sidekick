@@ -40,7 +40,9 @@ under it (columns E–T, rows 8–14).
   (build step 10).
 - **Fuse**: resettable PTC fuse F1 (16 V, hold 3 A) on the panel's inner face, right after J1 (1 A light + 2 × 0.5 A
   fans, with margin). It trips on a short (~5–6 A) and resets once the 12 V is off and it has cooled; it does not trip
-  on a 3–5 A overload (accepted: the wires and MOSFETs are rated above that). Nothing to replace.
+  on a 3–5 A overload (accepted: the wires and MOSFETs are rated above that). Nothing to replace. The PSU cable has
+  its own 5 A blade fuse in an inline holder at the PSU's V+ terminal: the cable is upstream of F1. On a hard short
+  that blade may blow before F1 trips: replace it once the short is found.
 - **Mains**: unplug the printer from the wall before working on the PSU terminals (the 230 V input sits on the same
   terminal strip), and refit the PSU cover before switching it back on.
 - The "−" of the light and pin 1 of each fan header are switched, not ground: never tie them to the PSU −.
@@ -115,6 +117,8 @@ Shopping status: [`shopping.md`](shopping.md).
 | — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
 | — | — | heat-shrink: white (5 V band); label tape or heat-shrink flags for the W# wires flagged in the cut list | markings |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
+| — | 1 | inline mini blade (ATM) fuse holder, 0.5–1 mm² leads | PSU cable, red wire, at the PSU's V+ |
+| — | 1 + spare | mini blade (ATM) fuse, 5 A | in the inline holder |
 | — | 3 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7 (on hand) |
 | — | — | Kapton tape, thermal paste | thermistor mounting (README, *Sensor mounting*) |
 
@@ -181,8 +185,9 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    the main board on its corner posts, wires folded under it. *Check:* the boards sit flat, no wire
    pinched under a corner.
 10. **Cables**, printer unplugged from the wall while you work on the PSU terminals (Safety):
-    - PSU cable, red / black 0.5 mm²: ring or spade terminals on the PSU's V+ / V−; the board end stripped ~6 mm,
-      red into J1 + (the `+` on the lid), black into J1 −.
+    - PSU cable, red / black 0.5 mm²: the inline blade fuse holder (5 A fuse) spliced into the red wire, as close to the
+      PSU end as its leads allow; ring or spade terminals on the PSU's V+ (red, through the fuse) / V− (black); the
+      board end stripped ~6 mm, red into J1 + (the `+` on the lid), black into J1 −.
     - Light cable: red to J4 pin 1 (+12 V), brown to pin 2 (−); the far end soldered at the LED bar.
     - Fans: their own plugs, no change (4-pin, or 3-pin / 2-pin on the first pins, keyed by the header).
     - *Check*, PSU cover back on, mains on, nothing on the board: +12 V on the red wire against the black one.
@@ -205,7 +210,7 @@ Lengths are `MEASURE` until the box is placed in the base.
 
 | From | To | Net | Colour | Ends | Length |
 |---|---|---|---|---|---|
-| PSU +12 V / − | J1 | 12V_IN / GND_IN | red / black, 0.5 mm² | ring or spade at the PSU; stripped ends in the screw terminal | MEASURE |
+| PSU +12 V / − | J1 | 12V_IN / GND_IN | red / black, 0.5 mm²; 5 A inline blade fuse on the red wire at the PSU end | ring or spade at the PSU; stripped ends in the screw terminal | MEASURE |
 | LED bar + / − | J4 | 12V / L1- | red / brown | soldered at the bar, XH-2 (+ pin 1) | MEASURE |
 | Fan 1, fan 2 | J2, J3 | FANn- / 12V / TACHn / FANn_PWM | their own cables | their own plugs | — |
 | Thermistors | J5–J7 | GND / NTC1–NTC3 | as supplied | XH-2 (already crimped) | — |
