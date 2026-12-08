@@ -1,9 +1,10 @@
 """Hole-by-hole plan of the printer-sidekick boards: data, checks, SVG, wire list.
 
 Two double-sided pad-per-hole perfboards (plated through, 2.54 mm pitch):
-- main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the two light MOSFETs, gate and fan resistors;
-- XH panel, 28 x 6 holes on an 80 x 20 mm board, standing against the front wall, XH out through a window: J1-J8,
-  the NTC front end and R10.
+- main board, 20 x 14 holes on a 60 x 40 mm board: Nano, the light and fan MOSFETs, gate, PWM and tach resistors;
+- panel, 28 x 6 holes on an 80 x 20 mm board, standing against the front wall, connectors out through windows: the
+  12 V screw terminal, the fuse holder, the fan headers, the light and NTC JST-XH (outer face); the reverse-polarity
+  switch and the NTC front end (inner face).
 Nothing is joined by copper: every connection is a bare tinned bus wire soldered along a row of pads (BUS), an
 insulated link (LINK) or one of the insulated wires between the boards (WIRES).
 Main board: columns A..T from the left of the component side, rows 1..14 from the front (panel) edge, A1 = front-left
@@ -27,8 +28,10 @@ COLS, ROWS = 'ABCDEFGHIJKLMNOPQRST', 14  # current board of the grid helpers (us
 # actual board before soldering the headers.
 NANO_TOP = ['D13', '3V3', 'REF', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', '5V', 'RST', 'GND', 'VIN']    # row 14, T..F
 NANO_FRONT = ['D12', 'D11', 'D10', 'D9', 'D8', 'D7', 'D6', 'D5', 'D4', 'D3', 'D2', 'GND', 'RST', 'RX0', 'TX1']  # row 8, T..F
-NANO_NET = {'GND': 'GND', '5V': '5V', 'D2': 'D2', 'D3': 'D3', 'D5': 'D5', 'D6': 'D6',
-            'A0': 'A0', 'A1': 'A1', 'A2': 'A2', 'A3': 'A3'}  # other pins: unused (NC)
+# fan 1: switch D2, control wire D3 (timer2), tach D4; light D5 (timer0); fan 2: tach D8, switch D10, control wire D11
+# (timer2). Each MOSFET gate sits in the column of its Nano pin: straight gate buses, nothing crosses.
+NANO_NET = {'GND': 'GND', '5V': '5V', 'D2': 'D2', 'D3': 'D3', 'D4': 'D4', 'D5': 'D5', 'D8': 'D8', 'D10': 'D10',
+            'D11': 'D11', 'A1': 'A1', 'A2': 'A2', 'A3': 'A3'}  # other pins: unused (NC)
 
 mcu_pins = {}
 for i, name in enumerate(NANO_TOP):
@@ -36,21 +39,20 @@ for i, name in enumerate(NANO_TOP):
 for i, name in enumerate(NANO_FRONT):
     mcu_pins['F' + name] = (f'{COLS[19 - i]}8', NANO_NET.get(name, 'NC'))
 
-# Panel connectors (JST-XH male, vertical, on the panel's outer face, pins in internal column B = row 2): ref, use,
-# first position, nets in pin order. One free position between connectors (an XH body is ~3 holes wide per 2 pins).
-# J1 is an XH-3 with 12 V on pin 3: the PSU plug cannot go into an XH-2 thermistor socket. An XH-3 plug forced into the XH-4 fan
-# socket (GND, PWM, 12V, TACH) meets GND / 12 V over pins 1-3, or PWM / TACH through R5 / R15 over pins 2-4.
+# Panel connectors on the outer face, pins in internal column B = row 2, bodies over rows 1-3: ref, part, use, first
+# position, position step between pins, nets in pin order. One free position between connectors.
 PANEL = [
-    ('J1', '12 V in (XH-3: pin 2 unused, keying)', 2, ['GND', 'NC', '12V']),
-    ('J2', 'light 1 (12 V LED strip, 1 A max)', 6, ['12V', 'L1-']),
-    ('J3', 'light 2 (1 A max)', 9, ['12V', 'L2-']),
-    ('J4', 'fan, re-crimped (1 GND, 2 PWM, 3 +12 V, 4 tach)', 12, ['GND', 'FAN_PWM', '12V', 'TACH']),
-    ('J5', 'NTC1 (MOSFET heatsink)', 17, ['GND', 'NTC1']),
-    ('J6', 'NTC2 (housing)', 20, ['GND', 'NTC2']),
-    ('J7', 'NTC3 (bed "-" terminal)', 23, ['GND', 'NTC3']),
-    ('J8', 'NTC4 (spare)', 26, ['GND', 'NTC4']),
+    ('J1', 'screw terminal 2-pole, 5.08 mm pitch, wire entry up', '12 V in (+, -)', 1, 2, ['12V_IN', 'GND']),
+    ('J2', 'PC fan header 4-pin, 2.54 mm (Molex 47053 style)', 'fan 1 (1 GND switched, 2 +12 V, 3 tach, 4 PWM)', 5, 1,
+     ['FAN1-', '12V', 'TACH1', 'FAN1_PWM']),
+    ('J3', 'PC fan header 4-pin, 2.54 mm (Molex 47053 style)', 'fan 2 (1 GND switched, 2 +12 V, 3 tach, 4 PWM)', 10, 1,
+     ['FAN2-', '12V', 'TACH2', 'FAN2_PWM']),
+    ('J4', 'JST-XH 2-pin male, vertical', 'light (12 V LED bar, 1 A max)', 15, 1, ['12V', 'L1-']),
+    ('J5', 'JST-XH 2-pin male, vertical', 'NTC1', 18, 1, ['GND', 'NTC1']),
+    ('J6', 'JST-XH 2-pin male, vertical', 'NTC2', 21, 1, ['GND', 'NTC2']),
+    ('J7', 'JST-XH 2-pin male, vertical', 'NTC3', 24, 1, ['GND', 'NTC3']),
 ]
-NTC_ROWS = ((1, 17), (2, 20), (3, 23), (4, 26))  # NTCk: position g GND, g+1 divider node, g+2 5 V (the free position)
+NTC_ROWS = ((1, 18), (2, 21), (3, 24))  # NTCk: position g GND, g+1 divider node, g+2 5 V (the free position)
 
 
 def part(ref, kind, value, pins, note='', body=()):
@@ -63,10 +65,10 @@ def area(c0, c1, r0, r1, cols):
     return {f'{c}{r}' for c in cols[cols.index(c0):cols.index(c1) + 1] for r in range(r0, r1 + 1)}
 
 
-def to220(ref, g, d, s, body):
-    """IRLZ44N standing, leads G D S in one row, tab = drain toward the back (row + 1)."""
+def to220(ref, g, d, s, body, tab='back'):
+    """IRLZ44N standing, leads G D S in one row; tab = drain toward the back (row + 1) or the front (row - 1)."""
     pins = {'G': g, 'D': d, 'S': s}
-    return part(ref, 'to220', 'IRLZ44N', pins, 'standing, leads ~2 mm above the board, tab (drain) to the back',
+    return part(ref, 'to220', 'IRLZ44N', pins, f'standing, leads ~2 mm above the board, tab (drain) to the {tab}',
                 body - {h for h, _ in pins.values()})
 
 
@@ -78,24 +80,33 @@ BOARD = {
         part('U1', 'mcu', 'Arduino Nano type (ATmega328P + CH340G)', mcu_pins,
              'on 2 x 15-pin female headers; micro-USB at column T (right wall)',
              body=area('E', 'T', 8, 14, MAIN_COLS) - {h for h, _ in mcu_pins.values()}),
-        # R2, R4, R5, R15 in rows 6-7: body on the row-6 hole, bent lead on row 7 (the Nano PCB overhangs row 8)
-        # lights: low-side IRLZ44N (logic-level, 1 A max per light), 220R gate series (gate-charge peak under the
-        # pin's 40 mA), 10k gate pull-down (off at boot)
-        to220('Q2', ('M4', 'L2G'), ('N4', 'L2D'), ('O4', 'GND'), area('L', 'P', 3, 5, MAIN_COLS)),
-        to220('Q1', ('R4', 'L1G'), ('S4', 'L1-'), ('T4', 'GND'), area('Q', 'T', 3, 5, MAIN_COLS)),
-        part('R4', 'res', '220R', {'1': ('M7', 'D5'), '2': ('M6', 'L2G')}, 'gate series, standing'),
-        part('R3', 'res', '10k', {'1': ('L2', 'L2G'), '2': ('L1', 'GND')}, 'gate pull-down, standing'),
-        part('R2', 'res', '220R', {'1': ('N7', 'D6'), '2': ('N6', 'L1G')}, 'gate series, standing'),
-        part('R1', 'res', '10k', {'1': ('R2', 'L1G'), '2': ('R1', 'GND')}, 'gate pull-down, standing'),
-        part('R5', 'res', '1k', {'1': ('K7', 'D3'), '2': ('K6', 'FAN_PWM')}, 'fan PWM series, standing'),
-        part('R15', 'res', '4.7k', {'1': ('J7', 'D2'), '2': ('J6', 'TACH')},
-             'tach series protection, standing (D2 internal pull-up still reads the fan)'),
+        # low-side IRLZ44N (logic-level): light 1 A, fans 0.5 A each; 220R gate series (gate-charge peak under the
+        # pin's 40 mA), 10k gate pull-down (off at boot, FUNC-SAFE-001). Q2 is turned round (tab to the front) so its
+        # gate is in column J, under D2.
+        to220('Q2', ('J4', 'F1G'), ('I4', 'FAN1-'), ('H4', 'GND'), area('G', 'K', 3, 5, MAIN_COLS), 'front'),
+        to220('Q1', ('M4', 'L1G'), ('N4', 'L1-'), ('O4', 'GND'), area('L', 'P', 3, 5, MAIN_COLS)),
+        to220('Q3', ('R4', 'F2G'), ('S4', 'FAN2-'), ('T4', 'GND'), area('Q', 'T', 3, 5, MAIN_COLS)),
+        # rows 6-7, standing: body on the row-6 hole, bent lead on row 7 (the Nano PCB overhangs row 8)
+        part('R4', 'res', '220R', {'1': ('J7', 'D2'), '2': ('J6', 'F1G')}, 'fan 1 gate series, standing'),
+        part('R5', 'res', '1k', {'1': ('K7', 'D3'), '2': ('K6', 'FAN1_PWM')}, 'fan 1 control-wire series, standing'),
+        part('R15', 'res', '4.7k', {'1': ('L7', 'D4'), '2': ('L6', 'TACH1')},
+             'fan 1 tach series protection, standing (D4 internal pull-up reads the fan)'),
+        part('R2', 'res', '220R', {'1': ('M7', 'D5'), '2': ('M6', 'L1G')}, 'light gate series, standing'),
+        part('R19', 'res', '4.7k', {'1': ('P7', 'D8'), '2': ('P6', 'TACH2')},
+             'fan 2 tach series protection, standing (D8 internal pull-up reads the fan)'),
+        part('R17', 'res', '220R', {'1': ('R7', 'D10'), '2': ('R6', 'F2G')}, 'fan 2 gate series, standing'),
+        part('R18', 'res', '1k', {'1': ('S7', 'D11'), '2': ('S6', 'FAN2_PWM')}, 'fan 2 control-wire series, standing'),
+        # gate pull-downs, row 2 -> GND bus on row 1
+        part('R3', 'res', '10k', {'1': ('J2', 'F1G'), '2': ('J1', 'GND')}, 'fan 1 gate pull-down, standing'),
+        part('R1', 'res', '10k', {'1': ('M2', 'L1G'), '2': ('M1', 'GND')}, 'light gate pull-down, standing'),
+        part('R16', 'res', '10k', {'1': ('R2', 'F2G'), '2': ('R1', 'GND')}, 'fan 2 gate pull-down, standing'),
     ],
     # bare tinned wire on the copper side: (net, polyline of holes, straight segments)
     'buses': [
-        ('D2', ['J8', 'J7']), ('D3', ['K8', 'K7']), ('D5', ['M8', 'M7']), ('D6', ['N8', 'N7']),
-        ('L2G', ['M6', 'M2', 'L2']), ('L1G', ['N6', 'R6', 'R2']),
-        ('GND', ['I8', 'I1', 'T1']), ('GND', ['O4', 'O1']), ('GND', ['T4', 'T1']),
+        ('D2', ['J8', 'J7']), ('D3', ['K8', 'K7']), ('D4', ['L8', 'L7']), ('D5', ['M8', 'M7']),
+        ('D8', ['P8', 'P7']), ('D10', ['R8', 'R7']), ('D11', ['S8', 'S7']),
+        ('F1G', ['J6', 'J2']), ('L1G', ['M6', 'M2']), ('F2G', ['R6', 'R2']),
+        ('GND', ['I8', 'I7', 'H7', 'H1']), ('GND', ['H1', 'T1']), ('GND', ['O4', 'O1']), ('GND', ['T4', 'T1']),
     ],
     'links': [],
     # holes kept free under the lid's hold-down pins (mechanicals/enclosure.scad)
@@ -115,16 +126,28 @@ def panel_name(h):
     return f'{pos_letter(int(h[1:]))}{PANEL_COLS.index(h[0]) + 1}'
 
 
-xh_parts = [part(ref, 'xh', f'JST-XH {len(nets)}-pin male, vertical, outer face',
-                 {str(i + 1): (f'B{r0 + i}', net) for i, net in enumerate(nets)}, use,
-                 body={f'{c}{r0 + i}' for c in 'AC' for i in range(len(nets))})
-            for ref, use, r0, nets in PANEL]
+def connector(ref, value, use_, r0, step, nets):
+    """Outer-face connector: pins on row 2 (column B), body over rows 1-3 from the first to the last pin."""
+    pins = {str(i + 1): (f'B{r0 + i * step}', net) for i, net in enumerate(nets)}
+    span = range(r0, r0 + (len(nets) - 1) * step + 1)
+    body = {f'{c}{r}' for c in 'ABC' for r in span} - {h for h, _ in pins.values()}
+    return part(ref, 'xh', value, pins, use_, body)
+
+
 PANEL_BOARD = {
     'name': 'panel', 'cols': PANEL_COLS, 'rows': 28,
     'size': '28 x 6 holes (80 x 20 mm)',
-    'parts': xh_parts + [
-        part('R10', 'res', '0R wire link for a 12 V LED strip (R_IR for bare IR LEDs)',
-             {'1': ('D10', 'L2-'), '2': ('E10', 'L2D')}, 'light 2 series resistor, at the board end, standing'),
+    'parts': [connector(*c) for c in PANEL] + [
+        # 12 V in: J1 + -> F1 fuse (outer face, above fan 1, pulled from outside) -> Q4 high-side P-MOSFET, drain on the
+        # fuse side, source on the load side: reversed input -> body diode blocks, VGS 0, nothing powered (TECH-PWR-002)
+        part('F1', 'fuse', 'PCB holder for a 3 A blade fuse (mini ATM assumed), outer face',
+             {'1': ('E5', '12V_IN'), '2': ('E8', '12V_F')}, 'fuse, pin spacing and body MEASURE on the holder',
+             area('D', 'F', 5, 8, PANEL_COLS) - {'E5', 'E8'}),
+        part('Q4', 'sot23', 'AO3401A on a SOT-23 to 3-pin SIL adapter',
+             {'G': ('F11', 'Q4G'), 'S': ('E11', '12V'), 'D': ('D11', '12V_F')}, 'reverse-polarity switch, standing'),
+        # gate divider: VGS ~ -6 V at 12 V, under the +-12 V gate rating (docs/architecture.md)
+        part('R20', 'res', '47k', {'1': ('F12', 'Q4G'), '2': ('E12', '12V')}, 'Q4 gate-source, standing'),
+        part('R21', 'res', '47k', {'1': ('F16', 'Q4G'), '2': ('F17', 'GND')}, 'Q4 gate-ground, standing'),
     ] + [p for k, g in NTC_ROWS for p in (
         part(f'R{5 + k}', 'res', '47k', {'1': (f'D{g + 1}', f'NTC{k}'), '2': (f'D{g + 2}', '5V')},
              f'NTC{k} pull-up, standing'),
@@ -132,31 +155,34 @@ PANEL_BOARD = {
         # 10k between the divider node and the analog pin: limits the current if 12 V ever reaches the node
         part(f'R{10 + k}', 'res', '10k', {'1': (f'F{g + 1}', f'NTC{k}'), '2': (f'F{g + 2}', f'A{4 - k}')},
              f'A{4 - k} series protection, standing'))],
-    # on the inner face (the outer face carries the XH bodies over rows 1-3)
+    # on the inner face (the outer face carries the connector bodies over rows 1-3 and the fuse holder)
     'buses': [
-        ('12V', ['B4', 'F4', 'F14', 'B14']), ('12V', ['F6', 'B6']), ('12V', ['F9', 'B9']),
-        ('GND', ['A2', 'A26']), ('GND', ['A2', 'B2']), ('GND', ['A12', 'B12']),
-        ('L2-', ['B10', 'D10']),
+        ('12V_IN', ['B1', 'C1', 'C4', 'E4', 'E5']), ('12V_F', ['E8', 'D8', 'D11']),
+        ('12V', ['E11', 'E12', 'C12']), ('12V', ['B6', 'C6', 'C15', 'B15']), ('12V', ['B11', 'C11']),
+        ('Q4G', ['F11', 'F16']),
+        ('GND', ['A3', 'B3']), ('GND', ['A3', 'A24']), ('GND', ['F17', 'E17', 'E18']),
     ] + [b for k, g in NTC_ROWS for b in (
         ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))],
     'buses_inside': True,  # the buses are drawn on the inner-face view
-    'links': [('C19', 'C22', '5V', 'red/white'), ('C22', 'C25', '5V', 'red/white'), ('C25', 'C28', '5V', 'red/white')],
+    'links': [('C20', 'C23', '5V', 'red/white'), ('C23', 'C26', '5V', 'red/white')],
     'keepout': {},
 }
 
 # insulated wires between the boards: (net, main hole, panel hole, colour, section). On the main board they are
 # soldered on the copper side and leave under the board edge; on the panel, on the inner face.
 WIRES = [
-    ('GND', 'N1', 'A5', 'black', '0.5 mm²'),
-    ('L1-', 'S4', 'B7', 'brown', '0.5 mm²'),
-    ('L2D', 'N4', 'E10', 'brown', '0.5 mm²'),
-    ('FAN_PWM', 'K6', 'B13', 'brown', '0.14–0.25 mm²'),
-    ('TACH', 'J6', 'B15', 'yellow', '0.14–0.25 mm²'),
-    ('5V', 'I14', 'E19', 'red/white', '0.14–0.25 mm²'),
-    ('A3', 'N14', 'F19', 'brown', '0.14–0.25 mm²'),
-    ('A2', 'O14', 'F22', 'brown', '0.14–0.25 mm²'),
-    ('A1', 'P14', 'F25', 'brown', '0.14–0.25 mm²'),
-    ('A0', 'Q14', 'F28', 'brown', '0.14–0.25 mm²'),
+    ('GND', 'N1', 'A4', 'black', '0.5 mm²'),
+    ('L1-', 'N4', 'B16', 'brown', '0.5 mm²'),
+    ('FAN1-', 'I4', 'B5', 'brown', '0.5 mm²'),
+    ('FAN1_PWM', 'K6', 'B8', 'brown', '0.14–0.25 mm²'),
+    ('TACH1', 'L6', 'B7', 'yellow', '0.14–0.25 mm²'),
+    ('FAN2-', 'S4', 'B10', 'brown', '0.5 mm²'),
+    ('FAN2_PWM', 'S6', 'B13', 'brown', '0.14–0.25 mm²'),
+    ('TACH2', 'P6', 'B12', 'yellow', '0.14–0.25 mm²'),
+    ('5V', 'I14', 'E20', 'red/white', '0.14–0.25 mm²'),
+    ('A3', 'N14', 'F20', 'brown', '0.14–0.25 mm²'),
+    ('A2', 'O14', 'F23', 'brown', '0.14–0.25 mm²'),
+    ('A1', 'P14', 'F26', 'brown', '0.14–0.25 mm²'),
 ]
 BOARD['wires'] = [(m, net) for net, m, _, _, _ in WIRES]
 PANEL_BOARD['wires'] = [(p, net) for net, _, p, _, _ in WIRES]
@@ -340,8 +366,8 @@ def esc(s):
 
 
 # label placement where the default one collides (render only)
-REF_LEFT = {'R15', 'R10', 'Q1', 'Q2'}   # ref drawn left of its lead: the next column holds R5 / a wire end
-PAIR_LABEL_SIDE = {'J6': -1, 'K6': 1}  # main TACH / FAN_PWM wire ends side by side: labels outside the pair
+REF_LEFT = {'R15', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
+PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main FAN1_PWM / TACH1 wire ends side by side: labels outside the pair
 
 
 def wire_end(h, net, mirror):
@@ -405,10 +431,10 @@ def panel(b, mirror):
         return out
     for pt in b['parts']:
         pins = list(pt['pins'].values())
-        if pt['body'] and pt['kind'] in ('xh', 'to220', 'mcu'):  # bodies (XH on the outer face, raised parts)
+        if pt['body'] and pt['kind'] in ('xh', 'fuse', 'to220', 'mcu'):  # bodies (outer-face connectors, raised parts)
             bx = [xy(h)[0] for h in pt['body'] | {h for h, _ in pins}]
             by = [xy(h)[1] for h in pt['body'] | {h for h, _ in pins}]
-            fill = {'xh': '#888', 'to220': '#333', 'mcu': '#1a5aa8'}[pt['kind']]
+            fill = {'xh': '#888', 'fuse': '#c60', 'to220': '#333', 'mcu': '#1a5aa8'}[pt['kind']]
             out.append(f'<rect x="{min(bx) - S / 2 + 2}" y="{min(by) - S / 2 + 2}" width="{max(bx) - min(bx) + S - 4}" '
                        f'height="{max(by) - min(by) + S - 4}" fill="{fill}" fill-opacity="0.2" stroke="{fill}"/>')
         if pt['kind'] == 'mcu':
@@ -431,7 +457,7 @@ def panel(b, mirror):
         for pin, (h, net) in pt['pins'].items():
             x, y = xy(h)
             out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#000"/>')
-            if pt['kind'] in ('to220', 'xh'):
+            if pt['kind'] in ('to220', 'xh', 'sot23'):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
         x, y = xy(pins[0][0])
         lx, anchor = (x - 6, 'end') if pt['ref'] in REF_LEFT else (x + 6, 'start')
@@ -463,13 +489,14 @@ def legend(x, y):
                f'<path d="M{x + 606},{y - 7}L{x + 613},{y}L{x + 606},{y + 7}L{x + 599},{y}z" fill="none" stroke="#c0c" '
                f'stroke-width="2"/><text x="{x + 620}" y="{y + 4}" font-size="11">wire to the other board</text>'
                f'<rect x="{x + 790}" y="{y - 6}" width="20" height="12" fill="#888" fill-opacity="0.2" stroke="#888"/>'
-               f'<text x="{x + 816}" y="{y + 4}" font-size="11">body (XH outer face, TO-220, Nano)</text>'
+               f'<text x="{x + 816}" y="{y + 4}" font-size="11">body (panel outer face, TO-220, Nano)</text>'
                f'<circle cx="{x + 1046}" cy="{y}" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>'
                f'<text x="{x + 1058}" y="{y + 4}" font-size="11">keep free: lid pin</text>')
     y += 18
-    out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / L2G gates of Q1 / Q2; L1- / L2- light '
-               f'"-" (switched); L2D drain of Q2 (after R10); FAN_PWM fan PWM after R5; TACH fan tach before R15; '
-               f'D2, D3, D5, D6 Nano pins; NTCk divider node; A0-A3 analog pins (after R11-R14).</text>')
+    out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, '
+               f'FAN2- switched "-" (drains); FANn_PWM control wire after R5 / R18; TACHn tach before R15 / R19; '
+               f'12V_IN terminal + to fuse F1, 12V_F fuse to Q4, 12V after Q4, Q4G its gate; Dn Nano pins; NTCk '
+               f'divider node; A1-A3 analog pins (after R11-R13).</text>')
     return out
 
 
@@ -506,7 +533,7 @@ def write_links(path):
              '| # | Net | Main board | Panel | Colour | Section | Cut length | Marking |',
              '|---|---|---|---|---|---|---|---|']
     for i, (net, m, p, col, sec) in enumerate(WIRES, 1):
-        mark = f'W{i} flag, both ends' if col == 'brown' else 'colour'  # brown wires look alike
+        mark = f'W{i} flag, both ends' if [w[3] for w in WIRES].count(col) > 1 else 'colour'  # look-alikes
         rows.append(f'| W{i} | {net} | {m} | {panel_name(p)} | {col.replace("/", ", band ")} | {sec} | {wire_length(m, p):.0f} mm | {mark} |')
     use(BOARD)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
@@ -522,9 +549,9 @@ def render(boards, path):
            ('<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" '
            'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>'),
            '<rect width="100%" height="100%" fill="#fff"/>',
-           (f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | XH panel, inner face (seen '
+           (f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | panel, inner face (seen '
            f'from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>'),
-           (f'<text x="{total + 40 + M}" y="{h - 26}" font-size="13">Copper side, mirrored: XH panel outer face | main '
+           (f'<text x="{total + 40 + M}" y="{h - 26}" font-size="13">Copper side, mirrored: panel outer face | main '
            f'board (bare buses)</text>'),
            (f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: '
            f'renders/board_links.md. Hole names: main &lt;column&gt;&lt;row&gt;, believed to match its silkscreen '
@@ -579,7 +606,7 @@ def main():
     render(BOARDS, 'renders/board.svg')
     xml.dom.minidom.parse('renders/board.svg')  # a malformed SVG fails here, not in the viewer
     write_links('renders/board_links.md')
-    print('main board and XH panel OK, renders/board.svg and renders/board_links.md written')
+    print('main board and panel OK, renders/board.svg and renders/board_links.md written')
 
 
 if __name__ == '__main__':
