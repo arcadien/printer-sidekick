@@ -10,8 +10,9 @@ Two double-sided pad-per-hole perfboards (2.54 mm pitch, 1.0 mm holes, plated th
   through windows in the wall. Inner face: the resettable fuse F1, the fan control-wire MOSFETs Q5 / Q6
   (BS170) and the NTC front end. Hole name = `<position><row>`:
   positions `A..Z, AA, AB` along the long edge (the printed letters, A at the J1 end = right end seen from the
-  front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (our convention, numbers not printed; the
-  printed face is to confirm on the board). Example: J1 pin 1 is hole A2.
+  front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (printed on the short edge, 6 next to A). The
+  printed face is the inner face (letters upright seen from inside the box). Hole A sits 5.5 mm from its short edge,
+  row 1 3.5 mm from the floor edge. Example: J1 pin 1 is hole A2.
 
 No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) soldered on each pad it crosses
 (copper side of the main board, inner face of the panel), an insulated link (four on the panel: two 5 V, two fan "−"; none on
@@ -234,7 +235,7 @@ inverted (`!`: the BS170 pulls the wire low when the pin is high). Each fan has 
 board top face). Print file: [`enclosure.3mf`](../mechanicals/enclosure.3mf) (base and lid as two objects, lid upside
 down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 
-- Outside ~85.0 × 59.8 × 28.6 mm.
+- Outside ~85.0 × 59.8 × 28.5 mm.
 - Main board on four corner posts that pocket its corners, copper side 4 mm above the floor (room for the buses and
   the wires leaving under it).
 - Panel standing on the floor between two rails, against the front wall; one window per connector in that wall
@@ -249,7 +250,7 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 Open: the Nano's mounting holes, whether they land on the main-board grid (no keep-out for them in `board.py`
 yet).
 
-`MEASURE` before printing: the panel's grid centring on the board (`px0`, `pz0`; the main board's `main0` is measured), the
+`MEASURE` before printing (the grid margins `main0`, `px0`, `pz0` are measured): the
 tallest part (`above`, IRLZ44N standing), the outer-face part sizes (`J1` screw terminal, `FAN_HDR` fan header, `XH2`
 JST-XH), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the
