@@ -1,9 +1,10 @@
 # Assembly: sidekick board
 
-Two double-sided pad-per-hole perfboards (2.54 mm pitch, plated through), joined by fourteen insulated wires:
+Two double-sided pad-per-hole perfboards (2.54 mm pitch, 1.0 mm holes, plated through), joined by fourteen insulated wires:
 - **main board**, 20 × 14 holes (60 × 40 mm), flat on four corner posts: the Nano, the four IRLZ44N (fan 1, light,
   fan 2, and Q4, the reverse-polarity switch in the 12 V return), their gate resistors and the fan tach diodes. Columns `A..T` from the left of the component
-  side, rows `1..14` from the front edge (the panel side); believed to match its silkscreen, to confirm on the board.
+  side (the letters printed along one 60 mm edge: that edge is the front, the panel side), rows `1..14` from that
+  edge (our convention, not printed: pen a `1` under the `A`). Column A sits 6.0 mm from its edge, column T 5.5 mm.
 - **panel**, 28 × 6 holes (80 × 20 mm), standing on the box floor between two rails, against the front wall. Outer
   face: the 12 V screw terminal J1, the fan headers J2 and J3, the light J4 and the thermistor JST-XH J5–J7, out
   through windows in the wall. Inner face: the resettable fuse F1, the fan control-wire MOSFETs Q5 / Q6
@@ -98,7 +99,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | Q1, Q2, Q3, Q4 | 4 | IRLZ44N, TO-220 (logic-level) | light (1 A), fan 1, fan 2 (0.5 A), Q4 reverse-polarity switch in the 12 V return (2 A): RDS(on) ≤ 25 mΩ at VGS 5 V, ≤ 25 mW (Q1–Q3), ≤ 0.1 W (Q4), no heatsink. Pins G D S, tab = drain. Standing, leads ~2 mm above the board. Datasheet in `datasheets/`. |
 | F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
 | Q5, Q6 | 2 | BS170, N-MOSFET, TO-92, 60 V (old stock) | fan control wires, open drain; pins D G S (check the datasheet) |
-| J1 | 1 | screw terminal 2-pole, 5.08 mm pitch, PCB | 12 V in; size `MEASURE` |
+| J1 | 1 | screw terminal 2-pole, 5.08 mm pitch, PCB | 12 V in; size `MEASURE`; its pins must enter the 1.0 mm holes (5.08 mm terminals often have 1.1–1.3 mm pins: if not, drill its two holes to 1.3 mm) |
 | J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053 style, keyed) | fans; size `MEASURE` |
 | J4–J7 | 4 | JST-XH 2-pin male, vertical (B2B-XH-A) | light, thermistors |
 | R1, R3, R16 | 3 | 10 kΩ | gate pull-downs (outputs off at boot) |
@@ -233,7 +234,7 @@ inverted (`!`: the BS170 pulls the wire low when the pin is high). Each fan has 
 board top face). Print file: [`enclosure.3mf`](../mechanicals/enclosure.3mf) (base and lid as two objects, lid upside
 down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 
-- Outside ~85.2 × 59.8 × 28.6 mm.
+- Outside ~85.0 × 59.8 × 28.6 mm.
 - Main board on four corner posts that pocket its corners, copper side 4 mm above the floor (room for the buses and
   the wires leaving under it).
 - Panel standing on the floor between two rails, against the front wall; one window per connector in that wall
@@ -248,7 +249,7 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 Open: the Nano's mounting holes, whether they land on the main-board grid (no keep-out for them in `board.py`
 yet).
 
-`MEASURE` before printing: the main board's grid centring on the board (`main0`), the panel's (`px0`, `pz0`), the
+`MEASURE` before printing: the panel's grid centring on the board (`px0`, `pz0`; the main board's `main0` is measured), the
 tallest part (`above`, IRLZ44N standing), the outer-face part sizes (`J1` screw terminal, `FAN_HDR` fan header, `XH2`
 JST-XH), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the Nano height on its headers (`nano_z`), the plug overmold (`usb_open`), the

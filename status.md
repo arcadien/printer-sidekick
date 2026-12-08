@@ -17,7 +17,8 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
   asserts F1's tip stays 1 mm clear of Q3.
 - **Main risk:** the Nano PCB overhangs row 8 by ~1.5 mm, over the standing R2, R4, R17, CR1, CR2 (rows 6-7): clearance
   depends on `nano_z`, check before soldering them.
-- Board naming: main-board silkscreen (`assembly.md` lines 5-6), panel printed face (line 13).
+- Main board measured 2026-12-08 (grid margins, letters A..T only, 1.0 mm holes). Still open on the boards: the
+  thickness (1.6 mm assumed), corner holes, the panel's grid margins and printed face.
 - `parts-inventory.md` (Synology): add the IRLZ44N, screw terminals, PTCs once received and measured.
 
 ## Open design points
