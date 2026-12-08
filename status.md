@@ -1,6 +1,6 @@
 # Status (2026-12-08)
 
-Hand-over note for the next session. Last pushed commit: `6d3393e`.
+Hand-over note for the next session. Last pushed commit: `2c58842`. Open review findings: `audits/review-2026-12-08.md`.
 
 ## Design change 2026-12-08: BS170 sources on the fan's switched ground
 
