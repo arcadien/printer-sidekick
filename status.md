@@ -6,6 +6,8 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
   `tools/board.py` (source of truth for both boards).
 - Review of 2026-12-08: `audits/review-2026-12-08.md`, a status per finding and its commits; changes since its
   baseline `6d3393e`: `git log 6d3393e..`. Pushed state: `git log origin/main`.
+- **Open:** second review `audits/review-2026-12-08-2.md` (baseline `3531b3e`), 5 findings, none fixed yet;
+  finding 1 (Q4 off during a hard short, USB ground carries the fault) first.
 - `datasheets/carte.avif`: vendor photo of the Nano, **keep untracked** (it lives on the Windows machine only, so it
   is absent from this checkout: not an error).
 
