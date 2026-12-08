@@ -1,6 +1,6 @@
 # Status (2026-12-08)
 
-Hand-over note for the next session. Last pushed commit: `2c58842`. Open review findings: `audits/review-2026-12-08.md`.
+Hand-over note for the next session. Last pushed commit: `254103d`. Open review findings: `audits/review-2026-12-08.md`.
 
 ## Design change 2026-12-08: reverse-polarity switch in the 12 V return (review findings 2, 3)
 
