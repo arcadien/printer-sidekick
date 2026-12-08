@@ -36,7 +36,9 @@ pz0 = zf + 3.5;                             // row 1
 // J1 screw terminal 5.08 mm, wire entry up: room above it for the wire. Sizes MEASURE on the received parts.
 J1 = [1, 3, 2, 10.2, 7.6, 10, 8, "12V IN"];          // MEASURE
 FAN_HDR = [10.2, 5.9, 11.5, 0];                       // PC fan header 4-pin, Molex 47053 style. MEASURE
-XH2 = [7.4, 5.75, 7, 0];                              // JST-XH 2-pin; across: MEASURE (pin line off-centre?)
+// JST-XH 2-pin, measured 2026-12-08: 7.4 x 5.9 x 7 mm, pins 0.62 mm square, pin line 2.25 mm from the latch side,
+// 9.75 mm high with the plug in. The window is centred on the pin line: across = 2 x 3.65 fits the latch up or down.
+XH2 = [7.4, 2 * (5.9 - 2.25), 7, 0];
 CONN = [J1,
         concat([5, 8, 2], FAN_HDR, ["FAN 1"]), concat([10, 13, 2], FAN_HDR, ["FAN 2"]),
         concat([15, 16, 2], XH2, ["LIGHT 1A MAX"]),
