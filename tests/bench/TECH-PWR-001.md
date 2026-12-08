@@ -14,7 +14,7 @@
 
 ## Steps
 
-1. Inspect the input: 2-pole screw terminal, fuse holder on the board, fuse marked 3 A.
+1. Inspect the input: 2-pole screw terminal, resettable PTC fuse on the board, marked hold 3 A (e.g. RGEF300).
 2. Continuity: input "-" terminal to the Nano socket GND pins; input "+" to the Nano socket 5 V and VIN pins.
 3. Wire the PSU to the terminal with bare wire ends (no crimp), switch on. Read the PSU current and the 12 V at each
    output connector (fan 12 V pins, LED bar "+").
@@ -24,11 +24,11 @@
 
 ## Pass criteria
 
-- 2-pole screw terminal, takes bare wires; 3 A fuse on the board.
+- 2-pole screw terminal, takes bare wires; resettable fuse, hold 3 A, on the board.
 - Input "-" continuous with the logic GND; input "+" not continuous with the Nano 5 V or VIN (USB carries no load
   current).
 - 12 V present at every output 12 V pin with the PSU on.
-- Step 5: 2 A total load (1 A LED + 2 x 0.5 A fans) runs 10 min with the fuse intact.
+- Step 5: 2 A total load (1 A LED + 2 x 0.5 A fans) runs 10 min with the PTC not tripped (12 V still at every output at the end).
 
 ## Results
 
