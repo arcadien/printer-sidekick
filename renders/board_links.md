@@ -2,7 +2,7 @@
 
 Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hole to hole + 6 mm. Insulated wire colours: hardware-rbd-extension plugin default convention.
 
-Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = the printed edge, not printed>, A1 = front-left corner (panel side). Panel: <position A..AB><row 1..6>; the letters are printed along the long edge (A at the J1 end), the row numbers are our convention (1 = floor edge, 6 = top edge, not printed); printed face to confirm on the board.
+Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = the printed edge, not printed>, A1 = front-left corner (panel side). Panel: <position A..AB><row 1..6>, both printed: letters along the top long edge (A at the J1 end), numbers on the short edge (1 = floor edge, 6 = top edge, next to A); printed face = inner face.
 
 ## Main board: bare buses (copper side)
 
@@ -70,7 +70,7 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 |---|---|---|---|---|---|---|---|
 | W1 | GND_IN | C4 | C2 | black | 0.5 mm² | 84 mm | W1 flag, both ends |
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 69 mm | W2 flag, both ends |
-| W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 64 mm | W3 flag, both ends |
+| W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 63 mm | W3 flag, both ends |
 | W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 56 mm | W4 flag, both ends |
 | W5 | TACH1 | L6 | G2 | yellow | 0.14–0.25 mm² | 56 mm | W5 flag, both ends |
 | W6 | FAN2- | S4 | J2 | brown | 0.5 mm² | 66 mm | W6 flag, both ends |
@@ -78,7 +78,7 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W8 | TACH2 | P6 | L2 | yellow | 0.14–0.25 mm² | 69 mm | W8 flag, both ends |
 | W9 | 5V | I14 | T5 | red, band white | 0.14–0.25 mm² | 99 mm | colour |
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 114 mm | W10 flag, both ends |
-| W11 | A2 | O14 | W6 | brown | 0.14–0.25 mm² | 125 mm | W11 flag, both ends |
+| W11 | A2 | O14 | W6 | brown | 0.14–0.25 mm² | 124 mm | W11 flag, both ends |
 | W12 | A1 | P14 | Z6 | brown | 0.14–0.25 mm² | 135 mm | W12 flag, both ends |
 | W13 | GND | N1 | D1 | black | 0.14–0.25 mm² | 44 mm | W13 flag, both ends |
 | W14 | 12V | B7 | D5 | red | 0.14–0.25 mm² | 99 mm | colour |
