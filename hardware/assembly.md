@@ -101,7 +101,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
 | Q5, Q6 | 2 | BS170, N-MOSFET, TO-92, 60 V (old stock) | fan control wires, open drain; pins D G S (check the datasheet) |
 | J1 | 1 | screw terminal 2-pole, 5.08 mm pitch, PCB | 12 V in; size `MEASURE`; its pins must enter the 1.0 mm holes (5.08 mm terminals often have 1.1–1.3 mm pins: if not, drill its two holes to 1.3 mm) |
-| J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053-1000, KK 254 with friction lock) | fans; size `MEASURE` |
+| J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053-1000, KK 254 with friction lock) | fans; 0.65 mm square pins (Molex asks Ø1.02 holes: the 1.0 mm holes fit); polarizing peg cut off (step 6) |
 | J4–J7 | 4 | JST-XH 2-pin male, vertical (B2B-XH-A) | light, thermistors |
 | R1, R3, R16 | 3 | 10 kΩ | gate pull-downs (outputs off at boot) |
 | R2, R4, R17 | 3 | 220 Ω | gate series (gate-charge peak under the pin's 40 mA) |
@@ -156,7 +156,9 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    black) with their W number at both ends. These joints sit under the board once it is in the box: make them now.
    *Check:* continuity from each wire end to its hole (W1 C4 Q4 drain, W2 N4 Q1 drain, W3 I4 Q2 drain, W4 K6, W5 L6,
    W6 S4 Q3 drain, W7 S6, W8 P6, W9 I14 5V, W10–W12 N14–P14, W13 N1 GND, W14 B7 12V).
-6. **Panel, outer face**: J1–J7 with their pins on row 2 (table above), all soldered on the inner face. *Check:* no continuity between neighbouring pins.
+6. **Panel, outer face**: J1–J7 with their pins on row 2 (table above), all soldered on the inner face. J2, J3: cut
+   the polarizing peg flush first (it sits 2.16 mm off the pin row, between two holes), lock wall up toward the lid:
+   from outside, Molex circuit 1 then lands on the right, on hole E (J2) / J (J3), = pin 1, FANn-. *Check:* no continuity between neighbouring pins.
 7. **Panel, inner face** (standing): F1 (holes A4, A6), Q5 and Q6 (holes I2 I3 I4 and N2 N3 N4 = D G S), then
    R6–R8, C1–C3, R11–R13 (NTC section above); trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the
    front wall, `panel_gap`, `MEASURE`). Then **buses PB1–PB22** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
@@ -250,8 +252,8 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 The Nano's mounting holes are not used: the female headers hold it.
 
 `MEASURE` before printing (the grid margins `main0`, `px0`, `pz0` are measured): the
-tallest part (`above`, IRLZ44N standing), the outer-face sizes (`J1` screw terminal; the fan header `FAN_HDR`, 10.20 × 5.84 × 7.50 mm, only for its pin
-line offset; `XH2` JST-XH is measured), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
+tallest part (`above`, IRLZ44N standing), the outer-face size of `J1` (screw terminal; the fan header `FAN_HDR` comes from the Molex drawing, `XH2` JST-XH
+is measured), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the TO-220 size (`to220`). The Nano (1.50 mm PCB, ~8.5 mm up, socket
 3.0 mm high and 1.5 mm past the edge) is measured; the USB notch (`usb_open`, 15 × 11 mm) leaves ≥ 2 mm around a
 ~11 × 7 mm plug overmold: check it against your cable.

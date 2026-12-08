@@ -35,7 +35,9 @@ pz0 = zf + 3.5;                             // row 1
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
 // J1 screw terminal 5.08 mm, wire entry up: room above it for the wire. Sizes MEASURE on the received parts.
 J1 = [1, 3, 2, 10.2, 7.6, 10, 8, "12V IN"];          // MEASURE
-FAN_HDR = [10.2, 5.84, 7.5, 0];                       // Molex 47053-1000, 10.20 x 5.84 x 7.50 (user); pin line taken as centred: MEASURE
+// Molex 47053-1000 (datasheets/470531000_sd.pdf): 10.20 x 5.84 x 7.50 mm, pin line 2.16 mm from the peg side,
+// 3.68 mm from the lock side. Window centred on the pin line: across = 2 x 3.68.
+FAN_HDR = [10.2, 2 * (5.84 - 2.16), 7.5, 0];
 // JST-XH 2-pin, measured 2026-12-08: 7.4 x 5.9 x 7 mm, pins 0.62 mm square, pin line 2.25 mm from the latch side,
 // 9.75 mm high with the plug in. The window is centred on the pin line: across = 2 x 3.65 fits the latch up or down.
 XH2 = [7.4, 2 * (5.9 - 2.25), 7, 0];

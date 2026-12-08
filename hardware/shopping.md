@@ -10,7 +10,7 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 | Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | 1 + spare | F1 | to buy |
 | PTC strap fuse | ESKA LP300: hold 3 A, trip 6.3 A, 24 V, nickel tabs (Conrad reference to find; FLT070F is the 0.7 A of the series) | 1 + spare | PSU cable, at the PSU's V+ | to buy |
 | Adhesive-lined heat-shrink | Ø 12 mm, 3:1 (the strap is 13.3 mm wide) | ~5 cm | PSU cable | check |
-| PC fan header | 4-pin, 2.54 mm, vertical, keyed (Molex 47053 style): Molex 47053-1000, KK 254 vertical header with friction lock, 4 circuits, 3.50 mm PC tail, €3.20 for 5 | 2 (pack of 5) | J2, J3 | in basket (size `MEASURE` on receipt) |
+| PC fan header | 4-pin, 2.54 mm, vertical, keyed (Molex 47053 style): Molex 47053-1000, KK 254 vertical header with friction lock, 4 circuits, 3.50 mm PC tail, €3.20 for 5 | 2 (pack of 5) | J2, J3 | in basket (drawing in `datasheets/470531000_sd.pdf`) |
 | JST-XH 2-pin | male vertical (B2B-XH-A) + 1 female housing with contacts | 4 + 1 | J4–J7, light cable | check |
 | Female header | 15-pin, 2.54 mm | 2 | Nano socket | check |
 | Resistors | 10 kΩ ×6, 47 kΩ ×5, 220 Ω ×3 | 14 | gates, NTC, Q4 divider | check |
