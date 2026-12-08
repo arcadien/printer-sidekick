@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1624" height="806" font-family="sans-serif">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="40" y="780" font-size="13">Component side: main board | XH panel, inner face (unfolded: column A on the floor, position 1 at the right end seen from the front)</text>
+<text x="40" y="780" font-size="13">Component side: main board | XH panel, inner face (unfolded: row 1 on the floor, position A at the right end seen from the front)</text>
 <text x="872" y="780" font-size="13">Copper side, mirrored: XH panel outer face | main board (bare buses)</text>
-<text x="40" y="798" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: renders/board_links.md.</text>
+<text x="40" y="798" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: renders/board_links.md. Hole names: main &lt;column&gt;&lt;row&gt;, believed to match its silkscreen (to confirm on the board); panel &lt;position A..AB, printed&gt;&lt;row 1..6, our convention, not printed&gt;, printed face to confirm on the board.</text>
 <line x1="40" y1="714" x2="64" y2="714" stroke="#222" stroke-width="4" stroke-opacity="0.85"/>
 <text x="70" y="718" font-size="11">GND</text>
 <line x1="210" y1="714" x2="234" y2="714" stroke="#d22" stroke-width="4" stroke-opacity="0.85"/>
@@ -370,40 +370,40 @@
 <line x1="29.0" y1="359.0" x2="469.0" y2="359.0" stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="249.0" y="371.0" font-size="10" fill="#036" text-anchor="middle">20 holes</text>
 <line x1="495.0" y1="29.0" x2="495.0" y2="337.0" stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
-<text x="505.0" y="183.0" font-size="10" fill="#036" text-anchor="middle" transform="rotate(90 505.0 183.0)">14 holes (20 x 14 holes on a 60 x 40 mm board)</text>
+<text x="505.0" y="183.0" font-size="10" fill="#036" text-anchor="middle" transform="rotate(90 505.0 183.0)">14 holes, board 20 x 14 holes (60 x 40 mm)</text>
 <rect x="119.0" y="31.0" width="348" height="150" fill="#1a5aa8" fill-opacity="0.2" stroke="#1a5aa8"/>
 <text x="449.2" y="106.0" font-size="8" text-anchor="end">micro-USB end &#8594;</text>
 <text x="304.0" y="110.0" font-size="11" font-weight="bold" text-anchor="middle">U1 Nano</text>
 <circle cx="458" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="458" y="33" font-size="7" text-anchor="middle">D13</text>
+<text x="458" y="31" font-size="7" text-anchor="middle">D13</text>
 <circle cx="436" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="436" y="33" font-size="7" text-anchor="middle">3V3</text>
+<text x="436" y="31" font-size="7" text-anchor="middle">3V3</text>
 <circle cx="414" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="414" y="33" font-size="7" text-anchor="middle">REF</text>
+<text x="414" y="31" font-size="7" text-anchor="middle">REF</text>
 <circle cx="392" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="392" y="33" font-size="7" text-anchor="middle">A0</text>
+<text x="392" y="31" font-size="7" text-anchor="middle">A0</text>
 <circle cx="370" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="370" y="33" font-size="7" text-anchor="middle">A1</text>
+<text x="370" y="31" font-size="7" text-anchor="middle">A1</text>
 <circle cx="348" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="348" y="33" font-size="7" text-anchor="middle">A2</text>
+<text x="348" y="31" font-size="7" text-anchor="middle">A2</text>
 <circle cx="326" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="326" y="33" font-size="7" text-anchor="middle">A3</text>
+<text x="326" y="31" font-size="7" text-anchor="middle">A3</text>
 <circle cx="304" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="304" y="33" font-size="7" text-anchor="middle">A4</text>
+<text x="304" y="31" font-size="7" text-anchor="middle">A4</text>
 <circle cx="282" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="282" y="33" font-size="7" text-anchor="middle">A5</text>
+<text x="282" y="31" font-size="7" text-anchor="middle">A5</text>
 <circle cx="260" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="260" y="33" font-size="7" text-anchor="middle">A6</text>
+<text x="260" y="31" font-size="7" text-anchor="middle">A6</text>
 <circle cx="238" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="238" y="33" font-size="7" text-anchor="middle">A7</text>
+<text x="238" y="31" font-size="7" text-anchor="middle">A7</text>
 <circle cx="216" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="216" y="33" font-size="7" text-anchor="middle">5V</text>
+<text x="216" y="31" font-size="7" text-anchor="middle">5V</text>
 <circle cx="194" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="194" y="33" font-size="7" text-anchor="middle">RST</text>
+<text x="194" y="31" font-size="7" text-anchor="middle">RST</text>
 <circle cx="172" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="172" y="33" font-size="7" text-anchor="middle">GND</text>
+<text x="172" y="31" font-size="7" text-anchor="middle">GND</text>
 <circle cx="150" cy="40" r="4" fill="#fff" stroke="#1a5aa8"/>
-<text x="150" y="33" font-size="7" text-anchor="middle">VIN</text>
+<text x="150" y="31" font-size="7" text-anchor="middle">VIN</text>
 <circle cx="458" cy="172" r="4" fill="#fff" stroke="#1a5aa8"/>
 <text x="458" y="185" font-size="7" text-anchor="middle">D12</text>
 <circle cx="436" cy="172" r="4" fill="#fff" stroke="#1a5aa8"/>
@@ -442,7 +442,7 @@
 <text x="332" y="256" font-size="7">D</text>
 <circle cx="348" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="354" y="256" font-size="7">S</text>
-<text x="310" y="270" font-size="9" font-weight="bold">Q2</text>
+<text x="298" y="270" font-size="9" font-weight="bold" text-anchor="end">Q2</text>
 <rect x="383.0" y="229.0" width="84" height="62" fill="#333" fill-opacity="0.2" stroke="#333"/>
 <polyline points="414,260 436,260 458,260" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="414" cy="260" r="4" fill="#fff" stroke="#000"/>
@@ -451,125 +451,125 @@
 <text x="442" y="256" font-size="7">D</text>
 <circle cx="458" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="464" y="256" font-size="7">S</text>
-<text x="420" y="270" font-size="9" font-weight="bold">Q1</text>
+<text x="408" y="270" font-size="9" font-weight="bold" text-anchor="end">Q1</text>
 <polyline points="304,194 304,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="304" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="304" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="310" y="204" font-size="9" font-weight="bold">R4</text>
+<text x="310" y="204" font-size="9" font-weight="bold" text-anchor="start">R4</text>
 <polyline points="282,304 282,326" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="282" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="282" cy="326" r="4" fill="#fff" stroke="#000"/>
-<text x="288" y="314" font-size="9" font-weight="bold">R3</text>
+<text x="288" y="314" font-size="9" font-weight="bold" text-anchor="start">R3</text>
 <polyline points="326,194 326,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="326" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="326" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="332" y="204" font-size="9" font-weight="bold">R2</text>
+<text x="332" y="204" font-size="9" font-weight="bold" text-anchor="start">R2</text>
 <polyline points="414,304 414,326" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="414" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="414" cy="326" r="4" fill="#fff" stroke="#000"/>
-<text x="420" y="314" font-size="9" font-weight="bold">R1</text>
+<text x="420" y="314" font-size="9" font-weight="bold" text-anchor="start">R1</text>
 <polyline points="260,194 260,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="260" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="260" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="266" y="204" font-size="9" font-weight="bold">R5</text>
+<text x="266" y="204" font-size="9" font-weight="bold" text-anchor="start">R5</text>
 <polyline points="238,194 238,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="238" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="238" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="244" y="204" font-size="9" font-weight="bold">R15</text>
+<text x="232" y="204" font-size="9" font-weight="bold" text-anchor="end">R15</text>
 <circle cx="40" cy="326" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>
 <circle cx="40" cy="40" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>
 <circle cx="458" cy="216" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>
 <path d="M326,319L333,326L326,333L319,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="334" y="338" font-size="7" fill="#c0c">GND</text>
+<text x="334" y="338" font-size="7" fill="#c0c" text-anchor="start">GND</text>
 <path d="M436,253L443,260L436,267L429,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="444" y="272" font-size="7" fill="#c0c">L1-</text>
+<text x="444" y="272" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
 <path d="M326,253L333,260L326,267L319,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="334" y="272" font-size="7" fill="#c0c">L2D</text>
+<text x="334" y="272" font-size="7" fill="#c0c" text-anchor="start">L2D</text>
 <path d="M260,209L267,216L260,223L253,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="268" y="228" font-size="7" fill="#c0c">FAN_PWM</text>
+<text x="268" y="228" font-size="7" fill="#c0c" text-anchor="start">FAN_PWM</text>
 <path d="M238,209L245,216L238,223L231,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="246" y="228" font-size="7" fill="#c0c">TACH</text>
+<text x="230" y="228" font-size="7" fill="#c0c" text-anchor="end">TACH</text>
 <path d="M216,33L223,40L216,47L209,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="224" y="52" font-size="7" fill="#c0c">5V</text>
+<text x="224" y="52" font-size="7" fill="#c0c" text-anchor="start">5V</text>
 <path d="M326,33L333,40L326,47L319,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="334" y="52" font-size="7" fill="#c0c">A3</text>
+<text x="334" y="52" font-size="7" fill="#c0c" text-anchor="start">A3</text>
 <path d="M348,33L355,40L348,47L341,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="356" y="52" font-size="7" fill="#c0c">A2</text>
+<text x="356" y="52" font-size="7" fill="#c0c" text-anchor="start">A2</text>
 <path d="M370,33L377,40L370,47L363,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="378" y="52" font-size="7" fill="#c0c">A1</text>
+<text x="378" y="52" font-size="7" fill="#c0c" text-anchor="start">A1</text>
 <path d="M392,33L399,40L392,47L385,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="400" y="52" font-size="7" fill="#c0c">A0</text>
+<text x="400" y="52" font-size="7" fill="#c0c" text-anchor="start">A0</text>
 </g>
 <g transform="translate(550,0)">
 <rect x="29.0" y="29.0" width="132" height="616" fill="#f4ecd8" stroke="#999"/>
-<text x="40" y="20" font-size="10" text-anchor="middle">A</text>
-<text x="40" y="660" font-size="10" text-anchor="middle">A</text>
-<text x="62" y="20" font-size="10" text-anchor="middle">B</text>
-<text x="62" y="660" font-size="10" text-anchor="middle">B</text>
-<text x="84" y="20" font-size="10" text-anchor="middle">C</text>
-<text x="84" y="660" font-size="10" text-anchor="middle">C</text>
-<text x="106" y="20" font-size="10" text-anchor="middle">D</text>
-<text x="106" y="660" font-size="10" text-anchor="middle">D</text>
-<text x="128" y="20" font-size="10" text-anchor="middle">E</text>
-<text x="128" y="660" font-size="10" text-anchor="middle">E</text>
-<text x="150" y="20" font-size="10" text-anchor="middle">F</text>
-<text x="150" y="660" font-size="10" text-anchor="middle">F</text>
-<text x="18" y="637" font-size="10" text-anchor="end">1</text>
-<text x="172" y="637" font-size="10">1</text>
-<text x="18" y="615" font-size="10" text-anchor="end">2</text>
-<text x="172" y="615" font-size="10">2</text>
-<text x="18" y="593" font-size="10" text-anchor="end">3</text>
-<text x="172" y="593" font-size="10">3</text>
-<text x="18" y="571" font-size="10" text-anchor="end">4</text>
-<text x="172" y="571" font-size="10">4</text>
-<text x="18" y="549" font-size="10" text-anchor="end">5</text>
-<text x="172" y="549" font-size="10">5</text>
-<text x="18" y="527" font-size="10" text-anchor="end">6</text>
-<text x="172" y="527" font-size="10">6</text>
-<text x="18" y="505" font-size="10" text-anchor="end">7</text>
-<text x="172" y="505" font-size="10">7</text>
-<text x="18" y="483" font-size="10" text-anchor="end">8</text>
-<text x="172" y="483" font-size="10">8</text>
-<text x="18" y="461" font-size="10" text-anchor="end">9</text>
-<text x="172" y="461" font-size="10">9</text>
-<text x="18" y="439" font-size="10" text-anchor="end">10</text>
-<text x="172" y="439" font-size="10">10</text>
-<text x="18" y="417" font-size="10" text-anchor="end">11</text>
-<text x="172" y="417" font-size="10">11</text>
-<text x="18" y="395" font-size="10" text-anchor="end">12</text>
-<text x="172" y="395" font-size="10">12</text>
-<text x="18" y="373" font-size="10" text-anchor="end">13</text>
-<text x="172" y="373" font-size="10">13</text>
-<text x="18" y="351" font-size="10" text-anchor="end">14</text>
-<text x="172" y="351" font-size="10">14</text>
-<text x="18" y="329" font-size="10" text-anchor="end">15</text>
-<text x="172" y="329" font-size="10">15</text>
-<text x="18" y="307" font-size="10" text-anchor="end">16</text>
-<text x="172" y="307" font-size="10">16</text>
-<text x="18" y="285" font-size="10" text-anchor="end">17</text>
-<text x="172" y="285" font-size="10">17</text>
-<text x="18" y="263" font-size="10" text-anchor="end">18</text>
-<text x="172" y="263" font-size="10">18</text>
-<text x="18" y="241" font-size="10" text-anchor="end">19</text>
-<text x="172" y="241" font-size="10">19</text>
-<text x="18" y="219" font-size="10" text-anchor="end">20</text>
-<text x="172" y="219" font-size="10">20</text>
-<text x="18" y="197" font-size="10" text-anchor="end">21</text>
-<text x="172" y="197" font-size="10">21</text>
-<text x="18" y="175" font-size="10" text-anchor="end">22</text>
-<text x="172" y="175" font-size="10">22</text>
-<text x="18" y="153" font-size="10" text-anchor="end">23</text>
-<text x="172" y="153" font-size="10">23</text>
-<text x="18" y="131" font-size="10" text-anchor="end">24</text>
-<text x="172" y="131" font-size="10">24</text>
-<text x="18" y="109" font-size="10" text-anchor="end">25</text>
-<text x="172" y="109" font-size="10">25</text>
-<text x="18" y="87" font-size="10" text-anchor="end">26</text>
-<text x="172" y="87" font-size="10">26</text>
-<text x="18" y="65" font-size="10" text-anchor="end">27</text>
-<text x="172" y="65" font-size="10">27</text>
-<text x="18" y="43" font-size="10" text-anchor="end">28</text>
-<text x="172" y="43" font-size="10">28</text>
+<text x="40" y="20" font-size="10" text-anchor="middle">1</text>
+<text x="40" y="660" font-size="10" text-anchor="middle">1</text>
+<text x="62" y="20" font-size="10" text-anchor="middle">2</text>
+<text x="62" y="660" font-size="10" text-anchor="middle">2</text>
+<text x="84" y="20" font-size="10" text-anchor="middle">3</text>
+<text x="84" y="660" font-size="10" text-anchor="middle">3</text>
+<text x="106" y="20" font-size="10" text-anchor="middle">4</text>
+<text x="106" y="660" font-size="10" text-anchor="middle">4</text>
+<text x="128" y="20" font-size="10" text-anchor="middle">5</text>
+<text x="128" y="660" font-size="10" text-anchor="middle">5</text>
+<text x="150" y="20" font-size="10" text-anchor="middle">6</text>
+<text x="150" y="660" font-size="10" text-anchor="middle">6</text>
+<text x="18" y="637" font-size="10" text-anchor="end">A</text>
+<text x="172" y="637" font-size="10">A</text>
+<text x="18" y="615" font-size="10" text-anchor="end">B</text>
+<text x="172" y="615" font-size="10">B</text>
+<text x="18" y="593" font-size="10" text-anchor="end">C</text>
+<text x="172" y="593" font-size="10">C</text>
+<text x="18" y="571" font-size="10" text-anchor="end">D</text>
+<text x="172" y="571" font-size="10">D</text>
+<text x="18" y="549" font-size="10" text-anchor="end">E</text>
+<text x="172" y="549" font-size="10">E</text>
+<text x="18" y="527" font-size="10" text-anchor="end">F</text>
+<text x="172" y="527" font-size="10">F</text>
+<text x="18" y="505" font-size="10" text-anchor="end">G</text>
+<text x="172" y="505" font-size="10">G</text>
+<text x="18" y="483" font-size="10" text-anchor="end">H</text>
+<text x="172" y="483" font-size="10">H</text>
+<text x="18" y="461" font-size="10" text-anchor="end">I</text>
+<text x="172" y="461" font-size="10">I</text>
+<text x="18" y="439" font-size="10" text-anchor="end">J</text>
+<text x="172" y="439" font-size="10">J</text>
+<text x="18" y="417" font-size="10" text-anchor="end">K</text>
+<text x="172" y="417" font-size="10">K</text>
+<text x="18" y="395" font-size="10" text-anchor="end">L</text>
+<text x="172" y="395" font-size="10">L</text>
+<text x="18" y="373" font-size="10" text-anchor="end">M</text>
+<text x="172" y="373" font-size="10">M</text>
+<text x="18" y="351" font-size="10" text-anchor="end">N</text>
+<text x="172" y="351" font-size="10">N</text>
+<text x="18" y="329" font-size="10" text-anchor="end">O</text>
+<text x="172" y="329" font-size="10">O</text>
+<text x="18" y="307" font-size="10" text-anchor="end">P</text>
+<text x="172" y="307" font-size="10">P</text>
+<text x="18" y="285" font-size="10" text-anchor="end">Q</text>
+<text x="172" y="285" font-size="10">Q</text>
+<text x="18" y="263" font-size="10" text-anchor="end">R</text>
+<text x="172" y="263" font-size="10">R</text>
+<text x="18" y="241" font-size="10" text-anchor="end">S</text>
+<text x="172" y="241" font-size="10">S</text>
+<text x="18" y="219" font-size="10" text-anchor="end">T</text>
+<text x="172" y="219" font-size="10">T</text>
+<text x="18" y="197" font-size="10" text-anchor="end">U</text>
+<text x="172" y="197" font-size="10">U</text>
+<text x="18" y="175" font-size="10" text-anchor="end">V</text>
+<text x="172" y="175" font-size="10">V</text>
+<text x="18" y="153" font-size="10" text-anchor="end">W</text>
+<text x="172" y="153" font-size="10">W</text>
+<text x="18" y="131" font-size="10" text-anchor="end">X</text>
+<text x="172" y="131" font-size="10">X</text>
+<text x="18" y="109" font-size="10" text-anchor="end">Y</text>
+<text x="172" y="109" font-size="10">Y</text>
+<text x="18" y="87" font-size="10" text-anchor="end">Z</text>
+<text x="172" y="87" font-size="10">Z</text>
+<text x="18" y="65" font-size="10" text-anchor="end">AA</text>
+<text x="172" y="65" font-size="10">AA</text>
+<text x="18" y="43" font-size="10" text-anchor="end">AB</text>
+<text x="172" y="43" font-size="10">AB</text>
 <circle cx="40" cy="634" r="4" fill="none" stroke="#b08850"/>
 <circle cx="40" cy="612" r="4" fill="none" stroke="#b08850"/>
 <circle cx="40" cy="590" r="4" fill="none" stroke="#b08850"/>
@@ -741,45 +741,45 @@
 <line x1="29.0" y1="667.0" x2="161.0" y2="667.0" stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="95.0" y="679.0" font-size="10" fill="#036" text-anchor="middle">6 holes</text>
 <line x1="187.0" y1="29.0" x2="187.0" y2="645.0" stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
-<text x="197.0" y="337.0" font-size="10" fill="#036" text-anchor="middle" transform="rotate(90 197.0 337.0)">28 holes (6 x 28 holes on an 80 x 20 mm board)</text>
-<polyline points="128,568 40,568 40,348 128,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="562" font-size="8" fill="#603" text-anchor="end">12V</text>
-<polyline points="40,524 128,524" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="518" font-size="8" fill="#603" text-anchor="end">12V</text>
-<polyline points="40,458 128,458" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="452" font-size="8" fill="#603" text-anchor="end">12V</text>
-<polyline points="150,612 150,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="606" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="150,612 128,612" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="606" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="150,392 128,392" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="386" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="128,436 84,436" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="430" font-size="8" fill="#603" text-anchor="end">L2-</text>
-<polyline points="150,282 62,282" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="276" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="128,260 40,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="254" font-size="8" fill="#603" text-anchor="end">NTC1</text>
-<polyline points="106,238 62,238" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="98" y="232" font-size="8" fill="#603" text-anchor="end">5V</text>
-<polyline points="150,216 62,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="210" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="128,194 40,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="188" font-size="8" fill="#603" text-anchor="end">NTC2</text>
-<polyline points="106,172 62,172" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="98" y="166" font-size="8" fill="#603" text-anchor="end">5V</text>
-<polyline points="150,150 62,150" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="144" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="128,128 40,128" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="122" font-size="8" fill="#603" text-anchor="end">NTC3</text>
-<polyline points="106,106 62,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="98" y="100" font-size="8" fill="#603" text-anchor="end">5V</text>
-<polyline points="150,84 62,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="78" font-size="8" fill="#603" text-anchor="end">GND</text>
-<polyline points="128,62 40,62" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="56" font-size="8" fill="#603" text-anchor="end">NTC4</text>
-<polyline points="106,40 62,40" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="98" y="34" font-size="8" fill="#603" text-anchor="end">5V</text>
+<text x="197.0" y="337.0" font-size="10" fill="#036" text-anchor="middle" transform="rotate(90 197.0 337.0)">28 holes, board 28 x 6 holes (80 x 20 mm)</text>
+<polyline points="62,568 150,568 150,348 62,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="580" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
+<polyline points="150,524 62,524" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139.0" y="536" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
+<polyline points="150,458 62,458" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139.0" y="470" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
+<polyline points="40,612 40,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="606" font-size="8" fill="#603" text-anchor="end">GND</text>
+<polyline points="40,612 62,612" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="624" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="40,392 62,392" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="404" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="62,436 106,436" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="448" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">L2-</text>
+<polyline points="40,282 128,282" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="294" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="62,260 150,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="272" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">NTC1</text>
+<polyline points="84,238 128,238" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95.0" y="250" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">5V</text>
+<polyline points="40,216 128,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="228" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="62,194 150,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="206" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">NTC2</text>
+<polyline points="84,172 128,172" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95.0" y="184" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">5V</text>
+<polyline points="40,150 128,150" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="162" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="62,128 150,128" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="140" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">NTC3</text>
+<polyline points="84,106 128,106" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95.0" y="118" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">5V</text>
+<polyline points="40,84 128,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.0" y="96" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="62,62 150,62" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="73.0" y="74" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">NTC4</text>
+<polyline points="84,40 128,40" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95.0" y="52" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">5V</text>
 <rect x="31.0" y="559.0" width="62" height="62" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,612 62,590 62,568" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="612" r="4" fill="#fff" stroke="#000"/>
@@ -788,21 +788,21 @@
 <text x="68" y="586" font-size="7">2</text>
 <circle cx="62" cy="568" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="564" font-size="7">3</text>
-<text x="68" y="622" font-size="9" font-weight="bold">J1</text>
+<text x="68" y="622" font-size="9" font-weight="bold" text-anchor="start">J1</text>
 <rect x="31.0" y="493.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,524 62,502" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="524" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="520" font-size="7">1</text>
 <circle cx="62" cy="502" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="498" font-size="7">2</text>
-<text x="68" y="534" font-size="9" font-weight="bold">J2</text>
+<text x="68" y="534" font-size="9" font-weight="bold" text-anchor="start">J2</text>
 <rect x="31.0" y="427.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,458 62,436" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="458" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="454" font-size="7">1</text>
 <circle cx="62" cy="436" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="432" font-size="7">2</text>
-<text x="68" y="468" font-size="9" font-weight="bold">J3</text>
+<text x="68" y="468" font-size="9" font-weight="bold" text-anchor="start">J3</text>
 <rect x="31.0" y="317.0" width="62" height="84" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,392 62,370 62,348 62,326" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="392" r="4" fill="#fff" stroke="#000"/>
@@ -813,87 +813,87 @@
 <text x="68" y="344" font-size="7">3</text>
 <circle cx="62" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="322" font-size="7">4</text>
-<text x="68" y="402" font-size="9" font-weight="bold">J4</text>
+<text x="68" y="402" font-size="9" font-weight="bold" text-anchor="start">J4</text>
 <rect x="31.0" y="251.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,282 62,260" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="282" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="278" font-size="7">1</text>
 <circle cx="62" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="256" font-size="7">2</text>
-<text x="68" y="292" font-size="9" font-weight="bold">J5</text>
+<text x="68" y="292" font-size="9" font-weight="bold" text-anchor="start">J5</text>
 <rect x="31.0" y="185.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,216 62,194" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="212" font-size="7">1</text>
 <circle cx="62" cy="194" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="190" font-size="7">2</text>
-<text x="68" y="226" font-size="9" font-weight="bold">J6</text>
+<text x="68" y="226" font-size="9" font-weight="bold" text-anchor="start">J6</text>
 <rect x="31.0" y="119.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,150 62,128" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="150" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="146" font-size="7">1</text>
 <circle cx="62" cy="128" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="124" font-size="7">2</text>
-<text x="68" y="160" font-size="9" font-weight="bold">J7</text>
+<text x="68" y="160" font-size="9" font-weight="bold" text-anchor="start">J7</text>
 <rect x="31.0" y="53.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,84 62,62" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="62" cy="84" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="80" font-size="7">1</text>
 <circle cx="62" cy="62" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="58" font-size="7">2</text>
-<text x="68" y="94" font-size="9" font-weight="bold">J8</text>
+<text x="68" y="94" font-size="9" font-weight="bold" text-anchor="start">J8</text>
 <polyline points="106,436 128,436" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="436" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="436" r="4" fill="#fff" stroke="#000"/>
-<text x="112" y="446" font-size="9" font-weight="bold">R10</text>
+<text x="100" y="446" font-size="9" font-weight="bold" text-anchor="end">R10</text>
 <polyline points="106,260 106,238" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="260" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="238" r="4" fill="#fff" stroke="#000"/>
-<text x="112" y="270" font-size="9" font-weight="bold">R6</text>
+<text x="112" y="270" font-size="9" font-weight="bold" text-anchor="start">R6</text>
 <polyline points="128,260 128,282" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="128" cy="260" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="282" r="4" fill="#fff" stroke="#000"/>
-<text x="134" y="270" font-size="9" font-weight="bold">C1</text>
+<text x="134" y="270" font-size="9" font-weight="bold" text-anchor="start">C1</text>
 <polyline points="150,260 150,238" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="150" cy="260" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="238" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="270" font-size="9" font-weight="bold">R11</text>
+<text x="156" y="270" font-size="9" font-weight="bold" text-anchor="start">R11</text>
 <polyline points="106,194 106,172" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="172" r="4" fill="#fff" stroke="#000"/>
-<text x="112" y="204" font-size="9" font-weight="bold">R7</text>
+<text x="112" y="204" font-size="9" font-weight="bold" text-anchor="start">R7</text>
 <polyline points="128,194 128,216" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="128" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="216" r="4" fill="#fff" stroke="#000"/>
-<text x="134" y="204" font-size="9" font-weight="bold">C2</text>
+<text x="134" y="204" font-size="9" font-weight="bold" text-anchor="start">C2</text>
 <polyline points="150,194 150,172" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="150" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="172" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="204" font-size="9" font-weight="bold">R12</text>
+<text x="156" y="204" font-size="9" font-weight="bold" text-anchor="start">R12</text>
 <polyline points="106,128 106,106" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="128" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="106" r="4" fill="#fff" stroke="#000"/>
-<text x="112" y="138" font-size="9" font-weight="bold">R8</text>
+<text x="112" y="138" font-size="9" font-weight="bold" text-anchor="start">R8</text>
 <polyline points="128,128 128,150" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="128" cy="128" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="150" r="4" fill="#fff" stroke="#000"/>
-<text x="134" y="138" font-size="9" font-weight="bold">C3</text>
+<text x="134" y="138" font-size="9" font-weight="bold" text-anchor="start">C3</text>
 <polyline points="150,128 150,106" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="150" cy="128" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="106" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="138" font-size="9" font-weight="bold">R13</text>
+<text x="156" y="138" font-size="9" font-weight="bold" text-anchor="start">R13</text>
 <polyline points="106,62 106,40" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="106" cy="62" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="40" r="4" fill="#fff" stroke="#000"/>
-<text x="112" y="72" font-size="9" font-weight="bold">R9</text>
+<text x="112" y="72" font-size="9" font-weight="bold" text-anchor="start">R9</text>
 <polyline points="128,62 128,84" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="128" cy="62" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="84" r="4" fill="#fff" stroke="#000"/>
-<text x="134" y="72" font-size="9" font-weight="bold">C4</text>
+<text x="134" y="72" font-size="9" font-weight="bold" text-anchor="start">C4</text>
 <polyline points="150,62 150,40" fill="none" stroke="#444" stroke-width="3"/>
 <circle cx="150" cy="62" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="40" r="4" fill="#fff" stroke="#000"/>
-<text x="156" y="72" font-size="9" font-weight="bold">R14</text>
+<text x="156" y="72" font-size="9" font-weight="bold" text-anchor="start">R14</text>
 <line x1="87" y1="238" x2="87" y2="172" stroke="#d22" stroke-width="3" stroke-opacity="0.85"/>
 <line x1="87" y1="238" x2="87" y2="172" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
 <line x1="87" y1="172" x2="87" y2="106" stroke="#d22" stroke-width="3" stroke-opacity="0.85"/>
@@ -901,96 +901,96 @@
 <line x1="87" y1="106" x2="87" y2="40" stroke="#d22" stroke-width="3" stroke-opacity="0.85"/>
 <line x1="87" y1="106" x2="87" y2="40" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
 <path d="M40,539L47,546L40,553L33,546z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="558" font-size="7" fill="#c0c">GND</text>
+<text x="48" y="558" font-size="7" fill="#c0c" text-anchor="start">GND</text>
 <path d="M62,495L69,502L62,509L55,502z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="514" font-size="7" fill="#c0c">L1-</text>
+<text x="70" y="514" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
 <path d="M128,429L135,436L128,443L121,436z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="448" font-size="7" fill="#c0c">L2D</text>
+<text x="136" y="448" font-size="7" fill="#c0c" text-anchor="start">L2D</text>
 <path d="M62,363L69,370L62,377L55,370z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="382" font-size="7" fill="#c0c">FAN_PWM</text>
+<text x="70" y="382" font-size="7" fill="#c0c" text-anchor="start">FAN_PWM</text>
 <path d="M62,319L69,326L62,333L55,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="338" font-size="7" fill="#c0c">TACH</text>
+<text x="70" y="338" font-size="7" fill="#c0c" text-anchor="start">TACH</text>
 <path d="M128,231L135,238L128,245L121,238z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="250" font-size="7" fill="#c0c">5V</text>
+<text x="136" y="250" font-size="7" fill="#c0c" text-anchor="start">5V</text>
 <path d="M150,231L157,238L150,245L143,238z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="250" font-size="7" fill="#c0c">A3</text>
+<text x="158" y="250" font-size="7" fill="#c0c" text-anchor="start">A3</text>
 <path d="M150,165L157,172L150,179L143,172z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="184" font-size="7" fill="#c0c">A2</text>
+<text x="158" y="184" font-size="7" fill="#c0c" text-anchor="start">A2</text>
 <path d="M150,99L157,106L150,113L143,106z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="118" font-size="7" fill="#c0c">A1</text>
+<text x="158" y="118" font-size="7" fill="#c0c" text-anchor="start">A1</text>
 <path d="M150,33L157,40L150,47L143,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="52" font-size="7" fill="#c0c">A0</text>
+<text x="158" y="52" font-size="7" fill="#c0c" text-anchor="start">A0</text>
 </g>
 <g transform="translate(832,0)">
 <rect x="29.0" y="29.0" width="132" height="616" fill="#e8d2a8" stroke="#999"/>
-<text x="150" y="20" font-size="10" text-anchor="middle">A</text>
-<text x="150" y="660" font-size="10" text-anchor="middle">A</text>
-<text x="128" y="20" font-size="10" text-anchor="middle">B</text>
-<text x="128" y="660" font-size="10" text-anchor="middle">B</text>
-<text x="106" y="20" font-size="10" text-anchor="middle">C</text>
-<text x="106" y="660" font-size="10" text-anchor="middle">C</text>
-<text x="84" y="20" font-size="10" text-anchor="middle">D</text>
-<text x="84" y="660" font-size="10" text-anchor="middle">D</text>
-<text x="62" y="20" font-size="10" text-anchor="middle">E</text>
-<text x="62" y="660" font-size="10" text-anchor="middle">E</text>
-<text x="40" y="20" font-size="10" text-anchor="middle">F</text>
-<text x="40" y="660" font-size="10" text-anchor="middle">F</text>
-<text x="18" y="637" font-size="10" text-anchor="end">1</text>
-<text x="172" y="637" font-size="10">1</text>
-<text x="18" y="615" font-size="10" text-anchor="end">2</text>
-<text x="172" y="615" font-size="10">2</text>
-<text x="18" y="593" font-size="10" text-anchor="end">3</text>
-<text x="172" y="593" font-size="10">3</text>
-<text x="18" y="571" font-size="10" text-anchor="end">4</text>
-<text x="172" y="571" font-size="10">4</text>
-<text x="18" y="549" font-size="10" text-anchor="end">5</text>
-<text x="172" y="549" font-size="10">5</text>
-<text x="18" y="527" font-size="10" text-anchor="end">6</text>
-<text x="172" y="527" font-size="10">6</text>
-<text x="18" y="505" font-size="10" text-anchor="end">7</text>
-<text x="172" y="505" font-size="10">7</text>
-<text x="18" y="483" font-size="10" text-anchor="end">8</text>
-<text x="172" y="483" font-size="10">8</text>
-<text x="18" y="461" font-size="10" text-anchor="end">9</text>
-<text x="172" y="461" font-size="10">9</text>
-<text x="18" y="439" font-size="10" text-anchor="end">10</text>
-<text x="172" y="439" font-size="10">10</text>
-<text x="18" y="417" font-size="10" text-anchor="end">11</text>
-<text x="172" y="417" font-size="10">11</text>
-<text x="18" y="395" font-size="10" text-anchor="end">12</text>
-<text x="172" y="395" font-size="10">12</text>
-<text x="18" y="373" font-size="10" text-anchor="end">13</text>
-<text x="172" y="373" font-size="10">13</text>
-<text x="18" y="351" font-size="10" text-anchor="end">14</text>
-<text x="172" y="351" font-size="10">14</text>
-<text x="18" y="329" font-size="10" text-anchor="end">15</text>
-<text x="172" y="329" font-size="10">15</text>
-<text x="18" y="307" font-size="10" text-anchor="end">16</text>
-<text x="172" y="307" font-size="10">16</text>
-<text x="18" y="285" font-size="10" text-anchor="end">17</text>
-<text x="172" y="285" font-size="10">17</text>
-<text x="18" y="263" font-size="10" text-anchor="end">18</text>
-<text x="172" y="263" font-size="10">18</text>
-<text x="18" y="241" font-size="10" text-anchor="end">19</text>
-<text x="172" y="241" font-size="10">19</text>
-<text x="18" y="219" font-size="10" text-anchor="end">20</text>
-<text x="172" y="219" font-size="10">20</text>
-<text x="18" y="197" font-size="10" text-anchor="end">21</text>
-<text x="172" y="197" font-size="10">21</text>
-<text x="18" y="175" font-size="10" text-anchor="end">22</text>
-<text x="172" y="175" font-size="10">22</text>
-<text x="18" y="153" font-size="10" text-anchor="end">23</text>
-<text x="172" y="153" font-size="10">23</text>
-<text x="18" y="131" font-size="10" text-anchor="end">24</text>
-<text x="172" y="131" font-size="10">24</text>
-<text x="18" y="109" font-size="10" text-anchor="end">25</text>
-<text x="172" y="109" font-size="10">25</text>
-<text x="18" y="87" font-size="10" text-anchor="end">26</text>
-<text x="172" y="87" font-size="10">26</text>
-<text x="18" y="65" font-size="10" text-anchor="end">27</text>
-<text x="172" y="65" font-size="10">27</text>
-<text x="18" y="43" font-size="10" text-anchor="end">28</text>
-<text x="172" y="43" font-size="10">28</text>
+<text x="150" y="20" font-size="10" text-anchor="middle">1</text>
+<text x="150" y="660" font-size="10" text-anchor="middle">1</text>
+<text x="128" y="20" font-size="10" text-anchor="middle">2</text>
+<text x="128" y="660" font-size="10" text-anchor="middle">2</text>
+<text x="106" y="20" font-size="10" text-anchor="middle">3</text>
+<text x="106" y="660" font-size="10" text-anchor="middle">3</text>
+<text x="84" y="20" font-size="10" text-anchor="middle">4</text>
+<text x="84" y="660" font-size="10" text-anchor="middle">4</text>
+<text x="62" y="20" font-size="10" text-anchor="middle">5</text>
+<text x="62" y="660" font-size="10" text-anchor="middle">5</text>
+<text x="40" y="20" font-size="10" text-anchor="middle">6</text>
+<text x="40" y="660" font-size="10" text-anchor="middle">6</text>
+<text x="18" y="637" font-size="10" text-anchor="end">A</text>
+<text x="172" y="637" font-size="10">A</text>
+<text x="18" y="615" font-size="10" text-anchor="end">B</text>
+<text x="172" y="615" font-size="10">B</text>
+<text x="18" y="593" font-size="10" text-anchor="end">C</text>
+<text x="172" y="593" font-size="10">C</text>
+<text x="18" y="571" font-size="10" text-anchor="end">D</text>
+<text x="172" y="571" font-size="10">D</text>
+<text x="18" y="549" font-size="10" text-anchor="end">E</text>
+<text x="172" y="549" font-size="10">E</text>
+<text x="18" y="527" font-size="10" text-anchor="end">F</text>
+<text x="172" y="527" font-size="10">F</text>
+<text x="18" y="505" font-size="10" text-anchor="end">G</text>
+<text x="172" y="505" font-size="10">G</text>
+<text x="18" y="483" font-size="10" text-anchor="end">H</text>
+<text x="172" y="483" font-size="10">H</text>
+<text x="18" y="461" font-size="10" text-anchor="end">I</text>
+<text x="172" y="461" font-size="10">I</text>
+<text x="18" y="439" font-size="10" text-anchor="end">J</text>
+<text x="172" y="439" font-size="10">J</text>
+<text x="18" y="417" font-size="10" text-anchor="end">K</text>
+<text x="172" y="417" font-size="10">K</text>
+<text x="18" y="395" font-size="10" text-anchor="end">L</text>
+<text x="172" y="395" font-size="10">L</text>
+<text x="18" y="373" font-size="10" text-anchor="end">M</text>
+<text x="172" y="373" font-size="10">M</text>
+<text x="18" y="351" font-size="10" text-anchor="end">N</text>
+<text x="172" y="351" font-size="10">N</text>
+<text x="18" y="329" font-size="10" text-anchor="end">O</text>
+<text x="172" y="329" font-size="10">O</text>
+<text x="18" y="307" font-size="10" text-anchor="end">P</text>
+<text x="172" y="307" font-size="10">P</text>
+<text x="18" y="285" font-size="10" text-anchor="end">Q</text>
+<text x="172" y="285" font-size="10">Q</text>
+<text x="18" y="263" font-size="10" text-anchor="end">R</text>
+<text x="172" y="263" font-size="10">R</text>
+<text x="18" y="241" font-size="10" text-anchor="end">S</text>
+<text x="172" y="241" font-size="10">S</text>
+<text x="18" y="219" font-size="10" text-anchor="end">T</text>
+<text x="172" y="219" font-size="10">T</text>
+<text x="18" y="197" font-size="10" text-anchor="end">U</text>
+<text x="172" y="197" font-size="10">U</text>
+<text x="18" y="175" font-size="10" text-anchor="end">V</text>
+<text x="172" y="175" font-size="10">V</text>
+<text x="18" y="153" font-size="10" text-anchor="end">W</text>
+<text x="172" y="153" font-size="10">W</text>
+<text x="18" y="131" font-size="10" text-anchor="end">X</text>
+<text x="172" y="131" font-size="10">X</text>
+<text x="18" y="109" font-size="10" text-anchor="end">Y</text>
+<text x="172" y="109" font-size="10">Y</text>
+<text x="18" y="87" font-size="10" text-anchor="end">Z</text>
+<text x="172" y="87" font-size="10">Z</text>
+<text x="18" y="65" font-size="10" text-anchor="end">AA</text>
+<text x="172" y="65" font-size="10">AA</text>
+<text x="18" y="43" font-size="10" text-anchor="end">AB</text>
+<text x="172" y="43" font-size="10">AB</text>
 <circle cx="150" cy="634" r="4" fill="none" stroke="#b08850"/>
 <circle cx="150" cy="612" r="4" fill="none" stroke="#b08850"/>
 <circle cx="150" cy="590" r="4" fill="none" stroke="#b08850"/>
@@ -1205,25 +1205,25 @@
 <circle cx="40" cy="62" r="3" fill="#555"/>
 <circle cx="40" cy="40" r="3" fill="#555"/>
 <path d="M150,539L157,546L150,553L143,546z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="558" font-size="7" fill="#c0c">GND</text>
+<text x="158" y="558" font-size="7" fill="#c0c" text-anchor="start">GND</text>
 <path d="M128,495L135,502L128,509L121,502z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="514" font-size="7" fill="#c0c">L1-</text>
+<text x="136" y="514" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
 <path d="M62,429L69,436L62,443L55,436z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="448" font-size="7" fill="#c0c">L2D</text>
+<text x="70" y="448" font-size="7" fill="#c0c" text-anchor="start">L2D</text>
 <path d="M128,363L135,370L128,377L121,370z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="382" font-size="7" fill="#c0c">FAN_PWM</text>
+<text x="136" y="382" font-size="7" fill="#c0c" text-anchor="start">FAN_PWM</text>
 <path d="M128,319L135,326L128,333L121,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="338" font-size="7" fill="#c0c">TACH</text>
+<text x="136" y="338" font-size="7" fill="#c0c" text-anchor="start">TACH</text>
 <path d="M62,231L69,238L62,245L55,238z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="250" font-size="7" fill="#c0c">5V</text>
+<text x="70" y="250" font-size="7" fill="#c0c" text-anchor="start">5V</text>
 <path d="M40,231L47,238L40,245L33,238z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="250" font-size="7" fill="#c0c">A3</text>
+<text x="48" y="250" font-size="7" fill="#c0c" text-anchor="start">A3</text>
 <path d="M40,165L47,172L40,179L33,172z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="184" font-size="7" fill="#c0c">A2</text>
+<text x="48" y="184" font-size="7" fill="#c0c" text-anchor="start">A2</text>
 <path d="M40,99L47,106L40,113L33,106z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="118" font-size="7" fill="#c0c">A1</text>
+<text x="48" y="118" font-size="7" fill="#c0c" text-anchor="start">A1</text>
 <path d="M40,33L47,40L40,47L33,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="52" font-size="7" fill="#c0c">A0</text>
+<text x="48" y="52" font-size="7" fill="#c0c" text-anchor="start">A0</text>
 </g>
 <g transform="translate(1074,0)">
 <rect x="29.0" y="29.0" width="440" height="308" fill="#e8d2a8" stroke="#999"/>
@@ -1586,7 +1586,7 @@
 <polyline points="194,216 194,304 216,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="186" y="210" font-size="8" fill="#603" text-anchor="end">L2G</text>
 <polyline points="172,216 84,216 84,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="164" y="210" font-size="8" fill="#603" text-anchor="end">L1G</text>
+<text x="161.0" y="228" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">L1G</text>
 <polyline points="282,172 282,326 40,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="274" y="166" font-size="8" fill="#603" text-anchor="end">GND</text>
 <polyline points="150,260 150,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1642,24 +1642,24 @@
 <circle cx="260" cy="194" r="3" fill="#555"/>
 <circle cx="260" cy="216" r="3" fill="#555"/>
 <path d="M172,319L179,326L172,333L165,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="180" y="338" font-size="7" fill="#c0c">GND</text>
+<text x="180" y="338" font-size="7" fill="#c0c" text-anchor="start">GND</text>
 <path d="M62,253L69,260L62,267L55,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="272" font-size="7" fill="#c0c">L1-</text>
+<text x="70" y="272" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
 <path d="M172,253L179,260L172,267L165,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="180" y="272" font-size="7" fill="#c0c">L2D</text>
+<text x="180" y="272" font-size="7" fill="#c0c" text-anchor="start">L2D</text>
 <path d="M238,209L245,216L238,223L231,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="246" y="228" font-size="7" fill="#c0c">FAN_PWM</text>
+<text x="230" y="228" font-size="7" fill="#c0c" text-anchor="end">FAN_PWM</text>
 <path d="M260,209L267,216L260,223L253,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="268" y="228" font-size="7" fill="#c0c">TACH</text>
+<text x="268" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH</text>
 <path d="M282,33L289,40L282,47L275,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="290" y="52" font-size="7" fill="#c0c">5V</text>
+<text x="290" y="52" font-size="7" fill="#c0c" text-anchor="start">5V</text>
 <path d="M172,33L179,40L172,47L165,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="180" y="52" font-size="7" fill="#c0c">A3</text>
+<text x="180" y="52" font-size="7" fill="#c0c" text-anchor="start">A3</text>
 <path d="M150,33L157,40L150,47L143,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="52" font-size="7" fill="#c0c">A2</text>
+<text x="158" y="52" font-size="7" fill="#c0c" text-anchor="start">A2</text>
 <path d="M128,33L135,40L128,47L121,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="52" font-size="7" fill="#c0c">A1</text>
+<text x="136" y="52" font-size="7" fill="#c0c" text-anchor="start">A1</text>
 <path d="M106,33L113,40L106,47L99,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="114" y="52" font-size="7" fill="#c0c">A0</text>
+<text x="114" y="52" font-size="7" fill="#c0c" text-anchor="start">A0</text>
 </g>
 </svg>

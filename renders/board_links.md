@@ -2,6 +2,8 @@
 
 Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hole to hole + 6 mm. Insulated wire colours: hardware-rbd-extension plugin default convention.
 
+Hole names. Main board: <column A..T><row 1..14>, A1 = front-left corner (panel side), believed to match the silkscreen, to confirm on the board. Panel: <position A..AB><row 1..6>; the letters are printed along the long edge (A at the J1 end), the row numbers are our convention (1 = floor edge, 6 = top edge, not printed); printed face to confirm on the board.
+
 ## Main board: bare buses (copper side)
 
 | # | Net | Path | Cut length |
@@ -20,47 +22,47 @@ Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hol
 
 | # | Net | Path | Cut length |
 |---|---|---|---|
-| PB1 | 12V | B4 - F4 - F14 - B14 | 52 mm |
-| PB2 | 12V | F6 - B6 | 16 mm |
-| PB3 | 12V | F9 - B9 | 16 mm |
-| PB4 | GND | A2 - A26 | 67 mm |
-| PB5 | GND | A2 - B2 | 9 mm |
-| PB6 | GND | A12 - B12 | 9 mm |
-| PB7 | L2- | B10 - D10 | 11 mm |
-| PB8 | GND | A17 - E17 | 16 mm |
-| PB9 | NTC1 | B18 - F18 | 16 mm |
-| PB10 | 5V | C19 - E19 | 11 mm |
-| PB11 | GND | A20 - E20 | 16 mm |
-| PB12 | NTC2 | B21 - F21 | 16 mm |
-| PB13 | 5V | C22 - E22 | 11 mm |
-| PB14 | GND | A23 - E23 | 16 mm |
-| PB15 | NTC3 | B24 - F24 | 16 mm |
-| PB16 | 5V | C25 - E25 | 11 mm |
-| PB17 | GND | A26 - E26 | 16 mm |
-| PB18 | NTC4 | B27 - F27 | 16 mm |
-| PB19 | 5V | C28 - E28 | 11 mm |
+| PB1 | 12V | D2 - D6 - N6 - N2 | 52 mm |
+| PB2 | 12V | F6 - F2 | 16 mm |
+| PB3 | 12V | I6 - I2 | 16 mm |
+| PB4 | GND | B1 - Z1 | 67 mm |
+| PB5 | GND | B1 - B2 | 9 mm |
+| PB6 | GND | L1 - L2 | 9 mm |
+| PB7 | L2- | J2 - J4 | 11 mm |
+| PB8 | GND | Q1 - Q5 | 16 mm |
+| PB9 | NTC1 | R2 - R6 | 16 mm |
+| PB10 | 5V | S3 - S5 | 11 mm |
+| PB11 | GND | T1 - T5 | 16 mm |
+| PB12 | NTC2 | U2 - U6 | 16 mm |
+| PB13 | 5V | V3 - V5 | 11 mm |
+| PB14 | GND | W1 - W5 | 16 mm |
+| PB15 | NTC3 | X2 - X6 | 16 mm |
+| PB16 | 5V | Y3 - Y5 | 11 mm |
+| PB17 | GND | Z1 - Z5 | 16 mm |
+| PB18 | NTC4 | AA2 - AA6 | 16 mm |
+| PB19 | 5V | AB3 - AB5 | 11 mm |
 
 ## Panel board: insulated links
 
 | # | From | To | Net | Colour | Cut length |
 |---|---|---|---|---|---|
-| PL1 | C19 | C22 | 5V | red, band white | 14 mm |
-| PL2 | C22 | C25 | 5V | red, band white | 14 mm |
-| PL3 | C25 | C28 | 5V | red, band white | 14 mm |
+| PL1 | S3 | V3 | 5V | red, band white | 14 mm |
+| PL2 | V3 | Y3 | 5V | red, band white | 14 mm |
+| PL3 | Y3 | AB3 | 5V | red, band white | 14 mm |
 
 ## Wires between the boards
 
 Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: route along the box axes + 20 mm (ends, slack).
 
-| # | Net | Main board | Panel | Colour | Section | Cut length |
-|---|---|---|---|---|---|---|
-| W1 | GND | N1 | A5 | black | 0.5 mm2 | 41 mm |
-| W2 | L1- | S4 | B7 | brown | 0.5 mm2 | 59 mm |
-| W3 | L2D | N4 | E10 | brown | 0.5 mm2 | 61 mm |
-| W4 | FAN_PWM | K6 | B13 | brown | 0.14-0.25 mm2 | 59 mm |
-| W5 | TACH | J6 | B15 | yellow | 0.14-0.25 mm2 | 61 mm |
-| W6 | 5V | I14 | E19 | red, band white | 0.14-0.25 mm2 | 97 mm |
-| W7 | A3 | N14 | F19 | brown | 0.14-0.25 mm2 | 112 mm |
-| W8 | A2 | O14 | F22 | brown | 0.14-0.25 mm2 | 122 mm |
-| W9 | A1 | P14 | F25 | brown | 0.14-0.25 mm2 | 132 mm |
-| W10 | A0 | Q14 | F28 | brown | 0.14-0.25 mm2 | 142 mm |
+| # | Net | Main board | Panel | Colour | Section | Cut length | Marking |
+|---|---|---|---|---|---|---|---|
+| W1 | GND | N1 | E1 | black | 0.5 mm² | 41 mm | colour |
+| W2 | L1- | S4 | G2 | brown | 0.5 mm² | 59 mm | W2 flag, both ends |
+| W3 | L2D | N4 | J5 | brown | 0.5 mm² | 61 mm | W3 flag, both ends |
+| W4 | FAN_PWM | K6 | M2 | brown | 0.14–0.25 mm² | 59 mm | W4 flag, both ends |
+| W5 | TACH | J6 | O2 | yellow | 0.14–0.25 mm² | 61 mm | colour |
+| W6 | 5V | I14 | S5 | red, band white | 0.14–0.25 mm² | 97 mm | colour |
+| W7 | A3 | N14 | S6 | brown | 0.14–0.25 mm² | 112 mm | W7 flag, both ends |
+| W8 | A2 | O14 | V6 | brown | 0.14–0.25 mm² | 122 mm | W8 flag, both ends |
+| W9 | A1 | P14 | Y6 | brown | 0.14–0.25 mm² | 132 mm | W9 flag, both ends |
+| W10 | A0 | Q14 | AB6 | brown | 0.14–0.25 mm² | 142 mm | W10 flag, both ends |
