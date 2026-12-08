@@ -24,7 +24,7 @@ zb = zf - floor_t;                          // outside bottom
 // front wall. Position k (letter A..AB, A = 1, printed along the long edge) at x = (20 - k) * P; row n (1..6, our
 // convention: 1 = bottom on the floor, numbers not printed, printed face to confirm) at z = pz0 + (n - 1) * P.
 panel = [80, 1.6, 20];
-panel_y = -17.6;                            // outer face; the inner face parts reach ~12 mm toward the main board
+panel_y = -17.6;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
 px0 = (20 - 28) * P - (panel[0] - 27 * P) / 2;   // board corner, grid assumed centred. MEASURE
 pz0 = zf + (panel[2] - 5 * P) / 2;          // row 1, grid assumed centred. MEASURE
@@ -51,9 +51,9 @@ usb_open = [12, 8];                         // plug overmold, not the socket. ME
 usb_axis = 3.0;                             // socket axis above the Nano PCB underside (1.6 + 2.8 / 2). MEASURE
 
 // F1 resettable fuse (RGEF300 class) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
-// disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. MEASURE
+// disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. The height counts
+// from the leads' seating kink (datasheet dimension B), so it includes the leads between the inner face and the disc.
 ptc = [3.0, 11.4, 19.3];                    // MEASURE (datasheet FRU300 max 3.0 x 11.4 x 17.3; Conrad FRG300-16F listing 19.3 high). Its tip must stay clear of Q3 (front face y 5.27)
-ptc_lead = 2;                               // lead length between the inner face and the disc. MEASURE
 
 // IRLZ44N standing: Q4 leads B4 C4 D4 (reverse polarity), Q2 H4 I4 J4 (fan 1), Q1 M4 N4 O4 (light), Q3 R4 S4 T4 (fan 2)
 to220 = [10.54, 4.69, 15.24];               // MEASURE (datasheet maximums; 10.5 wide measured)
@@ -156,7 +156,7 @@ module ghosts() {
     color("tan", 0.6) translate([px0, panel_y, zf]) cube(panel);
     for (c = CONN)                           // connector bodies on the outer face
         color("white") translate([c_x(c) - c[3] / 2, panel_y - c[5], c_z(c) - c[4] / 2]) cube([c[3], c[5], c[4]]);
-    color("orange") translate([19 * P - ptc[0] / 2, panel_y + panel[1] + ptc_lead, pz0 + 4 * P - ptc[1] / 2])
+    color("orange") translate([19 * P - ptc[0] / 2, panel_y + panel[1], pz0 + 4 * P - ptc[1] / 2])
         cube([ptc[0], ptc[2], ptc[1]]);       // F1 on the inner face, centred on row 5
     for (r = [8, 14])                        // Nano female headers, columns F..T
         color("dimgray") translate([5 * P - P / 2, (r - 1) * P - P / 2, 0]) cube([15 * P, P, nano_z]);
@@ -165,7 +165,10 @@ module ghosts() {
     for (q = Q) color("black") translate([q[0] - to220[0] / 2, q[1] - to220[1] / 2, to220_z]) cube(to220);
 }
 
-echo(ptc_tip_y = panel_y + panel[1] + ptc_lead + ptc[2], q3_front_y = Q[3][1] - to220[1] / 2);
+ptc_tip_y = panel_y + panel[1] + ptc[2];
+q3_front_y = Q[3][1] - to220[1] / 2;
+echo(ptc_tip_y = ptc_tip_y, q3_front_y = q3_front_y);
+assert(ptc_tip_y < q3_front_y - 1, "F1 tip within 1 mm of Q3: re-check ptc against the received part");
 echo(outside_mm = [o1[0] - o0[0], o1[1] - o0[1], H + 2]);
 
 if (part == "base") translate([0, 0, -zb]) base();
