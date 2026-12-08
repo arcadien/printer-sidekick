@@ -9,9 +9,10 @@
 part = "assembly";
 
 P = 2.54;
-// main board: pad-per-hole perfboard 60 x 40 mm, 20 x 14 holes, grid assumed centred on the board. MEASURE
-main = [60, 40, 1.6];
-main0 = [-(main[0] - 19 * P) / 2, -(main[1] - 13 * P) / 2];   // board corner
+// main board: pad-per-hole perfboard 60 x 40 mm, 20 x 14 holes, 1.0 mm holes. Grid measured 2026-12-08: column A
+// 6.0 mm from its edge, column T 5.5 mm, rows 1 and 14 ~3.5 mm from theirs.
+main0 = [-6.0, -3.5];                       // board corner (hole A1 at the origin)
+main = [6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5, 1.6];   // 59.76 x 40.02 from the margins; thickness MEASURE
 
 wall = 2;
 floor_t = 2;
