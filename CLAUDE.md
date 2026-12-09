@@ -10,7 +10,9 @@ state of the current session: `status.md` (read it first when resuming).
   checks, then writes `renders/board.svg` + `renders/board_links.md` (never edit those by hand).
 - `tools/kicad_pcb.py` -> `hardware/kicad/{main,panel}.kicad_pcb`: KiCad PCBs mirroring the perfboards (generated from
   `board.py`; run with the KiCad AppImage's python, see its docstring), renders `renders/{main,panel}_{top,bottom}.png`.
-- `mechanicals/enclosure.scad` -> `mechanicals/enclosure.3mf` via `python3 -I tools/enclosure_3mf.py [openscad]`.
+- `mechanicals/enclosure.scad` -> `mechanicals/enclosure.3mf` via `python3 -I tools/enclosure_3mf.py [openscad]`. The 3MF
+  is the user's OrcaSlicer project (plates, settings, lid without supports): the tool only refreshes its base and lid
+  meshes; close the project in Orca first.
 - `klipper/sidekick.cfg`: firmware pins (`aux:PDx` / `aux:PCx`).
 - `README.md` (design, circuit, open points), `hardware/assembly.md` (build guide, BOM, wiring table).
 - `hardware/review-checklist.md`: project review checklist (used by `/hardware-rbd-extension:hw-review`).
