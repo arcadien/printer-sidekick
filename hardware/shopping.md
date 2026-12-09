@@ -24,6 +24,6 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 | NTC thermistors | 100k 3950, XH-2 crimped | 3 | J5–J7 | in stock |
 | Wire, heat-shrink, ring terminals, USB cable | as in *Parts* | — | wiring | check |
 | Cable ties (serflex) | ≤ 3.6 mm wide | 1 + spare | PSU cable, guide on the box's right wall | check |
-| Lid screws | M2.5 × 10, countersunk (flat head), self-tapping into the printed pillars | 2 | enclosure lid | check |
+| Lid screws | M2.5 × 10, flat head 1 mm high, self-tapping into the printed pillars | 2 | enclosure lid | check |
 
 Old-stock MOSFETs (IRFZ44N, IRF540N, IRF520) are not usable here: they need a 10 V gate.

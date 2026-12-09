@@ -120,7 +120,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | — | — | heat-shrink: white (5 V band); label tape or heat-shrink flags for the W# wires flagged in the cut list | markings |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
 | — | 1 | cable tie (serflex), ≤ 3.6 mm wide | PSU cable, through the guide on the box's right wall |
-| — | 2 | M2.5 × 10 countersunk screw, self-tapping into the printed pillars | lid |
+| — | 2 | M2.5 × 10 flat-head screw (1 mm head), self-tapping into the printed pillars | lid |
 | — | 1 | resettable PTC strap ESKA LP300 (hold 3 A, trip 6.3 A, 24 V, nickel tabs, 27 × 13.3 × 0.8 mm) | PSU cable, red wire, at the PSU's V+ end |
 | — | ~4 cm | adhesive-lined heat-shrink, Ø 12 mm (3:1; the strap is 13.3 mm wide) | over the LP300 and its two joints |
 | — | 3 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7 (on hand) |
@@ -215,7 +215,7 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
     variant in the cfg, then 12 V on. *Check:* each thermistor reads room temperature in Klipper (a configured
     thermistor left unplugged reads out of range and Klipper shuts down); `light` at 10 %, 50 %, 100 %; each fan at
     0, 50 %, 100 % and its RPM. Then the bench sheets ([`tests/bench/bring-up.md`](../tests/bench/bring-up.md)).
-15. **Lid** on: its pins rest on A1, A14, T6, its blocks capture the panel's top edge; two M2.5 × 10 countersunk
+15. **Lid** on: its pins rest on A1, A14, T6, its blocks capture the panel's top edge; two M2.5 × 10 flat-head
     screws into the pillars (self-tapping in the plastic: snug, not tight).
 
 ## Off-board wires
@@ -257,7 +257,7 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 - Right wall, outer face, tunnel centre ~12 mm behind the front corner: a cable-tie guide (block 3.8 × 8 × 10 mm, vertical tunnel
   4 × 1.8 mm, ties up to 3.6 mm wide) holding the PSU cable.
 - Right wall: a notch for the Nano's micro-USB plug, open to the top, closed by the lid (its lip has a gap there).
-- Lid: locating lip, held by two M2.5 × 10 countersunk screws (flush, 90° countersink Ø5.2, Ø2.8 through) into
+- Lid: locating lip, held by two M2.5 × 10 flat-head screws (1 mm head flush in a Ø5.4 × 1.1 mm counterbore, head Ø `MEASURE`, Ø2.8 through) into
   pillars merged with the walls (Ø6, Ø2.2 pilot 12 mm deep): back-left corner, and the right wall in front of the
   main board (F1, the main board and the panel's NTC parts fill the other corners); hold-down pins on main holes A1, A14, T6; three slotted blocks capturing the
   panel's top edge; engraved 0.6 mm along each connector's axis: `12V IN +TOP` (+ is J1's top pin), `FAN 1`, `FAN 2`,
