@@ -30,7 +30,7 @@ Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = th
 
 | # | Net | Path | Cut length |
 |---|---|---|---|
-| PB1 | 12V_IN | A2 - A4 | 11 mm |
+| PB1 | 12V_IN | A4 - A3 - C3 | 14 mm |
 | PB2 | 12V | A6 - C6 - C5 | 14 mm |
 | PB3 | 12V | O5 - C5 | 36 mm |
 | PB4 | 12V | O5 - O2 | 14 mm |
@@ -68,7 +68,7 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 
 | # | Net | Main board | Panel | Colour | Section | Cut length | Marking |
 |---|---|---|---|---|---|---|---|
-| W1 | GND_IN | C4 | C2 | black | 0.5 mm² | 84 mm | W1 flag, both ends |
+| W1 | GND_IN | C4 | C1 | black | 0.5 mm² | 82 mm | W1 flag, both ends |
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 69 mm | W2 flag, both ends |
 | W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 63 mm | W3 flag, both ends |
 | W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 56 mm | W4 flag, both ends |
@@ -80,5 +80,5 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 114 mm | W10 flag, both ends |
 | W11 | A2 | O14 | W6 | brown | 0.14–0.25 mm² | 124 mm | W11 flag, both ends |
 | W12 | A1 | P14 | Z6 | brown | 0.14–0.25 mm² | 135 mm | W12 flag, both ends |
-| W13 | GND | N1 | D1 | black | 0.14–0.25 mm² | 44 mm | W13 flag, both ends |
+| W13 | GND | N1 | I1 | black | 0.14–0.25 mm² | 42 mm | W13 flag, both ends |
 | W14 | 12V | B7 | D5 | red | 0.14–0.25 mm² | 99 mm | colour |
