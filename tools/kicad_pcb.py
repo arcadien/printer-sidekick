@@ -109,7 +109,7 @@ def pad_number(p, pin):
     return str(order.index(pin) + 1) if order else pin
 
 
-TURNED = {'J1'}  # screw terminal: stock wire entry would face the floor, board.py wants it up
+TURNED = {'J1'}  # screw terminal, pins stacked: stock wire entry would face position 4, board.py wants it toward A (+x)
 
 
 def style_pad(pad):

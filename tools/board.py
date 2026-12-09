@@ -43,10 +43,9 @@ for i, name in enumerate(NANO_TOP):
 for i, name in enumerate(NANO_FRONT):
     mcu_pins['F' + name] = (f'{MAIN_COLS[19 - i]}8', NANO_NET.get(name, 'NC'))
 
-# Panel connectors on the outer face, pins in internal column B = row 2, bodies over rows 1-3: ref, part, use, first
-# position, position step between pins, nets in pin order. One free position between connectors.
+# Panel connectors on the outer face except J1 (see PANEL_BOARD), pins in internal column B = row 2, bodies over rows
+# 1-3: ref, part, use, first position, position step between pins, nets in pin order. One free position between them.
 PANEL = [
-    ('J1', 'screw terminal 2-pole, 5.08 mm pitch, wire entry up', '12 V in (+, -)', 1, 2, ['12V_IN', 'GND_IN']),
     ('J2', 'PC fan header 4-pin, 2.54 mm (Molex 47053 style)', 'fan 1 (1 GND switched, 2 +12 V, 3 tach, 4 PWM)', 5, 1,
      ['FAN1-', '12V', 'TACH1', 'FAN1_PWM']),
     ('J3', 'PC fan header 4-pin, 2.54 mm (Molex 47053 style)', 'fan 2 (1 GND switched, 2 +12 V, 3 tach, 4 PWM)', 10, 1,
@@ -148,6 +147,13 @@ PANEL_BOARD = {
     'drawn_down': True,  # drawn with position A at the top: a true view of each face
     'size': '28 x 6 holes (80 x 20 mm)',
     'parts': [connector(*c) for c in PANEL] + [
+        # J1 turned 90 deg: pins stacked at position 3 (+ row 3, - row 1), wire entry toward position A (+x, the right
+        # short side). TE 282837-2 body 8.2 deep: 3.30 mm toward position 4, 4.90 toward A, so its corner stops 0.18 mm
+        # short of F1's lead D1, over its pad edge (F1 soldered on the inner face there); 10.16 along the pins: rows 1-4, top edge on row 4. Body: holes whose centre it
+        # covers, edge included.
+        part('J1', 'xh', 'screw terminal 2-pole, 5.08 mm pitch, TE 282837-2, turned 90°: pins stacked, wire entry '
+             'toward the right short side', {'1': ('C3', '12V_IN'), '2': ('A3', 'GND_IN')}, '12 V in (+ top, - bottom)',
+             area('A', 'D', 2, 4, PANEL_COLS) - {'A3', 'C3'}),
         # 12 V in: J1 + -> F1 resettable fuse (inner face, behind J1) -> 12 V rail; J1 - (GND_IN) goes to the
         # reverse-polarity switch Q4 on the main board through wire W1
         part('F1', 'fuse', 'resettable PTC fuse 16 V, hold 3 A (e.g. Littelfuse RGEF300), radial, 5.08 mm',
@@ -168,10 +174,10 @@ PANEL_BOARD = {
         # 10k between the divider node and the analog pin: limits the current if 12 V ever reaches the node
         part(f'R{10 + k}', 'res', '10k', {'1': (f'F{g + 1}', f'NTC{k}'), '2': (f'F{g + 2}', f'A{4 - k}')},
              f'A{4 - k} series protection, standing'))],
-    # on the inner face (the outer face carries the connector bodies over rows 1-3)
+    # on the inner face (the outer face carries the connector bodies over rows 1-3, J1's up to row 4)
     'buses': [
         # polyline start = where the drawing puts the net name: chosen clear of the refs and pin letters
-        ('12V_IN', ['B1', 'D1']), ('12V', ['F1', 'F3', 'E3']),
+        ('12V_IN', ['D1', 'C1', 'C3']), ('12V', ['F1', 'F3', 'E3']),
         ('12V', ['E15', 'E3']), ('12V', ['E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
         ('FAN1_PWM', ['B8', 'B9']), ('FAN2_PWM', ['B13', 'B14']),
         ('GND', ['A4', 'A24']),
@@ -189,7 +195,7 @@ PANEL_BOARD = {
 # insulated wires between the boards: (net, main hole, panel hole, colour, section). On the main board they are
 # soldered on the copper side and leave under the board edge; on the panel, on the inner face.
 WIRES = [
-    ('GND_IN', 'C4', 'B3', 'black', '0.5 mm²'),
+    ('GND_IN', 'C4', 'A3', 'black', '0.5 mm²'),
     ('L1-', 'N4', 'B16', 'brown', '0.5 mm²'),
     ('FAN1-', 'I4', 'B5', 'brown', '0.5 mm²'),
     ('D3', 'K6', 'C9', 'brown', '0.14–0.25 mm²'),
@@ -201,7 +207,7 @@ WIRES = [
     ('A3', 'N14', 'F20', 'brown', '0.14–0.25 mm²'),
     ('A2', 'O14', 'F23', 'brown', '0.14–0.25 mm²'),
     ('A1', 'P14', 'F26', 'brown', '0.14–0.25 mm²'),
-    ('GND', 'N1', 'A4', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current
+    ('GND', 'N1', 'A9', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current; A4 is under J1
     ('12V', 'B7', 'E4', 'red', '0.14–0.25 mm²'),       # Q4 gate divider only (~0.13 mA)
 ]
 BOARD['wires'] = [(m, net) for net, m, _, _, _ in WIRES]

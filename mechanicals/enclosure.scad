@@ -34,9 +34,11 @@ pz0 = zf + 3.5;                             // row 1
 // outer-face parts (tools/board.py PANEL): [first position, last position, row of the pins, body along the
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
 // J1 TE 282837-2 screw terminal 5.08 mm (datasheets/fiche-technique-1421684-...): 10.16 x 8.2 x 10.0 mm, pin line
-// 3.30 mm from the back face, 4.90 from the wire-entry face (side entry, faced up: room above it for the wire; wire
-// opening ~1.5-5 mm out of the panel face, read off the drawing). Screws on the front face, outside the box.
-J1 = [1, 3, 2, 10.16, 2 * (8.2 - 3.3), 10, 8, "12V IN"];
+// 3.30 mm from the back face, 4.90 from the wire-entry face (wire opening ~1.5-5 mm out of the panel face, read off the
+// drawing). Screws on the front face, outside the box. Turned 90 deg: pins stacked at position 3 (+ row 3, - row 1),
+// wire entry toward +x, so the body is 8.2 along x (centre 0.8 mm right of the pin line) and 10.16 across, centred on
+// row 2. Its window runs on through the front-right corner of the box: the wires come in flat along +x.
+J1 = [3, 3, 2, 8.2, 10.16, 10, 0, "12V IN +TOP"];
 // Molex 47053-1000 (datasheets/470531000_sd.pdf): 10.20 x 5.84 x 7.50 mm, pin line 2.16 mm from the peg side,
 // 3.68 mm from the lock side. Window centred on the pin line: across = 2 x 3.68.
 FAN_HDR = [10.2, 2 * (5.84 - 2.16), 7.5, 0];
@@ -47,7 +49,7 @@ CONN = [J1,
         concat([5, 8, 2], FAN_HDR, ["FAN 1"]), concat([10, 13, 2], FAN_HDR, ["FAN 2"]),
         concat([15, 16, 2], XH2, ["LIGHT 1A MAX"]),
         concat([18, 19, 2], XH2, ["TEMP 1"]), concat([21, 22, 2], XH2, ["TEMP 2"]), concat([24, 25, 2], XH2, ["TEMP 3"])];
-function c_x(c) = (20 - (c[0] + c[1]) / 2) * P;      // body centre along x
+function c_x(c) = (20 - (c[0] + c[1]) / 2) * P + (c == J1 ? (4.9 - 3.3) / 2 : 0);   // body centre along x
 function c_z(c) = pz0 + (c[2] - 1) * P;               // pin line height
 
 // Nano type board (ATmega328P + CH340G) on 15-pin female headers in rows 8 and 14, columns F..T, micro-USB toward
@@ -76,6 +78,11 @@ H = floor_t + standoff + main[2] + above;   // base height
 o0 = in0 - [wall, wall];
 o1 = in1 + [wall, wall];
 
+// cable-tie guide for the PSU cable leaving J1's corner notch and turning back along the right wall: a vertical tunnel
+// between the wall and a 2 mm bridge, open top and bottom (no overhang), for ties up to 3.6 mm wide; walls 2 mm
+tie = [1.8, 4, 10];                         // tunnel across (x), tunnel along the wall (y), block height
+tie_y = o0[1] + 12;                         // tunnel centre
+
 module box(a, b, z0, z1) translate([a[0], a[1], z0]) cube([b[0] - a[0], b[1] - a[1], z1 - z0]);
 
 module base() {
@@ -100,6 +107,8 @@ module base() {
             // panel: front rail fills the gap to the wall, back rail holds the inner face (below row 1)
             box([px0, in0[1]], [px0 + panel[0], panel_y], zf, zf + 2);
             box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 2.7], zf, zf + 2);   // 2.5 mm: >= 5 lines
+            // cable-tie guide on the right wall's outer face, standing on the bed
+            box([o1[0], tie_y - tie[1] / 2 - 2], [o1[0] + tie[0] + 2, tie_y + tie[1] / 2 + 2], zb, zb + tie[2]);
         }
         // one window per outer-face part: plugs and wires go in from outside, the box stays closed
         for (c = CONN) window(c);
@@ -107,6 +116,7 @@ module base() {
         for (i = [0 : len(CONN) - 2]) let(a = CONN[i], b = CONN[i + 1], gap = w_x0(a) - w_x1(b))
             if (gap > 0 && gap < 1)
                 box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0(a), w_z0(b)), min(w_z1(a), w_z1(b)));
+        box([o1[0], tie_y - tie[1] / 2], [o1[0] + tie[0], tie_y + tie[1] / 2], zb - 1, zb + tie[2] + 1);   // tie tunnel
         // USB plug: a notch in the right wall, open to the top, closed by the lid
         translate([in1[0] - 1, nano_c[1] - usb_open[0] / 2, nano_z + usb_axis - usb_open[1] / 2])
             cube([wall + 2, usb_open[0], zb + H - (nano_z + usb_axis - usb_open[1] / 2) + 1]);
@@ -114,10 +124,11 @@ module base() {
 }
 
 function w_x0(c) = c_x(c) - c[3] / 2 - 0.5;   // window extents (CONN runs toward -x)
-function w_x1(c) = c_x(c) + c[3] / 2 + 0.5;
+function w_x1(c) = c == J1 ? o1[0] + 1 : c_x(c) + c[3] / 2 + 0.5;
 function w_z0(c) = c_z(c) - c[4] / 2 - 0.5;
 function w_z1(c) = c_z(c) + c[4] / 2 + 0.5 + c[6];
-module window(c) box([w_x0(c), o0[1] - 1], [w_x1(c), in0[1] + 0.1], w_z0(c), w_z1(c));
+// J1's body reaches below the front rail's top: its window cuts the rail too, up to the panel face
+module window(c) box([w_x0(c), o0[1] - 1], [w_x1(c), c == J1 ? panel_y : in0[1] + 0.1], w_z0(c), w_z1(c));
 
 label_depth = 0.6;
 label_h = 3.6;                              // cap height; connectors are 7.6 mm apart at the closest
@@ -125,10 +136,7 @@ label_h = 3.6;                              // cap height; connectors are 7.6 mm
 module labels() {
     z = zb + H + 2 - label_depth;
     for (c = CONN) translate([c_x(c), o0[1], z]) linear_extrude(label_depth + 1) {
-        if (c == J1)                         // polarity at each terminal pin instead of the arrow
-            for (m = [[c[0], "+"], [c[1], "-"]]) translate([(c[0] + c[1]) / 2 * P - m[0] * P, 3])
-                text(m[1], size = label_h, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
-        else translate([0, 1.5]) polygon([[0, 0], [-2.2, 3.5], [2.2, 3.5]]);   // arrow to the front wall
+        translate([0, 1.5]) polygon([[0, 0], [-2.2, 3.5], [2.2, 3.5]]);   // arrow to the front wall
         translate([0, 6.5]) rotate(90)
             text(c[7], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
     }
@@ -190,7 +198,7 @@ ptc_tip_y = panel_y + panel[1] + ptc[2];
 q3_front_y = Q[3][1] - to220[1] / 2;
 echo(ptc_tip_y = ptc_tip_y, q3_front_y = q3_front_y);
 assert(ptc_tip_y < q3_front_y - 1, "F1 tip within 1 mm of Q3: re-check ptc against the received part");
-echo(outside_mm = [o1[0] - o0[0], o1[1] - o0[1], H + 2]);
+echo(outside_mm = [o1[0] - o0[0] + tie[0] + 2, o1[1] - o0[1], H + 2]);   // x includes the tie guide
 
 if (part == "base") translate([0, 0, -zb]) base();
 else if (part == "lid") lid_print();
