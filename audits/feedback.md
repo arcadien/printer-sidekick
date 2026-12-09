@@ -5,6 +5,7 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-09 | Lid screw heads Ø4.5 mm (from memory) | Counterbores Ø5.4 → Ø4.9, still `MEASURE` | 4bdbdff, 4922028 |
 | 2026-12-09 | Regenerate the meshes inside the Orca project, as in Spit | `enclosure_3mf.py` refreshes the base and lid meshes in the OrcaSlicer project, keeping plates, positions and settings | 69a6345, 5d65efd |
 | 2026-12-09 | The M2.5 lid screws have 1 mm flat heads | Countersinks replaced by Ø5.4 × 1.1 mm counterbores (head diameter `MEASURE`) | fd3c678, 804f5b3 |
 | 2026-12-09 | Two or four pillars and M2.5 flat-head screw holes to lock the lid | Two pillars (back-left corner, right wall in front of the main board: the other corners are full), countersunk lid holes | bbb0179, 871c84b |
