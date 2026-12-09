@@ -5,6 +5,7 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-09 | Printed box: fits, both bare boards well held; with the lid pillar in place the panel cannot go in once the JST headers or the screw terminal are soldered | Build order: J1–J7 soldered last, panel in its rails, from inside; connector holes kept open until then | 244957f |
 | 2026-12-09 | Lid screw heads Ø4.5 mm (from memory) | Counterbores Ø5.4 → Ø4.9, still `MEASURE` | 4bdbdff, 4922028 |
 | 2026-12-09 | Regenerate the meshes inside the Orca project, as in Spit | `enclosure_3mf.py` refreshes the base and lid meshes in the OrcaSlicer project, keeping plates, positions and settings | 69a6345, 5d65efd |
 | 2026-12-09 | The M2.5 lid screws have 1 mm flat heads | Countersinks replaced by Ø5.4 × 1.1 mm counterbores (head diameter `MEASURE`) | fd3c678, 804f5b3 |
