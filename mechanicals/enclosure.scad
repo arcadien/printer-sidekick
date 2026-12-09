@@ -83,10 +83,11 @@ o1 = in1 + [wall, wall];
 tie = [1.8, 4, 10];                         // tunnel across (x), tunnel along the wall (y), block height
 tie_y = o0[1] + 12;                         // tunnel centre
 
-// lid screws: M2.5 countersunk, self-tapping into a pillar merged with the walls (M2.5 x 10). Back-left corner, and
+// lid screws: M2.5 x 10 flat head (1 mm high), self-tapping into a pillar merged with the walls, head flush in a counterbore. Back-left corner, and
 // the right wall in front of the main board: F1 fills the inside of the front-right corner, the main board and the
 // Nano the back-right one, the panel's NTC parts the front-left one.
-screw_d = [2.2, 2.8, 5.2];                  // pilot in the pillar, clearance in the lid, countersink at the top face
+screw_d = [2.2, 2.8, 5.4];                  // pilot in the pillar, clearance in the lid, counterbore (head ~5.0, MEASURE)
+screw_head = 1.0;                           // head height (user, 2026-12-09)
 screw_r = 3;                                // pillar radius
 SCREWS = [[in0[0] + 2, in1[1] - 2], [in1[0] - 1.3, -11]];
 
@@ -165,8 +166,7 @@ module lid() {
         labels();
         for (s = SCREWS) translate([s[0], s[1], zb + H]) {
             translate([0, 0, -1]) cylinder(d = screw_d[1], h = 4, $fn = 16);
-            translate([0, 0, 2 - (screw_d[2] - screw_d[1]) / 2])   // 90 deg countersink, flush with the top face
-                cylinder(d1 = screw_d[1], d2 = screw_d[2], h = (screw_d[2] - screw_d[1]) / 2 + 0.01, $fn = 32);
+            translate([0, 0, 2 - screw_head - 0.1]) cylinder(d = screw_d[2], h = screw_head + 1, $fn = 32);   // head flush
         }
     }
 }
