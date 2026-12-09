@@ -23,5 +23,6 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 | LED strip | 12 V, 0.48 A/m | ~2 m | light | in stock (length to check) |
 | NTC thermistors | 100k 3950, XH-2 crimped | 3 | J5–J7 | in stock |
 | Wire, heat-shrink, ring terminals, USB cable | as in *Parts* | — | wiring | check |
+| Cable ties (serflex) | ≤ 3.6 mm wide | 1 + spare | PSU cable, guide on the box's right wall | check |
 
 Old-stock MOSFETs (IRFZ44N, IRF540N, IRF520) are not usable here: they need a 10 V gate.
