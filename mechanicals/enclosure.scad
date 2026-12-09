@@ -83,6 +83,13 @@ o1 = in1 + [wall, wall];
 tie = [1.8, 4, 10];                         // tunnel across (x), tunnel along the wall (y), block height
 tie_y = o0[1] + 12;                         // tunnel centre
 
+// lid screws: M2.5 countersunk, self-tapping into a pillar merged with the walls (M2.5 x 10). Back-left corner, and
+// the right wall in front of the main board: F1 fills the inside of the front-right corner, the main board and the
+// Nano the back-right one, the panel's NTC parts the front-left one.
+screw_d = [2.2, 2.8, 5.2];                  // pilot in the pillar, clearance in the lid, countersink at the top face
+screw_r = 3;                                // pillar radius
+SCREWS = [[in0[0] + 2, in1[1] - 2], [in1[0] - 1.3, -11]];
+
 module box(a, b, z0, z1) translate([a[0], a[1], z0]) cube([b[0] - a[0], b[1] - a[1], z1 - z0]);
 
 module base() {
@@ -109,7 +116,12 @@ module base() {
             box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 2.7], zf, zf + 2);   // 2.5 mm: >= 5 lines
             // cable-tie guide on the right wall's outer face, standing on the bed
             box([o1[0], tie_y - tie[1] / 2 - 2], [o1[0] + tie[0] + 2, tie_y + tie[1] / 2 + 2], zb, zb + tie[2]);
+            for (s = SCREWS) intersection() {
+                box(o0, o1, zb, zb + H);
+                translate([s[0], s[1], zb]) cylinder(r = screw_r, h = H, $fn = 32);
+            }
         }
+        for (s = SCREWS) translate([s[0], s[1], zb + H - 12]) cylinder(d = screw_d[0], h = 13, $fn = 16);
         // one window per outer-face part: plugs and wires go in from outside, the box stays closed
         for (c = CONN) window(c);
         // a wall strip under 1 mm between two windows cannot print (0.4 mm lines): cut it over their common height
@@ -148,7 +160,15 @@ module labels() {
 
 module lid() {
     lip = 3;
-    difference() { lid_body(lip); labels(); }
+    difference() {
+        lid_body(lip);
+        labels();
+        for (s = SCREWS) translate([s[0], s[1], zb + H]) {
+            translate([0, 0, -1]) cylinder(d = screw_d[1], h = 4, $fn = 16);
+            translate([0, 0, 2 - (screw_d[2] - screw_d[1]) / 2])   // 90 deg countersink, flush with the top face
+                cylinder(d1 = screw_d[1], d2 = screw_d[2], h = (screw_d[2] - screw_d[1]) / 2 + 0.01, $fn = 32);
+        }
+    }
 }
 
 module lid_body(lip) {
@@ -160,6 +180,7 @@ module lid_body(lip) {
             box(in0 + [2.3, 2.3], in1 - [2.3, 2.3], top - lip - 1, top + 1);   // 2 mm wide: 1.2 sliced to 2 lines
             // gap in front of the USB notch
             box([in1[0] - 3, nano_c[1] - usb_open[0] / 2 - 1], [in1[0] + 1, nano_c[1] + usb_open[0] / 2 + 1], top - lip - 1, top + 1);
+            for (s = SCREWS) translate([s[0], s[1], top - lip - 1]) cylinder(r = screw_r + 0.3, h = lip + 2, $fn = 32);
         }
         // hold-down pins on main-board holes kept free on the plan (A1, A14, T6)
         for (h = [[0, 1], [0, 14], [19, 6]])
