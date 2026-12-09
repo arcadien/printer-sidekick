@@ -55,7 +55,7 @@ rows 1–4 of a free position between connectors (Q5 at I and Q6 at N, rows 2–
 
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
-| J1 | A–C (pins A, C) | 12V_IN (+), GND_IN (−) | 12 V in, 2-pole screw terminal, 5.08 mm, wire entry up |
+| J1 | A–C (pins A, C) | 12V_IN (+), GND_IN (−) | 12 V in, 2-pole screw terminal, 5.08 mm, wire entry up, screws to the front |
 | J2 | E–H | FAN1-, 12V, TACH1, FAN1_PWM | fan 1, 4-pin PC fan header (2- and 3-pin plugs use pins 1–2 / 1–3) |
 | J3 | J–M | FAN2-, 12V, TACH2, FAN2_PWM | fan 2, same |
 | J4 | O–P | 12V, L1- | light (12 V LED bar, 1 A max), JST-XH 2 |
@@ -100,7 +100,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | Q1, Q2, Q3, Q4 | 4 | IRLZ44N, TO-220 (logic-level) | light (1 A), fan 1, fan 2 (0.5 A), Q4 reverse-polarity switch in the 12 V return (2 A): RDS(on) ≤ 25 mΩ at VGS 5 V, ≤ 25 mW (Q1–Q3), ≤ 0.1 W (Q4), no heatsink. Pins G D S, tab = drain. Standing, leads ~2 mm above the board. Datasheet in `datasheets/`. |
 | F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
 | Q5, Q6 | 2 | BS170, N-MOSFET, TO-92, 60 V (old stock) | fan control wires, open drain; pins D G S (check the datasheet) |
-| J1 | 1 | screw terminal 2-pole, 5.08 mm pitch, PCB | 12 V in; size `MEASURE`; its pins must enter the 1.0 mm holes (5.08 mm terminals often have 1.1–1.3 mm pins: if not, drill its two holes to 1.3 mm) |
+| J1 | 1 | TE 282837-2 screw terminal, 2-pole, 5.08 mm pitch, side wire entry, PCB (`datasheets/fiche-technique-1421684-...pdf`) | 12 V in; 10.16 × 8.2 × 10.0 mm; flat pins 0.9 × 0.5 mm (~1.03 mm diagonal), TE asks for Ø1.1 holes: drill its two holes to 1.1–1.2 mm |
 | J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053-1000, KK 254 with friction lock) | fans; 0.65 mm square pins (Molex asks Ø1.02 holes: the 1.0 mm holes fit); polarizing peg cut off (step 6) |
 | J4–J7 | 4 | JST-XH 2-pin male, vertical (B2B-XH-A) | light, thermistors |
 | R1, R3, R16 | 3 | 10 kΩ | gate pull-downs (outputs off at boot) |
@@ -242,7 +242,9 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
   the wires leaving under it).
 - Panel standing on the floor between two rails, against the front wall; one window per connector in that wall
   (plugs go in from outside, the box stays closed). Above J1 the window leaves room for the wires entering the
-  terminal from above.
+  terminal from above (its opening sits ~1.5–5 mm out of the panel face, partly behind the 3.2 mm of gap and wall:
+  the window is cut through the wall, so the stripped end goes down through it). The terminal screws face the front,
+  outside the box: no hole in the lid.
 - Right wall: a notch for the Nano's micro-USB plug, open to the top, closed by the lid (its lip has a gap there).
 - Lid: friction fit on a locating lip; hold-down pins on main holes A1, A14, T6; three slotted blocks capturing the
   panel's top edge; engraved 0.6 mm along each connector's axis: `12V IN` with `+` / `-` at the terminal pins,
@@ -252,8 +254,8 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 The Nano's mounting holes are not used: the female headers hold it.
 
 `MEASURE` before printing (the grid margins `main0`, `px0`, `pz0` are measured): the
-tallest part (`above`, IRLZ44N standing), the outer-face size of `J1` (screw terminal; the fan header `FAN_HDR` comes from the Molex drawing, `XH2` JST-XH
-is measured), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
+tallest part (`above`, IRLZ44N standing), the connector sizes are done (`J1` and `FAN_HDR` from the TE and Molex drawings, `XH2` JST-XH
+measured), the resettable fuse's body and leads (`ptc`: its tip must clear Q3), the gap from the panel's outer
 face to the front wall (`panel_gap`), the TO-220 size (`to220`). The Nano (1.50 mm PCB, ~8.5 mm up, socket
 3.0 mm high and 1.5 mm past the edge) is measured; the USB notch (`usb_open`, 15 × 11 mm) leaves ≥ 2 mm around a
 ~11 × 7 mm plug overmold: check it against your cable.

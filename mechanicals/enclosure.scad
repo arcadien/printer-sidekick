@@ -33,8 +33,10 @@ px0 = 19 * P + 5.5 - panel[0];             // board corner (AB end): hole A (x =
 pz0 = zf + 3.5;                             // row 1
 // outer-face parts (tools/board.py PANEL): [first position, last position, row of the pins, body along the
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
-// J1 screw terminal 5.08 mm, wire entry up: room above it for the wire. Sizes MEASURE on the received parts.
-J1 = [1, 3, 2, 10.2, 7.6, 10, 8, "12V IN"];          // MEASURE
+// J1 TE 282837-2 screw terminal 5.08 mm (datasheets/fiche-technique-1421684-...): 10.16 x 8.2 x 10.0 mm, pin line
+// 3.30 mm from the back face, 4.90 from the wire-entry face (side entry, faced up: room above it for the wire; wire
+// opening ~1.5-5 mm out of the panel face, read off the drawing). Screws on the front face, outside the box.
+J1 = [1, 3, 2, 10.16, 2 * (8.2 - 3.3), 10, 8, "12V IN"];
 // Molex 47053-1000 (datasheets/470531000_sd.pdf): 10.20 x 5.84 x 7.50 mm, pin line 2.16 mm from the peg side,
 // 3.68 mm from the lock side. Window centred on the pin line: across = 2 x 3.68.
 FAN_HDR = [10.2, 2 * (5.84 - 2.16), 7.5, 0];

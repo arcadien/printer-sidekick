@@ -5,7 +5,7 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 
 | Part | Spec | Qty | Used for | Status |
 |---|---|---|---|---|
-| Screw terminal | 2-pole, 5.08 mm pitch, PCB | 1 | J1, 12 V in | in basket |
+| Screw terminal | TE 282837-2, 2-pole, 5.08 mm pitch, side wire entry, PCB | 1 | J1, 12 V in | in basket (drawing in `datasheets/`) |
 | IRLZ44N | N-MOSFET, logic-level, TO-220 | 4 | Q1 light, Q2 / Q3 fans, Q4 reverse polarity | in basket (check the quantity: 4) |
 | Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | 1 + spare | F1 | to buy |
 | PTC strap fuse | ESKA LP300: hold 3 A, trip 6.3 A, 24 V, nickel tabs (Conrad reference to find; FLT070F is the 0.7 A of the series) | 1 + spare | PSU cable, at the PSU's V+ | to buy |
