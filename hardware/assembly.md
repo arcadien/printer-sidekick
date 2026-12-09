@@ -159,18 +159,20 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    black) with their W number at both ends. These joints sit under the board once it is in the box: make them now.
    *Check:* continuity from each wire end to its hole (W1 C4 Q4 drain, W2 N4 Q1 drain, W3 I4 Q2 drain, W4 K6, W5 L6,
    W6 S4 Q3 drain, W7 S6, W8 P6, W9 I14 5V, W10–W12 N14–P14, W13 N1 GND, W14 B7 12V).
-6. **Panel, outer face**: J1–J7, all soldered on the inner face. J2–J7 with their pins on row 2 (table above). J1
+6. **Panel, outer face, prepare only**: J1–J7 are soldered at step 9, panel in its rails (with a lid pillar in place, the
+   panel does not go in with them on). Here, check each one fits its holes, then put it aside. J2–J7 with their pins on row 2 (table above). J1
    turned 90°, + in hole C3, − in hole C1, wire entry toward position A (the box's right short side), screws to the
    front: drill its two holes to 1.1–1.2 mm first (flat pins). J2, J3: cut
    the polarizing peg flush first (it sits 2.16 mm off the pin row, between two holes), lock wall up toward the lid:
-   from outside, Molex circuit 1 then lands on the right, on hole E (J2) / J (J3), = pin 1, FANn-. *Check:* no continuity between neighbouring pins.
+   from outside, Molex circuit 1 then lands on the right, on hole E (J2) / J (J3), = pin 1, FANn-. From here on, keep the connector holes open: solder buses and wires on
+   the pad beside the hole, not into it.
 7. **Panel, inner face** (standing): F1 (holes A4, A6), Q5 and Q6 (holes I2 I3 I4 and N2 N3 N4 = D G S), then
    R6–R8, C1–C3, R11–R13 (NTC section above); trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the
    front wall, `panel_gap`, `MEASURE`); J1's body corner covers the edge of hole A4's pad (~0.6 mm in): solder F1's A4
-   lead on the inner face, cut it flush on the outer face, no solder there; check J1 still sits flat. Then **buses PB1–PB22** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
+   lead on the inner face, cut it flush on the outer face, no solder there (J1 must sit flat at step 9). Then **buses PB1–PB22** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
    buses PB5 / PB6) and the **5 V links PL1–PL2** (red with
    white bands, insulated: they cross the GND and node buses). Then the **panel ends of W1–W14** on the inner face
-   (panel holes C1, P2, E2, I3, G2, J2, N3, L2, T5, T6, W6, Z6, I1, D5), before the panel stands in its rails. *Check:* each
+   (panel holes C1, P2, E2, I3, G2, J2, N3, L2, T5, T6, W6, Z6, I1, D5), before the panel stands in its rails. *Check* (connectors not in yet: a connector pin means its hole's pad, table above): each
    flagged wire's W number matches its panel hole (`renders/board_links.md`); continuity J1 + (hole C3) to F1 (hole
    A4); F1 under 0.1 Ω from A4 to A6; continuity between panel holes A6, D5, F2, K2, O2 (12V after F1) and to main hole B7; continuity between panel holes
    I1, R2, U2, X2 (GND) and to main hole N1; J1 − (hole C1) to main hole C4 (Q4 drain): continuity; J1 − to GND (I1):
@@ -190,8 +192,9 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
      (hole R4); D3 socket to Q5 gate (panel hole I3) and D11 to Q6 gate (N3): continuity; D3 / D11 to J2 / J3 pin 4: open
      (the BS170 isolates them); D4 → J2 pin 3 and D8 → J3 pin 3: ~0.6 V in diode mode with + on the socket, open
      the other way (CR1, CR2).
-9. **Into the box**: the panel in its rails, outer face to the front wall, connectors through their windows; then
-   the main board on its corner posts, wires folded under it. *Check:* the boards sit flat, no wire
+9. **Into the box**: the panel in its rails, outer face to the front wall. Then J1–J7 from outside, through their
+   windows into their holes (step 6), soldered from inside on the inner face; J1 sits flat over F1's cut A4 lead.
+   *Check:* no continuity between neighbouring connector pins. Then the main board on its corner posts, wires folded under it. *Check:* the boards sit flat, no wire
    pinched under a corner.
 10. **Cables**, printer unplugged from the wall while you work on the PSU terminals (Safety):
     - PSU cable, red / black 0.5 mm²: the LP300 strap soldered into the red wire a few cm from the PSU end (flux on the
