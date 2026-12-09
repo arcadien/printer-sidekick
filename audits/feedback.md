@@ -1,0 +1,14 @@
+# Feedback log
+
+Feedback (user remarks, measurements, bench results) that started a change, newest first. Each commit cites it as
+`Origin: feedback: ...`; reviews have their own reports in this folder.
+
+| Date | Feedback | Change | Commits |
+|------|----------|--------|---------|
+| 2026-12-09 | Sliced, the lid hold-down pins, the panel groove and the lid lip were only two lines wide: fragile | Lid lip 1.2 → 2 mm, lid-block back wall 0.7 → 2 mm, base back rail 1.5 → 2.5 mm, a 1.6 × 4 mm fin on each lid pin; third lid block moved off F1 (x 50 → 42). Rule kept: a printed wall that holds something is ≥ 2 mm (≥ 4 lines) | 68bce1a |
+| 2026-12-08 | Molex 47053-1000 ordered for J2, J3; its drawing and size | Part number, size, pin-line offset, peg cut off, orientation | 106b0fe, ce26a0f, 3de34a0, f41ea88 |
+| 2026-12-08 | JST-XH 2 and Nano measured | Enclosure windows, USB notch, Nano height | 5a19ef0, 84ef493 |
+| 2026-12-08 | Both perfboards printed on both faces, mirrored | No printed-face constraint | 447a289 |
+| 2026-12-08 | Main and panel perfboards measured (grid margins, thicknesses, corner holes) | Board grid, KiCad, renders, 3MF | 6b37005, b41a939, 3488c1e, 18c068f, e8a0fae, 281ddf7, 6aeb1e2, ac79bdb |
+| 2026-12-08 | Resettable ESKA LP300 strap at the PSU end instead of a 5 A blade (review 2026-12-08, finding 5) | Architecture, README, assembly guide, shopping list | ac4a559, 31091cb, 56e02a3 |
+| 2026-12-08 | Side-agent note: a broken W14 leaves Q4 off and silently moves the return current onto the USB ground | Bench check of the Q4 gate voltage and the loaded drain-source drop | 17254b4, 254103d |
