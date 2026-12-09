@@ -5,6 +5,7 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-09 | Two or four pillars and M2.5 flat-head screw holes to lock the lid | Two pillars (back-left corner, right wall in front of the main board: the other corners are full), countersunk lid holes | bbb0179, 871c84b |
 | 2026-12-09 | J1 turned 90° on the panel, pins stacked, side wire entry toward the right short side; PSU wires come in flat, held by a cable tie | J1 + on panel C3, − on C1; PB1 A4 – A3 – C3; W1 panel end C1, W13 I1; J1 window through the front-right corner, cable-tie guide on the right wall, lid label `12V IN +TOP`; outside 88.8 mm | b00ecd2, 02b89a8, 1908754, a69170d |
 | 2026-12-09 | The 0.25 mm strip between the J1 and FAN 1 windows cannot print (0.4 mm minimum line) | Any front-wall strip under 1 mm between two windows is cut over their common height (J1 / FAN 1, FAN 2 / LIGHT) | 63f80d9 |
 | 2026-12-09 | J1 is the TE 282837-2 (drawing, 10.16 × 8.2 × 10 mm); no hole in the lid for its screws | J1 window from the drawing; screws face the front (outside), so no lid hole; pins need Ø1.1 holes | 24c7b74 |
