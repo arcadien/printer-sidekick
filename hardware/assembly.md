@@ -257,7 +257,7 @@ down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 - Right wall, outer face, tunnel centre ~12 mm behind the front corner: a cable-tie guide (block 3.8 × 8 × 10 mm, vertical tunnel
   4 × 1.8 mm, ties up to 3.6 mm wide) holding the PSU cable.
 - Right wall: a notch for the Nano's micro-USB plug, open to the top, closed by the lid (its lip has a gap there).
-- Lid: locating lip, held by two M2.5 × 10 flat-head screws (1 mm head flush in a Ø5.4 × 1.1 mm counterbore, head Ø `MEASURE`, Ø2.8 through) into
+- Lid: locating lip, held by two M2.5 × 10 flat-head screws (1 mm head flush in a Ø4.9 × 1.1 mm counterbore for a Ø4.5 head, from memory: `MEASURE`, Ø2.8 through) into
   pillars merged with the walls (Ø6, Ø2.2 pilot 12 mm deep): back-left corner, and the right wall in front of the
   main board (F1, the main board and the panel's NTC parts fill the other corners); hold-down pins on main holes A1, A14, T6; three slotted blocks capturing the
   panel's top edge; engraved 0.6 mm along each connector's axis: `12V IN +TOP` (+ is J1's top pin), `FAN 1`, `FAN 2`,

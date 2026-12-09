@@ -86,7 +86,7 @@ tie_y = o0[1] + 12;                         // tunnel centre
 // lid screws: M2.5 x 10 flat head (1 mm high), self-tapping into a pillar merged with the walls, head flush in a counterbore. Back-left corner, and
 // the right wall in front of the main board: F1 fills the inside of the front-right corner, the main board and the
 // Nano the back-right one, the panel's NTC parts the front-left one.
-screw_d = [2.2, 2.8, 5.4];                  // pilot in the pillar, clearance in the lid, counterbore (head ~5.0, MEASURE)
+screw_d = [2.2, 2.8, 4.9];                  // pilot in the pillar, clearance in the lid, counterbore (head Ø4.5, user from memory: MEASURE)
 screw_head = 1.0;                           // head height (user, 2026-12-09)
 screw_r = 3;                                // pillar radius
 SCREWS = [[in0[0] + 2, in1[1] - 2], [in1[0] - 1.3, -11]];
