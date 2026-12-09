@@ -12,7 +12,7 @@ Two double-sided pad-per-hole perfboards (2.54 mm pitch, 1.0 mm holes, plated th
   positions `A..Z, AA, AB` along the long edge (the printed letters, A at the J1 end = right end seen from the
   front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (printed on the short edge, 6 next to A). Both
   faces are printed, mirrored: a hole has the same name from either face. Hole A sits 5.5 mm from its short edge,
-  row 1 3.5 mm from the floor edge. Example: J1 pin 1 is hole A2.
+  row 1 3.5 mm from the floor edge. Example: J1 + is hole C3.
 
 No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) soldered on each pad it crosses
 (copper side of the main board, inner face of the panel), an insulated link (four on the panel: two 5 V, two fan "−"; none on
@@ -50,12 +50,13 @@ under it (columns E–T, rows 8–14).
 
 ## Panel
 
-Outer face, pins on panel row 2; connector bodies cover rows 1–3, so the inner-face parts sit in rows 4–6, or in
+Outer face, pins on panel row 2; connector bodies cover rows 1–3 (J1: rows 1–4), so the inner-face parts sit in rows 4–6, or in
 rows 1–4 of a free position between connectors (Q5 at I and Q6 at N, rows 2–4). One free position between connectors.
+J1 is turned 90°: pins stacked at position C (+ on row 3, − on row 1), its body over positions B–D, rows 1–4.
 
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
-| J1 | A–C (pins A, C) | 12V_IN (+), GND_IN (−) | 12 V in, 2-pole screw terminal, 5.08 mm, wire entry up, screws to the front |
+| J1 | B–D (pins C3, C1) | 12V_IN (+), GND_IN (−) | 12 V in, 2-pole screw terminal, 5.08 mm, turned 90°, pins stacked (+ on top), side wire entry toward the right short side, screws to the front |
 | J2 | E–H | FAN1-, 12V, TACH1, FAN1_PWM | fan 1, 4-pin PC fan header (2- and 3-pin plugs use pins 1–2 / 1–3) |
 | J3 | J–M | FAN2-, 12V, TACH2, FAN2_PWM | fan 2, same |
 | J4 | O–P | 12V, L1- | light (12 V LED bar, 1 A max), JST-XH 2 |
@@ -63,10 +64,10 @@ rows 1–4 of a free position between connectors (Q5 at I and Q6 at N, rows 2–
 | J6 | U–V | GND, NTC2 | thermistor 2 (TEMP 2) |
 | J7 | X–Y | GND, NTC3 | thermistor 3 (TEMP 3) |
 
-12 V path: J1 + (hole A2) → bus PB1 → F1 (holes A4 → A6, resettable fuse standing on the inner face) → buses PB2–PB6
+12 V path: J1 + (hole C3) → bus PB1 (C3 – A3 – A4) → F1 (holes A4 → A6, resettable fuse standing on the inner face) → buses PB2–PB6
 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2); wire W14 takes the 12 V from hole D5 to Q4's gate divider on the
-main board. Return: J1 − (hole C2) is not on the panel GND: wire W1 (0.5 mm²) takes it to Q4's drain on the main
-board; the panel GND bus PB9 (NTC grounds) reaches the main GND through wire W13 (hole D1). F1's disc stands at position A: keep holes B4–B6 free
+main board. Return: J1 − (hole C1) is not on the panel GND: wire W1 (0.5 mm²) takes it to Q4's drain on the main
+board; the panel GND bus PB9 (NTC grounds) reaches the main GND through wire W13 (hole I1). F1's disc stands at position A: keep holes B4–B6 free
 of standing parts. Its body (~11 mm wide, `MEASURE`) sticks up to ~19 mm out of the inner face (seated on its leads' kink) toward Q3, ~2 mm clear by
 estimate: check with the boards in the box before soldering it; if it touches, bend it on its leads away from Q3.
 
@@ -118,6 +119,7 @@ Shopping status: [`shopping.md`](shopping.md).
 | — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
 | — | — | heat-shrink: white (5 V band); label tape or heat-shrink flags for the W# wires flagged in the cut list | markings |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
+| — | 1 | cable tie (serflex), ≤ 3.6 mm wide | PSU cable, through the guide on the box's right wall |
 | — | 1 | resettable PTC strap ESKA LP300 (hold 3 A, trip 6.3 A, 24 V, nickel tabs, 27 × 13.3 × 0.8 mm) | PSU cable, red wire, at the PSU's V+ end |
 | — | ~4 cm | adhesive-lined heat-shrink, Ø 12 mm (3:1; the strap is 13.3 mm wide) | over the LP300 and its two joints |
 | — | 3 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7 (on hand) |
@@ -156,21 +158,24 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    black) with their W number at both ends. These joints sit under the board once it is in the box: make them now.
    *Check:* continuity from each wire end to its hole (W1 C4 Q4 drain, W2 N4 Q1 drain, W3 I4 Q2 drain, W4 K6, W5 L6,
    W6 S4 Q3 drain, W7 S6, W8 P6, W9 I14 5V, W10–W12 N14–P14, W13 N1 GND, W14 B7 12V).
-6. **Panel, outer face**: J1–J7 with their pins on row 2 (table above), all soldered on the inner face. J2, J3: cut
+6. **Panel, outer face**: J1–J7, all soldered on the inner face. J2–J7 with their pins on row 2 (table above). J1
+   turned 90°, + in hole C3, − in hole C1, wire entry toward position A (the box's right short side), screws to the
+   front: drill its two holes to 1.1–1.2 mm first (flat pins). J2, J3: cut
    the polarizing peg flush first (it sits 2.16 mm off the pin row, between two holes), lock wall up toward the lid:
    from outside, Molex circuit 1 then lands on the right, on hole E (J2) / J (J3), = pin 1, FANn-. *Check:* no continuity between neighbouring pins.
 7. **Panel, inner face** (standing): F1 (holes A4, A6), Q5 and Q6 (holes I2 I3 I4 and N2 N3 N4 = D G S), then
    R6–R8, C1–C3, R11–R13 (NTC section above); trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the
-   front wall, `panel_gap`, `MEASURE`). Then **buses PB1–PB22** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
+   front wall, `panel_gap`, `MEASURE`); J1's body corner covers the edge of hole A4's pad (~0.6 mm in): solder F1's A4
+   lead on the inner face, cut it flush on the outer face, no solder there; check J1 still sits flat. Then **buses PB1–PB22** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
    buses PB5 / PB6) and the **5 V links PL1–PL2** (red with
    white bands, insulated: they cross the GND and node buses). Then the **panel ends of W1–W14** on the inner face
-   (panel holes C2, P2, E2, I3, G2, J2, N3, L2, T5, T6, W6, Z6, D1, D5), before the panel stands in its rails. *Check:* each
-   flagged wire's W number matches its panel hole (`renders/board_links.md`); continuity J1 + (hole A2) to F1 (hole
+   (panel holes C1, P2, E2, I3, G2, J2, N3, L2, T5, T6, W6, Z6, I1, D5), before the panel stands in its rails. *Check:* each
+   flagged wire's W number matches its panel hole (`renders/board_links.md`); continuity J1 + (hole C3) to F1 (hole
    A4); F1 under 0.1 Ω from A4 to A6; continuity between panel holes A6, D5, F2, K2, O2 (12V after F1) and to main hole B7; continuity between panel holes
-   D1, R2, U2, X2 (GND) and to main hole N1; J1 − (hole C2) to main hole C4 (Q4 drain): continuity; J1 − to GND (D1):
+   I1, R2, U2, X2 (GND) and to main hole N1; J1 − (hole C1) to main hole C4 (Q4 drain): continuity; J1 − to GND (I1):
    ~0.5 V in diode mode with + on GND (Q4 body diode), open with + on J1 −; ~94 kΩ (R20 + R21) from D5 to GND; Q5: open from H2 (J2 pin 4, +) to
    E2 (J2 pin 1), ~0.5 V with + on E2 (body diode), Q6 the same from panel hole M2 to panel hole J2 (J3 pin 1), not a short; J2 pin 1
-   (panel hole E2) to Q5 source (panel hole I4) and J3 pin 1 (panel hole J2) to Q6 source (panel hole N4): continuity; I4 and N4 to GND (D1): open with
+   (panel hole E2) to Q5 source (panel hole I4) and J3 pin 1 (panel hole J2) to Q6 source (panel hole N4): continuity; I4 and N4 to GND (I1): open with
    + on I4 / N4, the Q2 / Q3 body diode (~0.5 V) with + on GND; each thermistor pin 2 reads
    47 kΩ to panel hole T3 and 10 kΩ to its panel hole T6, W6, Z6; continuity J4 pin 2 to main hole N4, J2 pin 1 to
    main hole I4, J3 pin 1 to S4, J2 pin 4 to Q5 drain (panel hole I2), J3 pin 4 to Q6
@@ -191,7 +196,9 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
     - PSU cable, red / black 0.5 mm²: the LP300 strap soldered into the red wire a few cm from the PSU end (flux on the
       nickel tabs; slide the heat-shrink on first), adhesive-lined heat-shrink over the strap and both joints, no pull
       on the tabs; ring or spade terminals on the PSU's V+ (red, through the LP300) / V− (black); the board end
-      stripped ~6 mm, red into J1 + (the `+` on the lid), black into J1 −. *Check*, unpowered: continuity from the red
+      stripped ~6 mm, red into J1 + (the top pin: `12V IN +TOP` on the lid), black into J1 − (bottom),
+      both entering from the right side; the cable bent back along the right wall and held by a cable tie through
+      the guide on that wall's outer face (tunnel ~12 mm behind the front corner). *Check*, unpowered: continuity from the red
       ring terminal to its board end (~0.03 Ω: the LP300 in series).
     - Light cable: red to J4 pin 1 (+12 V), brown to pin 2 (−); the far end soldered at the LED bar.
     - Fans: their own plugs, no change (4-pin, or 3-pin / 2-pin on the first pins, keyed by the header).
@@ -237,19 +244,20 @@ inverted (`!`: the BS170 pulls the wire low when the pin is high). Each fan has 
 board top face). Print file: [`enclosure.3mf`](../mechanicals/enclosure.3mf) (base and lid as two objects, lid upside
 down), regenerated with `python3 -I tools/enclosure_3mf.py [path/to/openscad]`.
 
-- Outside ~85.0 × 59.8 × 28.5 mm.
+- Outside ~88.8 × 59.8 × 28.5 mm (x includes the cable-tie guide).
 - Main board on four corner posts that pocket its corners, copper side 4 mm above the floor (room for the buses and
   the wires leaving under it).
 - Panel standing on the floor between two rails, against the front wall; one window per connector in that wall
-  (plugs go in from outside, the box stays closed). Above J1 the window leaves room for the wires entering the
-  terminal from above (its opening sits ~1.5–5 mm out of the panel face, partly behind the 3.2 mm of gap and wall:
-  the window is cut through the wall, so the stripped end goes down through it). The terminal screws face the front,
-  outside the box: no hole in the lid.
+  (plugs go in from outside, the box stays closed). J1's window (9.2 × 11.2 mm over the 8.2 × 10.16 mm body, cut through the front rail too) runs on
+  through the box's front-right corner: a notch in the right wall, 3.2 mm along it, z −5.04 to 6.12, so the PSU wires
+  come in flat from the right into the terminal's side entry. The terminal screws face the front, outside the box: no
+  hole in the lid.
+- Right wall, outer face, tunnel centre ~12 mm behind the front corner: a cable-tie guide (block 3.8 × 8 × 10 mm, vertical tunnel
+  4 × 1.8 mm, ties up to 3.6 mm wide) holding the PSU cable.
 - Right wall: a notch for the Nano's micro-USB plug, open to the top, closed by the lid (its lip has a gap there).
 - Lid: friction fit on a locating lip; hold-down pins on main holes A1, A14, T6; three slotted blocks capturing the
-  panel's top edge; engraved 0.6 mm along each connector's axis: `12V IN` with `+` / `-` at the terminal pins,
-  `FAN 1`, `FAN 2`, `LIGHT 1A MAX`, `TEMP 1`–`TEMP 3`, arrows to the front wall; `USB` with an arrow to the
-  notch.
+  panel's top edge; engraved 0.6 mm along each connector's axis: `12V IN +TOP` (+ is J1's top pin), `FAN 1`, `FAN 2`,
+  `LIGHT 1A MAX`, `TEMP 1`–`TEMP 3`, arrows to the front wall; `USB` with an arrow to the notch.
 
 The Nano's mounting holes are not used: the female headers hold it.
 

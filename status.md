@@ -1,4 +1,4 @@
-# Status (2026-12-08)
+# Status (2026-12-09)
 
 Hand-over note for the next session. Design done, parts to buy, nothing built or flashed yet.
 
@@ -8,6 +8,9 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
   baseline `6d3393e`: `git log 6d3393e..`. Pushed state: `git log origin/main`.
 - **Open:** second review `audits/review-2026-12-08-2.md` (baseline `3531b3e`), 5 findings, none fixed yet;
   finding 1 (Q4 off during a hard short, USB ground carries the fault) first.
+- 2026-12-09: J1 is the TE 282837-2, turned 90° (pins stacked at panel position C, wire entry toward the right
+  short side through a corner notch, cable-tie guide on the right wall); enclosure thin features thickened for slicing.
+  Feedback-originated changes: `audits/feedback.md`.
 - `datasheets/carte.avif`: vendor photo of the Nano, **keep untracked** (it lives on the Windows machine only, so it
   is absent from this checkout: not an error).
 
