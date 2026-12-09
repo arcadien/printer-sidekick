@@ -103,15 +103,21 @@ module base() {
         }
         // one window per outer-face part: plugs and wires go in from outside, the box stays closed
         for (c = CONN) window(c);
+        // a wall strip under 1 mm between two windows cannot print (0.4 mm lines): cut it over their common height
+        for (i = [0 : len(CONN) - 2]) let(a = CONN[i], b = CONN[i + 1], gap = w_x0(a) - w_x1(b))
+            if (gap > 0 && gap < 1)
+                box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0(a), w_z0(b)), min(w_z1(a), w_z1(b)));
         // USB plug: a notch in the right wall, open to the top, closed by the lid
         translate([in1[0] - 1, nano_c[1] - usb_open[0] / 2, nano_z + usb_axis - usb_open[1] / 2])
             cube([wall + 2, usb_open[0], zb + H - (nano_z + usb_axis - usb_open[1] / 2) + 1]);
     }
 }
 
-module window(c)
-    box([c_x(c) - c[3] / 2 - 0.5, o0[1] - 1], [c_x(c) + c[3] / 2 + 0.5, in0[1] + 0.1],
-        c_z(c) - c[4] / 2 - 0.5, c_z(c) + c[4] / 2 + 0.5 + c[6]);
+function w_x0(c) = c_x(c) - c[3] / 2 - 0.5;   // window extents (CONN runs toward -x)
+function w_x1(c) = c_x(c) + c[3] / 2 + 0.5;
+function w_z0(c) = c_z(c) - c[4] / 2 - 0.5;
+function w_z1(c) = c_z(c) + c[4] / 2 + 0.5 + c[6];
+module window(c) box([w_x0(c), o0[1] - 1], [w_x1(c), in0[1] + 0.1], w_z0(c), w_z1(c));
 
 label_depth = 0.6;
 label_h = 3.6;                              // cap height; connectors are 7.6 mm apart at the closest
