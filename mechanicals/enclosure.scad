@@ -97,7 +97,7 @@ module base() {
             }
             // panel: front rail fills the gap to the wall, back rail holds the inner face (below row 1)
             box([px0, in0[1]], [px0 + panel[0], panel_y], zf, zf + 2);
-            box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 1.7], zf, zf + 2);
+            box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 2.7], zf, zf + 2);   // 2.5 mm: >= 5 lines
         }
         // one window per outer-face part: plugs and wires go in from outside, the box stays closed
         for (c = CONN) window(c);
@@ -141,16 +141,21 @@ module lid_body(lip) {
         box(o0, o1, top, top + 2);
         difference() {                           // locating lip inside the walls
             box(in0 + [0.3, 0.3], in1 - [0.3, 0.3], top - lip, top);
-            box(in0 + [1.5, 1.5], in1 - [1.5, 1.5], top - lip - 1, top + 1);
+            box(in0 + [2.3, 2.3], in1 - [2.3, 2.3], top - lip - 1, top + 1);   // 2 mm wide: 1.2 sliced to 2 lines
             // gap in front of the USB notch
             box([in1[0] - 3, nano_c[1] - usb_open[0] / 2 - 1], [in1[0] + 1, nano_c[1] + usb_open[0] / 2 + 1], top - lip - 1, top + 1);
         }
         // hold-down pins on main-board holes kept free on the plan (A1, A14, T6)
         for (h = [[0, 1], [0, 14], [19, 6]])
-            translate([h[0] * P, (h[1] - 1) * P, 0.2]) cylinder(d = 2, h = top - 0.2, $fn = 16);
-        // slotted blocks capturing the panel's top edge
-        for (x = [-18, 16, 50]) difference() {
-            translate([x - 3, panel_y - 1.1, zf + panel[2] - 1.5]) cube([6, panel[1] + 1.9, top - zf - panel[2] + 1.5]);
+            translate([h[0] * P, (h[1] - 1) * P, 0.2]) {
+                cylinder(d = 2, h = top - 0.2, $fn = 16);
+                // stiffening fin toward the bare board margin (R21 stands next to A1, Q3 below T6), clear of the
+                // board's top 4 mm: a lone 19 mm Ø2 pin snaps off
+                translate([h[0] ? 0 : -4, -0.8, 4]) cube([4, 1.6, top - 4.2]);
+            }
+        // slotted blocks capturing the panel's top edge; back wall 2 mm (0.7 sliced to 1 line), x = 42 keeps clear of F1
+        for (x = [-18, 16, 42]) difference() {
+            translate([x - 3, panel_y - 1.1, zf + panel[2] - 1.5]) cube([6, panel[1] + 3.2, top - zf - panel[2] + 1.5]);
             translate([x - 4, panel_y - 0.1, zf + panel[2] - 2]) cube([8, panel[1] + 0.2, 2]);
         }
     }
