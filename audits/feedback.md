@@ -5,6 +5,7 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-09 | The 0.25 mm strip between the J1 and FAN 1 windows cannot print (0.4 mm minimum line) | Any front-wall strip under 1 mm between two windows is cut over their common height (J1 / FAN 1, FAN 2 / LIGHT) | 63f80d9 |
 | 2026-12-09 | J1 is the TE 282837-2 (drawing, 10.16 × 8.2 × 10 mm); no hole in the lid for its screws | J1 window from the drawing; screws face the front (outside), so no lid hole; pins need Ø1.1 holes | 24c7b74 |
 | 2026-12-09 | Sliced, the lid hold-down pins, the panel groove and the lid lip were only two lines wide: fragile | Lid lip 1.2 → 2 mm, lid-block back wall 0.7 → 2 mm, base back rail 1.5 → 2.5 mm, a 1.6 × 4 mm fin on each lid pin; third lid block moved off F1 (x 50 → 42). Rule kept: a printed wall that holds something is ≥ 2 mm (≥ 4 lines) | 68bce1a |
 | 2026-12-08 | Molex 47053-1000 ordered for J2, J3; its drawing and size | Part number, size, pin-line offset, peg cut off, orientation | 106b0fe, ce26a0f, 3de34a0, f41ea88 |
