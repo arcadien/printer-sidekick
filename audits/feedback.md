@@ -5,6 +5,7 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-09 | J1 turned 90° on the panel, pins stacked, side wire entry toward the right short side; PSU wires come in flat, held by a cable tie | J1 + on panel C3, − on C1; PB1 A4 – A3 – C3; W1 panel end C1, W13 I1; J1 window through the front-right corner, cable-tie guide on the right wall, lid label `12V IN +TOP`; outside 88.8 mm | b00ecd2, 02b89a8, 1908754, a69170d |
 | 2026-12-09 | The 0.25 mm strip between the J1 and FAN 1 windows cannot print (0.4 mm minimum line) | Any front-wall strip under 1 mm between two windows is cut over their common height (J1 / FAN 1, FAN 2 / LIGHT) | 63f80d9 |
 | 2026-12-09 | J1 is the TE 282837-2 (drawing, 10.16 × 8.2 × 10 mm); no hole in the lid for its screws | J1 window from the drawing; screws face the front (outside), so no lid hole; pins need Ø1.1 holes | 24c7b74 |
 | 2026-12-09 | Sliced, the lid hold-down pins, the panel groove and the lid lip were only two lines wide: fragile | Lid lip 1.2 → 2 mm, lid-block back wall 0.7 → 2 mm, base back rail 1.5 → 2.5 mm, a 1.6 × 4 mm fin on each lid pin; third lid block moved off F1 (x 50 → 42). Rule kept: a printed wall that holds something is ≥ 2 mm (≥ 4 lines) | 68bce1a |
