@@ -68,17 +68,17 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 
 | # | Net | Main board | Panel | Colour | Section | Cut length | Marking |
 |---|---|---|---|---|---|---|---|
-| W1 | GND_IN | C4 | C1 | black | 0.5 mm² | 159 mm | W1 flag, both ends |
-| W2 | L1- | N4 | P2 | brown | 0.5 mm² | 149 mm | W2 flag, both ends |
-| W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 144 mm | W3 flag, both ends |
+| W1 | GND_IN | C4 | C1 | black | 0.5 mm² | 158 mm | W1 flag, both ends |
+| W2 | L1- | N4 | P2 | brown | 0.5 mm² | 148 mm | W2 flag, both ends |
+| W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 143 mm | W3 flag, both ends |
 | W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 136 mm | W4 flag, both ends |
 | W5 | TACH1 | L6 | G2 | yellow | 0.14–0.25 mm² | 136 mm | W5 flag, both ends |
-| W6 | FAN2- | S4 | J2 | brown | 0.5 mm² | 149 mm | W6 flag, both ends |
+| W6 | FAN2- | S4 | J2 | brown | 0.5 mm² | 148 mm | W6 flag, both ends |
 | W7 | D11 | S6 | N3 | brown | 0.14–0.25 mm² | 164 mm | W7 flag, both ends |
-| W8 | TACH2 | P6 | L2 | yellow | 0.14–0.25 mm² | 149 mm | W8 flag, both ends |
-| W9 | 5V | I14 | T5 | red, band white | 0.14–0.25 mm² | 180 mm | colour |
+| W8 | TACH2 | P6 | L2 | yellow | 0.14–0.25 mm² | 148 mm | W8 flag, both ends |
+| W9 | 5V | I14 | T5 | red, band white | 0.14–0.25 mm² | 179 mm | colour |
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 197 mm | W10 flag, both ends |
 | W11 | A2 | O14 | W6 | brown | 0.14–0.25 mm² | 207 mm | W11 flag, both ends |
-| W12 | A1 | P14 | Z6 | brown | 0.14–0.25 mm² | 218 mm | W12 flag, both ends |
-| W13 | GND | N1 | I1 | black | 0.14–0.25 mm² | 122 mm | W13 flag, both ends |
-| W14 | 12V | B7 | D5 | red | 0.14–0.25 mm² | 177 mm | colour |
+| W12 | A1 | P14 | Z6 | brown | 0.14–0.25 mm² | 217 mm | W12 flag, both ends |
+| W13 | GND | N1 | I1 | black | 0.14–0.25 mm² | 121 mm | W13 flag, both ends |
+| W14 | 12V | B7 | D5 | red | 0.14–0.25 mm² | 176 mm | colour |

@@ -4,7 +4,7 @@
 <text x="60.0" y="48.0" font-size="12" text-anchor="start" fill="#222" >Top: the open box seen from above (lid off), front wall at the bottom. Bottom: the panel seen from the front, through the wall (same x). 8 px = 1 mm.</text>
 <text x="60.0" y="64.0" font-size="12" text-anchor="start" fill="#222" >Wires dashed where they run under the main board (copper side, in the 4 mm standoff gap), solid across the gap to the panel, flat on the floor, up the panel's inner face.</text>
 <rect x="76.0" y="96.0" width="680.0" height="478.6" fill="#d8dbe0" stroke="#555" />
-<rect x="92.0" y="112.0" width="648.0" height="446.6" fill="#f6f6f2" stroke="#555" />
+<rect x="92.0" y="112.0" width="648.0" height="440.2" fill="#f6f6f2" stroke="#555" />
 <rect x="756.0" y="446.6" width="30.4" height="64.0" fill="#d8dbe0" stroke="#555" />
 <rect x="756.0" y="462.6" width="14.4" height="32.0" fill="#fff" stroke="#555" />
 <text x="792.0" y="482.6" font-size="10" text-anchor="start" fill="#555" >cable-tie guide</text>
@@ -26,141 +26,141 @@
 <rect x="240.3" y="98.4" width="35.2" height="35.2" fill="#c8ccd2" stroke="#555" />
 <rect x="718.4" y="418.6" width="35.2" height="35.2" fill="#c8ccd2" stroke="#555" />
 <rect x="718.4" y="98.4" width="35.2" height="35.2" fill="#c8ccd2" stroke="#555" />
-<rect x="96.0" y="536.2" width="640.0" height="12.8" fill="#f4ecd8" stroke="#999" />
-<text x="72.0" y="546.6" font-size="9" text-anchor="end" fill="#555" >panel</text>
-<rect x="680.0" y="381.8" width="24.0" height="154.4" fill="orange" stroke="#a60" fill-opacity="0.5"/>
+<rect x="96.0" y="529.8" width="640.0" height="12.8" fill="#f4ecd8" stroke="#999" />
+<text x="72.0" y="540.2" font-size="9" text-anchor="end" fill="#555" >panel</text>
+<rect x="680.0" y="375.4" width="24.0" height="154.4" fill="orange" stroke="#a60" fill-opacity="0.5"/>
 <text x="692.0" y="377.8" font-size="10" text-anchor="middle" fill="#a60" font-weight="bold">F1</text>
-<rect x="625.0" y="549.0" width="65.6" height="80.0" fill="#fff" stroke="#333" />
-<text x="657.8" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J1</text>
-<text x="657.8" y="581.0" font-size="8" text-anchor="middle" fill="#555" >12 V IN</text>
+<rect x="625.0" y="542.6" width="65.6" height="80.0" fill="#fff" stroke="#333" />
+<text x="657.8" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J1</text>
+<text x="657.8" y="574.6" font-size="8" text-anchor="middle" fill="#555" >12 V IN</text>
 <path d="M688.6,592.2 L761.2,592.2 L761.2,478.6 L761.2,88.0" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
 <path d="M688.6,592.2 L761.2,592.2 L761.2,478.6 L761.2,88.0" fill="none" stroke="#d22" stroke-width="3" stroke-linejoin="round"/>
 <path d="M692.6,592.2 L765.2,592.2 L765.2,478.6 L765.2,88.0" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
 <path d="M692.6,592.2 L765.2,592.2 L765.2,478.6 L765.2,88.0" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <text x="792.0" y="128.0" font-size="10" text-anchor="start" fill="#222" >PSU cable, red / black 0.5 mm²</text>
 <text x="792.0" y="141.0" font-size="10" text-anchor="start" fill="#222" >→ printer PSU</text>
-<rect x="539.4" y="549.0" width="81.6" height="60.0" fill="#fff" stroke="#333" />
-<text x="580.2" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J2</text>
-<text x="580.2" y="581.0" font-size="8" text-anchor="middle" fill="#555" >FAN 1</text>
-<path d="M580.2,609.0 L580.2,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
-<path d="M580.2,609.0 L580.2,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
+<rect x="539.4" y="542.6" width="81.6" height="60.0" fill="#fff" stroke="#333" />
+<text x="580.2" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J2</text>
+<text x="580.2" y="574.6" font-size="8" text-anchor="middle" fill="#555" >FAN 1</text>
+<path d="M580.2,602.6 L580.2,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M580.2,602.6 L580.2,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
 <text x="580.2" y="828.6" font-size="10" text-anchor="middle" fill="#222" >fan 1</text>
-<rect x="437.8" y="549.0" width="81.6" height="60.0" fill="#fff" stroke="#333" />
-<text x="478.6" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J3</text>
-<text x="478.6" y="581.0" font-size="8" text-anchor="middle" fill="#555" >FAN 2</text>
-<path d="M478.6,609.0 L478.6,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
-<path d="M478.6,609.0 L478.6,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
+<rect x="437.8" y="542.6" width="81.6" height="60.0" fill="#fff" stroke="#333" />
+<text x="478.6" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J3</text>
+<text x="478.6" y="574.6" font-size="8" text-anchor="middle" fill="#555" >FAN 2</text>
+<path d="M478.6,602.6 L478.6,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M478.6,602.6 L478.6,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
 <text x="478.6" y="828.6" font-size="10" text-anchor="middle" fill="#222" >fan 2</text>
-<rect x="367.8" y="549.0" width="59.2" height="56.0" fill="#fff" stroke="#333" />
-<text x="397.4" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J4</text>
-<text x="397.4" y="581.0" font-size="8" text-anchor="middle" fill="#555" >LIGHT</text>
-<path d="M395.4,605.0 L395.4,814.6" fill="none" stroke="#333" stroke-width="4.1" stroke-linejoin="round"/>
-<path d="M395.4,605.0 L395.4,814.6" fill="none" stroke="#d22" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M399.4,605.0 L399.4,814.6" fill="none" stroke="#333" stroke-width="4.1" stroke-linejoin="round"/>
-<path d="M399.4,605.0 L399.4,814.6" fill="none" stroke="#8b4513" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="367.8" y="542.6" width="59.2" height="56.0" fill="#fff" stroke="#333" />
+<text x="397.4" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J4</text>
+<text x="397.4" y="574.6" font-size="8" text-anchor="middle" fill="#555" >LIGHT</text>
+<path d="M395.4,598.6 L395.4,814.6" fill="none" stroke="#333" stroke-width="4.1" stroke-linejoin="round"/>
+<path d="M395.4,598.6 L395.4,814.6" fill="none" stroke="#d22" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M399.4,598.6 L399.4,814.6" fill="none" stroke="#333" stroke-width="4.1" stroke-linejoin="round"/>
+<path d="M399.4,598.6 L399.4,814.6" fill="none" stroke="#8b4513" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="397.4" y="828.6" font-size="10" text-anchor="middle" fill="#222" >LED bar</text>
-<rect x="306.8" y="549.0" width="59.2" height="56.0" fill="#fff" stroke="#333" />
-<text x="336.4" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J5</text>
-<text x="336.4" y="581.0" font-size="8" text-anchor="middle" fill="#555" >TEMP 1</text>
-<path d="M336.4,605.0 L336.4,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
-<path d="M336.4,605.0 L336.4,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
+<rect x="306.8" y="542.6" width="59.2" height="56.0" fill="#fff" stroke="#333" />
+<text x="336.4" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J5</text>
+<text x="336.4" y="574.6" font-size="8" text-anchor="middle" fill="#555" >TEMP 1</text>
+<path d="M336.4,598.6 L336.4,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M336.4,598.6 L336.4,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
 <text x="336.4" y="828.6" font-size="10" text-anchor="middle" fill="#222" >NTC 1</text>
-<rect x="245.8" y="549.0" width="59.2" height="56.0" fill="#fff" stroke="#333" />
-<text x="275.4" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J6</text>
-<text x="275.4" y="581.0" font-size="8" text-anchor="middle" fill="#555" >TEMP 2</text>
-<path d="M275.4,605.0 L275.4,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
-<path d="M275.4,605.0 L275.4,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
+<rect x="245.8" y="542.6" width="59.2" height="56.0" fill="#fff" stroke="#333" />
+<text x="275.4" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J6</text>
+<text x="275.4" y="574.6" font-size="8" text-anchor="middle" fill="#555" >TEMP 2</text>
+<path d="M275.4,598.6 L275.4,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M275.4,598.6 L275.4,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
 <text x="275.4" y="828.6" font-size="10" text-anchor="middle" fill="#222" >NTC 2</text>
-<rect x="184.9" y="549.0" width="59.2" height="56.0" fill="#fff" stroke="#333" />
-<text x="214.5" y="567.0" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J7</text>
-<text x="214.5" y="581.0" font-size="8" text-anchor="middle" fill="#555" >TEMP 3</text>
-<path d="M214.5,605.0 L214.5,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
-<path d="M214.5,605.0 L214.5,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
+<rect x="184.9" y="542.6" width="59.2" height="56.0" fill="#fff" stroke="#333" />
+<text x="214.5" y="560.6" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">J7</text>
+<text x="214.5" y="574.6" font-size="8" text-anchor="middle" fill="#555" >TEMP 3</text>
+<path d="M214.5,598.6 L214.5,814.6" fill="none" stroke="#333" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M214.5,598.6 L214.5,814.6" fill="none" stroke="#aaa" stroke-width="5" stroke-linejoin="round"/>
 <text x="214.5" y="828.6" font-size="10" text-anchor="middle" fill="#222" >NTC 3</text>
 <path d="M346.6,347.2 L356.7,347.2 L356.7,436.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M346.6,347.2 L356.7,347.2 L356.7,436.2" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M356.7,436.2 L356.7,491.8 L641.2,491.8 L641.2,536.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
-<path d="M356.7,436.2 L356.7,491.8 L641.2,491.8 L641.2,536.2" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<path d="M356.7,436.2 L356.7,488.8 L641.2,488.8 L641.2,529.8" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M356.7,436.2 L356.7,488.8 L641.2,488.8 L641.2,529.8" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="346.6" cy="347.2" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="346.6" y="341.2" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W1</text>
 <path d="M570.1,347.2 L559.9,347.2 L559.9,436.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M570.1,347.2 L559.9,347.2 L559.9,436.2" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M559.9,436.2 L559.9,480.7 L377.0,480.7 L377.0,536.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
-<path d="M559.9,436.2 L559.9,480.7 L377.0,480.7 L377.0,536.2" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
+<path d="M559.9,436.2 L559.9,478.7 L377.0,478.7 L377.0,529.8" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M559.9,436.2 L559.9,478.7 L377.0,478.7 L377.0,529.8" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="570.1" cy="347.2" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="570.1" y="341.2" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W2</text>
 <path d="M468.5,347.2 L458.3,347.2 L458.3,436.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M468.5,347.2 L458.3,347.2 L458.3,436.2" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M458.3,436.2 L458.3,469.6 L600.6,469.6 L600.6,536.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
-<path d="M458.3,436.2 L458.3,469.6 L600.6,469.6 L600.6,536.2" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
+<path d="M458.3,436.2 L458.3,468.7 L600.6,468.7 L600.6,529.8" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M458.3,436.2 L458.3,468.7 L600.6,468.7 L600.6,529.8" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="468.5" cy="347.2" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="468.5" y="341.2" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W3</text>
 <path d="M509.1,306.6 L499.0,306.6 L499.0,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M509.1,306.6 L499.0,306.6 L499.0,436.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M499.0,436.2 L499.0,519.5 L519.3,519.5 L519.3,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M499.0,436.2 L499.0,519.5 L519.3,519.5 L519.3,536.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
+<path d="M499.0,436.2 L499.0,514.1 L519.3,514.1 L519.3,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M499.0,436.2 L499.0,514.1 L519.3,514.1 L519.3,529.8" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="509.1" cy="306.6" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="509.1" y="300.6" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W4</text>
 <path d="M529.4,306.6 L519.3,306.6 L519.3,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M529.4,306.6 L519.3,306.6 L519.3,436.2" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M519.3,436.2 L519.3,513.9 L559.9,513.9 L559.9,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M519.3,436.2 L519.3,513.9 L559.9,513.9 L559.9,536.2" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round"/>
+<path d="M519.3,436.2 L519.3,509.0 L559.9,509.0 L559.9,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M519.3,436.2 L519.3,509.0 L559.9,509.0 L559.9,529.8" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="529.4" cy="306.6" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="529.4" y="300.6" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W5</text>
 <path d="M671.7,347.2 L681.8,347.2 L681.8,436.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M671.7,347.2 L681.8,347.2 L681.8,436.2" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M681.8,436.2 L681.8,525.0 L499.0,525.0 L499.0,536.2" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
-<path d="M681.8,436.2 L681.8,525.0 L499.0,525.0 L499.0,536.2" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
+<path d="M681.8,436.2 L681.8,519.1 L499.0,519.1 L499.0,529.8" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M681.8,436.2 L681.8,519.1 L499.0,519.1 L499.0,529.8" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="671.7" cy="347.2" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="671.7" y="341.2" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W6</text>
 <path d="M671.7,306.6 L661.5,306.6 L661.5,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M671.7,306.6 L661.5,306.6 L661.5,436.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M661.5,436.2 L661.5,497.3 L417.7,497.3 L417.7,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M661.5,436.2 L661.5,497.3 L417.7,497.3 L417.7,536.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
+<path d="M661.5,436.2 L661.5,493.9 L417.7,493.9 L417.7,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M661.5,436.2 L661.5,493.9 L417.7,493.9 L417.7,529.8" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="671.7" cy="306.6" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="671.7" y="300.6" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W7</text>
 <path d="M610.7,306.6 L603.0,306.6 L603.0,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M610.7,306.6 L603.0,306.6 L603.0,436.2" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M603.0,436.2 L603.0,502.9 L458.3,502.9 L458.3,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M603.0,436.2 L603.0,502.9 L458.3,502.9 L458.3,536.2" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round"/>
+<path d="M603.0,436.2 L603.0,498.9 L458.3,498.9 L458.3,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M603.0,436.2 L603.0,498.9 L458.3,498.9 L458.3,529.8" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="610.7" cy="306.6" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="610.7" y="300.6" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W8</text>
 <path d="M468.5,144.0 L478.6,144.0 L478.6,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M468.5,144.0 L478.6,144.0 L478.6,436.2" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M468.5,144.0 L478.6,144.0 L478.6,436.2" fill="none" stroke="#fff" stroke-width="1.0" stroke-dasharray="3 9"/>
-<path d="M478.6,436.2 L478.6,458.6 L316.1,458.6 L316.1,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M478.6,436.2 L478.6,458.6 L316.1,458.6 L316.1,536.2" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round"/>
-<path d="M478.6,436.2 L478.6,458.6 L316.1,458.6 L316.1,536.2" fill="none" stroke="#fff" stroke-width="1.0" stroke-dasharray="3 9"/>
+<path d="M478.6,436.2 L478.6,458.6 L316.1,458.6 L316.1,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M478.6,436.2 L478.6,458.6 L316.1,458.6 L316.1,529.8" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round"/>
+<path d="M478.6,436.2 L478.6,458.6 L316.1,458.6 L316.1,529.8" fill="none" stroke="#fff" stroke-width="1.0" stroke-dasharray="3 9"/>
 <circle cx="468.5" cy="144.0" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="468.5" y="138.0" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W9</text>
 <path d="M570.1,144.0 L580.2,144.0 L580.2,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M570.1,144.0 L580.2,144.0 L580.2,436.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M580.2,436.2 L580.2,475.2 L295.8,475.2 L295.8,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M580.2,436.2 L580.2,475.2 L295.8,475.2 L295.8,536.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
+<path d="M580.2,436.2 L580.2,473.7 L295.8,473.7 L295.8,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M580.2,436.2 L580.2,473.7 L295.8,473.7 L295.8,529.8" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="570.1" cy="144.0" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="570.1" y="138.0" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W10</text>
 <path d="M590.4,144.0 L600.6,144.0 L600.6,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M590.4,144.0 L600.6,144.0 L600.6,436.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M600.6,436.2 L600.6,464.1 L234.8,464.1 L234.8,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M600.6,436.2 L600.6,464.1 L234.8,464.1 L234.8,536.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600.6,436.2 L600.6,463.6 L234.8,463.6 L234.8,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M600.6,436.2 L600.6,463.6 L234.8,463.6 L234.8,529.8" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="590.4" cy="144.0" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="590.4" y="138.0" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W11</text>
 <path d="M610.7,144.0 L620.9,144.0 L620.9,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M610.7,144.0 L620.9,144.0 L620.9,436.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M620.9,436.2 L620.9,486.3 L173.8,486.3 L173.8,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M620.9,436.2 L620.9,486.3 L173.8,486.3 L173.8,536.2" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
+<path d="M620.9,436.2 L620.9,483.8 L173.8,483.8 L173.8,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M620.9,436.2 L620.9,483.8 L173.8,483.8 L173.8,529.8" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="610.7" cy="144.0" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="610.7" y="138.0" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W12</text>
 <path d="M570.1,408.2 L582.6,408.2 L582.6,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M570.1,408.2 L582.6,408.2 L582.6,436.2" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M582.6,436.2 L582.6,508.4 L539.6,508.4 L539.6,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M582.6,436.2 L582.6,508.4 L539.6,508.4 L539.6,536.2" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<path d="M582.6,436.2 L582.6,504.0 L539.6,504.0 L539.6,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M582.6,436.2 L582.6,504.0 L539.6,504.0 L539.6,529.8" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="570.1" cy="408.2" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="570.1" y="402.2" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W13</text>
 <path d="M326.2,286.2 L336.4,286.2 L336.4,436.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <path d="M326.2,286.2 L336.4,286.2 L336.4,436.2" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
-<path d="M336.4,436.2 L336.4,530.6 L620.9,530.6 L620.9,536.2" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M336.4,436.2 L336.4,530.6 L620.9,530.6 L620.9,536.2" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round"/>
+<path d="M336.4,436.2 L336.4,524.2 L620.9,524.2 L620.9,529.8" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M336.4,436.2 L336.4,524.2 L620.9,524.2 L620.9,529.8" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="326.2" cy="286.2" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>
 <text x="326.2" y="280.2" font-size="9" text-anchor="middle" fill="#808" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">W14</text>
 <text x="60.0" y="906.6" font-size="12" text-anchor="start" fill="#222" >Panel seen from the front, through the wall: where each wire lands on the inner face (it comes along the floor and rises on the inner face, in the gap beside its hole)</text>
@@ -443,13 +443,13 @@
 <text x="952.0" y="90.0" font-size="12" text-anchor="start" fill="#222" font-weight="bold">Wires between the boards (soldered both ends)</text>
 <path d="M952.0,108.0 L974.0,108.0" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
 <path d="M952.0,108.0 L974.0,108.0" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<text x="982.0" y="112.0" font-size="10.5" text-anchor="start" fill="#222" >W1  GND_IN: main C4 → panel C1, 0.5 mm², cut 159 mm</text>
+<text x="982.0" y="112.0" font-size="10.5" text-anchor="start" fill="#222" >W1  GND_IN: main C4 → panel C1, 0.5 mm², cut 158 mm</text>
 <path d="M952.0,127.0 L974.0,127.0" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
 <path d="M952.0,127.0 L974.0,127.0" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
-<text x="982.0" y="131.0" font-size="10.5" text-anchor="start" fill="#222" >W2  L1-: main N4 → panel P2, 0.5 mm², cut 149 mm</text>
+<text x="982.0" y="131.0" font-size="10.5" text-anchor="start" fill="#222" >W2  L1-: main N4 → panel P2, 0.5 mm², cut 148 mm</text>
 <path d="M952.0,146.0 L974.0,146.0" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
 <path d="M952.0,146.0 L974.0,146.0" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
-<text x="982.0" y="150.0" font-size="10.5" text-anchor="start" fill="#222" >W3  FAN1-: main I4 → panel E2, 0.5 mm², cut 144 mm</text>
+<text x="982.0" y="150.0" font-size="10.5" text-anchor="start" fill="#222" >W3  FAN1-: main I4 → panel E2, 0.5 mm², cut 143 mm</text>
 <path d="M952.0,165.0 L974.0,165.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,165.0 L974.0,165.0" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <text x="982.0" y="169.0" font-size="10.5" text-anchor="start" fill="#222" >W4  D3: main K6 → panel I3, 0.14–0.25 mm², cut 136 mm</text>
@@ -458,17 +458,17 @@
 <text x="982.0" y="188.0" font-size="10.5" text-anchor="start" fill="#222" >W5  TACH1: main L6 → panel G2, 0.14–0.25 mm², cut 136 mm</text>
 <path d="M952.0,203.0 L974.0,203.0" fill="none" stroke="#333" stroke-width="4.6" stroke-linejoin="round"/>
 <path d="M952.0,203.0 L974.0,203.0" fill="none" stroke="#8b4513" stroke-width="3" stroke-linejoin="round"/>
-<text x="982.0" y="207.0" font-size="10.5" text-anchor="start" fill="#222" >W6  FAN2-: main S4 → panel J2, 0.5 mm², cut 149 mm</text>
+<text x="982.0" y="207.0" font-size="10.5" text-anchor="start" fill="#222" >W6  FAN2-: main S4 → panel J2, 0.5 mm², cut 148 mm</text>
 <path d="M952.0,222.0 L974.0,222.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,222.0 L974.0,222.0" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <text x="982.0" y="226.0" font-size="10.5" text-anchor="start" fill="#222" >W7  D11: main S6 → panel N3, 0.14–0.25 mm², cut 164 mm</text>
 <path d="M952.0,241.0 L974.0,241.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,241.0 L974.0,241.0" fill="none" stroke="#e6c000" stroke-width="2" stroke-linejoin="round"/>
-<text x="982.0" y="245.0" font-size="10.5" text-anchor="start" fill="#222" >W8  TACH2: main P6 → panel L2, 0.14–0.25 mm², cut 149 mm</text>
+<text x="982.0" y="245.0" font-size="10.5" text-anchor="start" fill="#222" >W8  TACH2: main P6 → panel L2, 0.14–0.25 mm², cut 148 mm</text>
 <path d="M952.0,260.0 L974.0,260.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,260.0 L974.0,260.0" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round"/>
 <path d="M952.0,260.0 L974.0,260.0" fill="none" stroke="#fff" stroke-width="1.0" stroke-dasharray="3 9"/>
-<text x="982.0" y="264.0" font-size="10.5" text-anchor="start" fill="#222" >W9  5V: main I14 → panel T5, 0.14–0.25 mm², cut 180 mm</text>
+<text x="982.0" y="264.0" font-size="10.5" text-anchor="start" fill="#222" >W9  5V: main I14 → panel T5, 0.14–0.25 mm², cut 179 mm</text>
 <path d="M952.0,279.0 L974.0,279.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,279.0 L974.0,279.0" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
 <text x="982.0" y="283.0" font-size="10.5" text-anchor="start" fill="#222" >W10  A3: main N14 → panel T6, 0.14–0.25 mm², cut 197 mm</text>
@@ -477,13 +477,13 @@
 <text x="982.0" y="302.0" font-size="10.5" text-anchor="start" fill="#222" >W11  A2: main O14 → panel W6, 0.14–0.25 mm², cut 207 mm</text>
 <path d="M952.0,317.0 L974.0,317.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,317.0 L974.0,317.0" fill="none" stroke="#8b4513" stroke-width="2" stroke-linejoin="round"/>
-<text x="982.0" y="321.0" font-size="10.5" text-anchor="start" fill="#222" >W12  A1: main P14 → panel Z6, 0.14–0.25 mm², cut 218 mm</text>
+<text x="982.0" y="321.0" font-size="10.5" text-anchor="start" fill="#222" >W12  A1: main P14 → panel Z6, 0.14–0.25 mm², cut 217 mm</text>
 <path d="M952.0,336.0 L974.0,336.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,336.0 L974.0,336.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
-<text x="982.0" y="340.0" font-size="10.5" text-anchor="start" fill="#222" >W13  GND: main N1 → panel I1, 0.14–0.25 mm², cut 122 mm</text>
+<text x="982.0" y="340.0" font-size="10.5" text-anchor="start" fill="#222" >W13  GND: main N1 → panel I1, 0.14–0.25 mm², cut 121 mm</text>
 <path d="M952.0,355.0 L974.0,355.0" fill="none" stroke="#333" stroke-width="3.6" stroke-linejoin="round"/>
 <path d="M952.0,355.0 L974.0,355.0" fill="none" stroke="#d22" stroke-width="2" stroke-linejoin="round"/>
-<text x="982.0" y="359.0" font-size="10.5" text-anchor="start" fill="#222" >W14  12V: main B7 → panel D5, 0.14–0.25 mm², cut 177 mm</text>
+<text x="982.0" y="359.0" font-size="10.5" text-anchor="start" fill="#222" >W14  12V: main B7 → panel D5, 0.14–0.25 mm², cut 176 mm</text>
 <text x="952.0" y="388.0" font-size="10" text-anchor="start" fill="#555" >Thick line: 0.5 mm² (load current), thin: 0.14–0.25 mm².</text>
 <text x="952.0" y="403.0" font-size="10" text-anchor="start" fill="#555" >Main holes: copper side; panel holes: inner face.</text>
 <text x="952.0" y="418.0" font-size="10" text-anchor="start" fill="#555" >Each wire runs in the gap beside its hole (as the</text>

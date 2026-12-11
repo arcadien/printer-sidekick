@@ -17,6 +17,7 @@ main0 = [-6.0, -3.5];                       // board corner (hole A1 at the orig
 main = [6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5, 1.5];   // 59.76 x 40.02 from the margins; 1.5 mm thick (measured)
 
 wall = 2;
+wall_f = 2.8;                               // front wall (lid): 1.2 mm outer skin over a 1.4 mm base lip + 0.2; the panel moved 0.8 inward for it
 floor_t = 2;
 standoff = 4;                               // copper side clearance (trimmed leads, buses, wires leaving)
 above = 19;                                 // MEASURE. IRLZ44N standing: leads ~2 mm + 15.24 mm body and tab
@@ -28,7 +29,7 @@ zb = zf - floor_t;                          // outside bottom
 // printed on the short edge, 6 next to A: 1 = bottom on the floor) at z = pz0 + (n - 1) * P. Printed on both faces, mirrored.
 // Grid measured 2026-12-08: hole A 5.5 mm from its short edge, row 1 3.5 mm from its long edge (taken as the floor edge).
 panel = [80, 1.6, 20];                      // 1.6 mm thick (measured); corner holes Ø2 mm, centres 2 mm from the edges: unused (the lid groove and the floor hold it)
-panel_y = -17.6;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side
+panel_y = -16.8;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
 px0 = 19 * P + 5.5 - panel[0];             // board corner (AB end): hole A (x = 19 P) 5.5 mm from the A edge
 pz0 = zf + 3.5;                             // row 1
@@ -82,7 +83,7 @@ Q = [[2 * P, 3 * P], [8 * P, 3 * P], [13 * P, 3 * P], [18 * P, 3 * P]];
 in0 = [px0 - 0.5, panel_y - panel_gap];
 in1 = [max(main0[0] + main[0], px0 + panel[0]) + 0.5, main0[1] + main[1] + 0.5];
 H = floor_t + standoff + main[2] + above;   // base height
-o0 = in0 - [wall, wall];
+o0 = in0 - [wall, wall_f];
 o1 = in1 + [wall, wall];
 
 // cable-tie guide for the PSU cable leaving J1's corner notch and turning back along the right wall: a vertical tunnel
@@ -143,9 +144,9 @@ module base() {
         for (s = SCREWS) translate([s[0], s[1], zb + H - 12]) cylinder(d = screw_d[0], h = 13, $fn = 16);
         // front wall section: the lid's; the base keeps an inner lip (inner half of the wall, base_lip high)
         box([in0[0], o0[1] - 1], [in1[0], in0[1] + 0.1], zf + base_lip, zb + H + 1);
-        box([in0[0], o0[1] - 1], [in1[0], o0[1] + wall / 2], zf, zb + H + 1);
+        box([in0[0], o0[1] - 1], [in1[0], o0[1] + wall_f / 2], zf, zb + H + 1);
         // rebate in the side walls' front ends (inner half): the lid wall's ends step in, no straight-through seam
-        for (x = [in0[0] - wall / 2, in1[0] - 0.1]) box([x, o0[1] + wall / 2 - 0.2], [x + wall / 2 + 0.1, in0[1] + 0.1], zf + base_lip, zb + H + 1);
+        for (x = [in0[0] - wall / 2, in1[0] - 0.1]) box([x, o0[1] + wall_f / 2 - 0.2], [x + wall / 2 + 0.1, in0[1] + 0.1], zf + base_lip, zb + H + 1);
         windows();
         box([o1[0], tie_y - tie[1] / 2], [o1[0] + tie[0], tie_y + tie[1] / 2], zb - 1, zb + tie[2] + 1);   // tie tunnel
         // USB plug: a notch in the right wall, open to the top, closed by the lid
@@ -220,14 +221,15 @@ module lid_body(lip) {
         // front wall section between the base's side walls (0.2 mm each end), down to the base lip; outer half
         // down to the floor top, over the lip: no see-through seam. Vertical only: prints without supports.
         box([in0[0] + 0.2, o0[1]], [in1[0] - 0.2, in0[1]], zf + base_lip + 0.2, top);
-        box([in0[0] - wall / 2 + 0.2, o0[1] + wall / 2], [in1[0] + wall / 2 - 0.2, in0[1]], zf + base_lip + 0.2, top);   // ends into the side-wall rebates
-        box([in0[0] + 0.2, o0[1]], [in1[0] - 0.2, o0[1] + wall / 2 - 0.2], zf + 0.2, top);
+        box([in0[0] - wall / 2 + 0.2, o0[1] + wall_f / 2], [in1[0] + wall / 2 - 0.2, in0[1]], zf + base_lip + 0.2, top);   // ends into the side-wall rebates
+        box([in0[0] + 0.2, o0[1]], [in1[0] - 0.2, o0[1] + wall_f / 2 - 0.2], zf + 0.2, top);
         // U groove along the wall, open toward the base: the panel's top edge slides in, groove_clr all round
         gz = zf + panel[2] - groove_depth;
         difference() {
             box([px0, in0[1] - 0.1], [px0 + panel[0], g1 + groove_lip], gz, top);
             box([px0 - 1, g0], [px0 + panel[0] + 1, g1], gz - 1, zf + panel[2] + groove_clr);
             box([19 * P - ptc[0] / 2 - 1, g1 - 0.1], [19 * P + ptc[0] / 2 + 1, g1 + groove_lip + 1], gz - 1, top - 2);   // F1 disc
+            for (s = SCREWS) translate([s[0], s[1], gz - 1]) cylinder(r = screw_r + 0.3, h = top - gz, $fn = 32);   // front-right pillar
         }
     }
 }

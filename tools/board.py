@@ -217,7 +217,8 @@ PANEL_BOARD['wires'] = [(p, net) for net, _, p, _, _ in WIRES]
 BOARDS = [BOARD, PANEL_BOARD]
 
 # Box geometry shared with mechanicals/enclosure.scad (origin: hole A1 of the main board, top face; mm)
-PANEL_FACE_Y = -17.6 + 1.6      # panel inner face
+PANEL_Y = -16.8                 # panel outer face (enclosure.scad panel_y)
+PANEL_FACE_Y = PANEL_Y + 1.6    # panel inner face
 PANEL_COL_A_Z = -2.0            # panel column A (its bottom row of holes): enclosure.scad pz0
 WIRE_SLACK = 20                 # mm: stripped ends and a loose route
 PANEL_WIRE_SLACK = 70           # MEASURE. mm: lets the lid (carrying the panel) lie open beside the base, panel connected
@@ -624,11 +625,11 @@ def render(boards, path):
 K = 8                                           # px per mm
 MAIN0, MAIN_SZ = (-6.0, -3.5), (6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5)
 PX0 = 19 * P + 5.5 - 80                         # panel corner (AB end)
-IN0 = (PX0 - 0.5, -17.6 - 1.2)                  # inside of the walls (panel_gap 1.2)
+IN0 = (PX0 - 0.5, PANEL_Y - 1.2)                 # inside of the walls (panel_gap 1.2)
 IN1 = (MAIN0[0] + MAIN_SZ[0] + 0.5, MAIN0[1] + MAIN_SZ[1] + 0.5)
-WALL, ZF = 2, FLOOR_Z                           # wall, floor top
+WALL, WALL_F, ZF = 2, 2.8, FLOOR_Z               # wall, front wall (lid), floor top
 POST = 2.2                                      # main-board corner posts: 4.4 mm square on each board corner
-LANE_Y = (-5.7 - 0.6, -15.8 + 0.5)              # wire lanes: between the front posts and the panel's inner face + 2 mm
+LANE_Y = (-5.7 - 0.6, PANEL_FACE_Y + 0.7)       # wire lanes: between the front posts and the panel's inner face + 2 mm
 # outer-face connectors: ref, first / last position, body out of the face, label, external cable
 CONN_W = {'J2': 10.2, 'J3': 10.2}                # body widths along the panel (enclosure.scad FAN_HDR, XH2)
 
@@ -698,7 +699,7 @@ def vertical_overlaps(routes, tol=0.25):
 def render_wiring(path):
     """Top view of the open box (wires under the main board dashed) over a front view of the panel's inner face."""
     xmin, xmax = IN0[0] - WALL - 2, IN1[0] + WALL + 22
-    ymin, ymax = IN0[1] - WALL - 34, IN1[1] + WALL + 2
+    ymin, ymax = IN0[1] - WALL_F - 34, IN1[1] + WALL + 2
     ox, oy = 60, 80
     X = lambda x: ox + (x - xmin) * K
     Y = lambda y: oy + (ymax - y) * K
@@ -735,7 +736,7 @@ def render_wiring(path):
            txt(ox, 64, 'Wires dashed where they run under the main board (copper side, in the 4 mm standoff gap), '
                'solid across the gap to the panel, flat on the floor, up the panel\'s inner face.', 12, 'start')]
     # walls, tie guide, USB notch
-    o0, o1 = (IN0[0] - WALL, IN0[1] - WALL), (IN1[0] + WALL, IN1[1] + WALL)
+    o0, o1 = (IN0[0] - WALL, IN0[1] - WALL_F), (IN1[0] + WALL, IN1[1] + WALL)
     out.append(rect(*o0, *o1, '#d8dbe0', '#555'))
     out.append(rect(*IN0, *IN1, '#f6f6f2', '#555'))
     tie_y = o0[1] + 12
@@ -757,16 +758,16 @@ def render_wiring(path):
     for cx in (MAIN0[0], MAIN0[0] + MAIN_SZ[0]):
         for cy in (MAIN0[1], MAIN0[1] + MAIN_SZ[1]):
             out.append(rect(cx - POST, cy - POST, cx + POST, cy + POST, '#c8ccd2', '#555'))
-    out.append(rect(PX0, -17.6, PX0 + 80, -16.0, '#f4ecd8', '#999'))
-    out.append(txt(X(o0[0]) - 4, Y(-16.8) + 4, 'panel', 9, 'end', '#555'))
-    out.append(rect(19 * P - 1.5, -16.0, 19 * P + 1.5, -16.0 + 19.3, 'orange', '#a60', 'fill-opacity="0.5"'))
+    out.append(rect(PX0, PANEL_Y, PX0 + 80, PANEL_FACE_Y, '#f4ecd8', '#999'))
+    out.append(txt(X(o0[0]) - 4, Y(PANEL_Y + 0.8) + 4, 'panel', 9, 'end', '#555'))
+    out.append(rect(19 * P - 1.5, PANEL_FACE_Y, 19 * P + 1.5, PANEL_FACE_Y + 19.3, 'orange', '#a60', 'fill-opacity="0.5"'))
     out.append(txt(X(19 * P), Y(3.3) - 4, 'F1', 10, fill='#a60', extra='font-weight="bold"'))
     # outer-face connectors and the external cables
     for ref, a, b, depth, label, ext in CONN_VIEW:
         x0, x1 = conn_x(ref, a, b)
-        out.append(rect(x0, -17.6, x1, -17.6 - depth, '#fff', '#333'))
-        out.append(txt(X((x0 + x1) / 2), Y(-17.6) + 18, ref, 10, extra='font-weight="bold"'))
-        out.append(txt(X((x0 + x1) / 2), Y(-17.6) + 32, label, 8, fill='#555'))
+        out.append(rect(x0, PANEL_Y, x1, PANEL_Y - depth, '#fff', '#333'))
+        out.append(txt(X((x0 + x1) / 2), Y(PANEL_Y) + 18, ref, 10, extra='font-weight="bold"'))
+        out.append(txt(X((x0 + x1) / 2), Y(PANEL_Y) + 32, label, 8, fill='#555'))
         xc = (x0 + x1) / 2
         if ref == 'J1':  # wires enter along +x, round the corner, back along the right wall through the tie guide
             pts = [(X(x1), Y(-23)), (X(o1[0] + 0.9), Y(-23)), (X(o1[0] + 0.9), Y(tie_y)),
@@ -776,10 +777,10 @@ def render_wiring(path):
             out.append(txt(X(o1[0] + 4.5), Y(IN1[1] - 2) + 13, '→ printer PSU', 10, 'start'))
             continue
         if ref == 'J4':  # the light's "-" is switched: brown, never black
-            out += cable([(X(xc) - 2, Y(-17.6 - depth)), (X(xc) - 2, Y(ymin + 4))], 'red', 2.5)
-            out += cable([(X(xc) + 2, Y(-17.6 - depth)), (X(xc) + 2, Y(ymin + 4))], 'brown', 2.5)
+            out += cable([(X(xc) - 2, Y(PANEL_Y - depth)), (X(xc) - 2, Y(ymin + 4))], 'red', 2.5)
+            out += cable([(X(xc) + 2, Y(PANEL_Y - depth)), (X(xc) + 2, Y(ymin + 4))], 'brown', 2.5)
         else:  # fans and thermistors: their own cable, as supplied
-            out += cable([(X(xc), Y(-17.6 - depth)), (X(xc), Y(ymin + 4))], 'grey', 5)
+            out += cable([(X(xc), Y(PANEL_Y - depth)), (X(xc), Y(ymin + 4))], 'grey', 5)
         out.append(txt(X(xc), Y(ymin + 4) + 14, ext, 10))
     # inter-board wires: under the board along -y, across the gap in its lane, along -y to the panel
     routes, _ = wiring_routes()
