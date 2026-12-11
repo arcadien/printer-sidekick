@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-08 — requirement: [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
+Last updated: 2026-12-11 — requirement: [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
 [TECH-PWR-002](../requirements/technical.md#tech-pwr-002), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001))
 
 The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `mechanicals/enclosure.scad`) implement this design;
@@ -126,6 +126,19 @@ straight gate buses, no crossing.
   level ≈ 0.6-0.7 V plus the fan transistor's saturation, below the ATmega's VIL (1.5 V). Replaces the 4.7 kΩ series
   resistor, which only limited the current into the pin's clamp diode.
 
+### Enclosure
+
+`mechanicals/enclosure.scad`, two printed parts, implementing [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001):
+
+- **Base**: floor, main board, back and side walls. Its front edge carries a lip (1-2 mm, MEASURE) that the lid's
+  front wall section overlaps, and its edge holds the panel's bottom edge in Z once the lid is closed.
+- **Lid**: top plus the whole front wall section that covers the panel, with the connector windows and a U groove
+  (vertical lips) holding the panel. Printed outer face down, groove lips vertical, so no supports.
+- **Assembly order**: solder the panel completely on the bench, slide it into the lid's groove, wire it to the main
+  board, close the lid. The main-to-panel W# wires get extra length (60-80 mm, MEASURE) so the lid lies open beside
+  the base with the panel connected.
+- Groove width, lip height and wire slack are set on a test print (MEASURE), not facts.
+
 ## Dependency Injection Map
 
 | Component | Receives | Interface | Requirement |
@@ -147,3 +160,4 @@ No code is written for this device ([PLAT-MCU-001](../requirements/platform.md#p
 | [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) | Fan stage, Light stage, Klipper host | gate pull-downs, shutdown value 0 |
 | [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) | Power input | screw terminal, 3 A (hold) resettable fuse on the board, shared ground |
 | [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) | Power input | reverse-polarity switch in the 12 V return |
+| [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001) | Enclosure | panel soldered on the bench, carried by the lid's front wall section; base edge holds it in Z |
