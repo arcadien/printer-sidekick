@@ -25,7 +25,7 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
   printed letters and numbers). Thickness measured (main 1.5 mm, panel 1.6 mm);
   panel corner holes Ø2 mm, unused. Main board corner holes Ø2 mm
   (3 mm from the edges at A, 2.7 mm at T), unused. Nothing left to measure on the bare boards.
-- 2026-12-11 (MECH-ENC-001): panel carried by the lid. New `MEASURE` values: `base_lip` 1.5, `floor_ridge` 1.5,
+- 2026-12-11 (MECH-ENC-001): panel carried by the lid. New `MEASURE` values: `base_lip` 1.6, `floor_ridge` 1.5,
   `groove_clr` 0.3, `groove_depth` 2.5 (scad), `PANEL_WIRE_SLACK` 70 mm (`tools/board.py`, every W# +70 mm, 121–217
   mm). Front wall `wall_f` 2.8 mm (panel 0.8 mm inward, F1–Q3 margin now 0.175 mm). Check on the print: row-1 joints clear the floor slot's back ridge; the lid's 1.2 mm outer skin below
   the groove lip.

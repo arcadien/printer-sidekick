@@ -279,7 +279,7 @@ once the lid is closed.
 #### D. Into the box
 
 The lid carries the panel: its front wall (with the connector windows) has a U groove along its inside, open toward
-the base, that takes the panel's top edge; the base keeps a 1.5 mm front lip (`base_lip`, `MEASURE`) that the lid's
+the base, that takes the panel's top edge; the base keeps a 1.6 mm front lip (`base_lip`, `MEASURE`) that the lid's
 wall overlaps outside, and a floor slot (two chamfered ridges) that takes the panel's bottom edge when the lid closes.
 Each wire is 70 mm longer than the closed-box route (`PANEL_WIRE_SLACK`, `MEASURE`) so the lid can lie open beside
 the base while you work.
@@ -383,9 +383,9 @@ down, outer face on the plate, no supports), regenerated with `python3 -I tools/
 - Outside ~88.8 × 59.8 × 28.5 mm (x includes the cable-tie guide).
 - Main board on four corner posts that pocket its corners, copper side 4 mm above the floor (room for the buses and
   the wires leaving under it).
-- Front wall section carrying the panel belongs to the lid: one window per connector in it (plugs go in from outside,
+- Front wall section carrying the panel belongs to the lid: one slot open at its lower edge for the connector row, closed at the bottom by the base lip, so no bridge to print (plugs go in from outside,
   the box stays closed) and a U groove along its inside, open toward the base, holding the panel's top edge
-  (`groove_depth` 2.5 mm, `MEASURE`). The base keeps a front lip (`base_lip` 1.5 mm, `MEASURE`) that the lid's wall overlaps
+  (`groove_depth` 2.5 mm, `MEASURE`). The base keeps a front lip (`base_lip` 1.6 mm, `MEASURE`, cut away under J1) that the lid's wall overlaps
   outside; at each front corner the lid wall's inner half steps into a rebate in the base side wall, so the
   0.2 mm joint has no see-through slit. The base also has a floor U slot of two chamfered ridges (`floor_ridge` 1.5 mm, `MEASURE`) holding the panel's bottom edge;
   groove and slot width = panel 1.6 mm + `groove_clr` 0.3 mm (`MEASURE`). The lid prints outer face down, no
