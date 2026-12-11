@@ -1,5 +1,5 @@
 id_format:
-  categories: [FUNC, TECH, PERF, UI, CONF, PLAT]
+  categories: [FUNC, TECH, PERF, UI, CONF, PLAT, MECH]
   levels: ["subsystem"]                 # e.g. LIGHT, FAN, NTC, BOARD, ENCL
   example: "FUNC-LIGHT-001"
 
