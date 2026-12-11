@@ -132,6 +132,17 @@ Wire colours (default convention of the `hardware-rbd-extension` plugin): black 
 5 V, yellow tach, brown PWM, switched "−" (light, fans) and analog. The AKZ692 screw terminals
 ([drawing](../datasheets/Zeichnung_AKZ692_254_V.jpg), 2.54 mm) are not used.
 
+Minimum wire section per use (a thicker wire is fine; the AWG number goes up as the wire gets thinner):
+
+| Wires | Current | Minimum | AWG (stranded) |
+|-------|---------|---------|----------------|
+| PSU cable; W1 (GND_IN, the whole 12 V return) | 2 A | 0.5 mm² | 20 AWG (22 AWG at a push: 0.33 mm², short runs only) |
+| W2 (light "−"), light cable | 1 A | 0.25 mm² | 24 AWG (0.5 mm² / 20 AWG preferred, as listed) |
+| W3, W6 (fan "−"); fan cables are the fans' own | 0.5 A | 0.25 mm² | 24 AWG (0.5 mm² / 20 AWG preferred, as listed) |
+| W4, W5, W7–W14 (signals, 5 V, GND of the NTCs, Q4 gate divider) | < 25 mA | 0.14 mm² | 26 AWG (28 AWG works electrically but breaks easily at the joint) |
+
+Equivalents: 20 AWG = 0.52 mm², 22 AWG = 0.33 mm², 24 AWG = 0.20 mm², 26 AWG = 0.13 mm², 28 AWG = 0.08 mm².
+
 ## Build order
 
 Two stages. **Stage 1, temperatures**: the three NTC inputs J5–J7 working on USB alone, no 12 V (enough for bench
