@@ -38,7 +38,10 @@ groove_depth = 2.5;                         // MEASURE. panel top edge into the 
 groove_lip = 1.2;                           // inner lip thickness (3 lines)
 floor_ridge = 1.5;                          // MEASURE. floor U slot ridges holding the panel's bottom edge front-to-back
 floor_chamfer = 0.6;                        // 45 deg lead-in on the ridge tops, slot side
-base_lip = 1.5;                             // MEASURE. base front lip above the floor, overlapped outside by the lid's front wall
+base_lip = 1.6;                             // MEASURE. base front lip above the floor, overlapped outside by the lid's front wall;
+                                            // closes the lid's window notches, below the connector bodies
+finger_min = 3;                             // narrowest wall finger kept between two window notches
+layer3 = 0.6;                                // 3 layers at 0.2: thinnest printable feature
 // outer-face parts (tools/board.py PANEL): [first position, last position, row of the pins, body along the
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
 // J1 TE 282837-2 screw terminal 5.08 mm (datasheets/fiche-technique-1421684-...): 10.16 x 8.2 x 10.0 mm, pin line
@@ -159,15 +162,18 @@ function w_x0(c) = c_x(c) - c[3] / 2 - 0.5;   // window extents (CONN runs towar
 function w_x1(c) = c == J1 ? o1[0] + 1 : c_x(c) + c[3] / 2 + 0.5;
 function w_z0(c) = c_z(c) - c[4] / 2 - 0.5;
 function w_z1(c) = c_z(c) + c[4] / 2 + 0.5 + c[6];
-// J1's window reaches below the lid wall's bottom edge: it runs down to the floor top (no sliver left under it)
-module window(c) box([w_x0(c), o0[1] - 1], [w_x1(c), in0[1] + 0.1], w_z0(c) < zf + base_lip + 0.2 ? zf : w_z0(c), w_z1(c));
-// one window per outer-face part (cut in the base and the lid): plugs and wires go in from outside, the box stays closed
-module windows() {
-    for (c = CONN) window(c);
-    // a wall strip under 1 mm between two windows cannot print (0.4 mm lines): cut it over their common height
+// Lid: every window is a notch open through the wall's free edge (no bridge over it, no sliver under it); the base
+// lip closes the notch below the connector bodies. Base: windows cut its lip only where a body reaches below the lip
+// top (J1), then down to the floor top.
+function w_z0_cut(c, lid) = lid ? zf - 1 : w_z0(c) < zf + base_lip + 0.2 + layer3 ? zf : w_z0(c);
+module window(c, lid) box([w_x0(c), o0[1] - 1], [w_x1(c), in0[1] + 0.1], w_z0_cut(c, lid), w_z1(c));
+// one window per outer-face part: plugs and wires go in from outside, the box stays closed
+module windows(lid = false) {
+    for (c = CONN) window(c, lid);
+    // a wall finger under finger_min between two windows is floppy (the lid's notches hang free): merge the two windows
     for (i = [0 : len(CONN) - 2]) let(a = CONN[i], b = CONN[i + 1], gap = w_x0(a) - w_x1(b))
-        if (gap > 0 && gap < 1)
-            box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0(a), w_z0(b)), min(w_z1(a), w_z1(b)));
+        if (gap > 0 && gap < finger_min)
+            box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0_cut(a, lid), w_z0_cut(b, lid)), min(w_z1(a), w_z1(b)));
 }
 
 label_depth = 0.6;
@@ -191,7 +197,7 @@ module lid() {
     difference() {
         lid_body(lip);
         labels();
-        windows();
+        windows(lid = true);
         for (s = SCREWS) translate([s[0], s[1], zb + H]) {
             translate([0, 0, -1]) cylinder(d = screw_d[1], h = 4, $fn = 16);
             translate([0, 0, 2 - screw_head - 0.1]) cylinder(d = screw_d[2], h = screw_head + 1, $fn = 32);   // head flush
@@ -229,7 +235,7 @@ module lid_body(lip) {
             box([px0, in0[1] - 0.1], [px0 + panel[0], g1 + groove_lip], gz, top);
             box([px0 - 1, g0], [px0 + panel[0] + 1, g1], gz - 1, zf + panel[2] + groove_clr);
             box([19 * P - ptc[0] / 2 - 1, g1 - 0.1], [19 * P + ptc[0] / 2 + 1, g1 + groove_lip + 1], gz - 1, top - 2);   // F1 disc
-            for (s = SCREWS) translate([s[0], s[1], gz - 1]) cylinder(r = screw_r + 0.3, h = top - gz, $fn = 32);   // front-right pillar
+            for (s = SCREWS) translate([s[0], s[1], gz - 1]) cylinder(r = screw_r + 0.3, h = top - gz + 2, $fn = 32);   // front-right pillar
         }
     }
 }
@@ -255,6 +261,11 @@ ptc_tip_y = panel_y + panel[1] + ptc[2];
 q3_front_y = Q[3][1] - to220[1] / 2;
 echo(ptc_tip_y = ptc_tip_y, q3_front_y = q3_front_y);
 assert(ptc_tip_y < q3_front_y - 1, "F1 tip within 1 mm of Q3: re-check ptc against the received part");
+// thin-feature checks (print: >= 3 layers): lid wall under each window kept or cut to the floor, base lip, front ridge
+body_bottom = [for (c = CONN) c_z(c) - c[4] / 2];   // connector bodies' lowest point (J1: base window cut to the floor)
+echo(base_lip = base_lip, body_bottom_above_floor = [for (z = body_bottom) z - zf], front_ridge_w = g0 - in0[1]);
+assert(base_lip >= layer3 && floor_ridge >= layer3 && g0 - in0[1] >= layer3, "feature under 3 layers");
+assert(min([for (k = [1 : len(CONN) - 1]) body_bottom[k]]) >= zf + base_lip + 0.2, "base lip reaches a connector body");
 echo(outside_mm = [o1[0] - o0[0] + tie[0] + 2, o1[1] - o0[1], H + 2]);   // x includes the tie guide
 
 if (part == "base") translate([0, 0, -zb]) base();
