@@ -31,7 +31,7 @@ its hole, as in the KiCad renders), then across the gap in one lane each, flat o
 corner posts and the panel, up its inner face; the external cables at their windows and the PSU cable round the front-right corner
 through the cable-tie guide. Bottom: the panel seen from the front, where each wire lands on the inner face. Cut lengths
 follow that route, + 20 mm for the ends and slack, + 70 mm (`PANEL_WIRE_SLACK`, `MEASURE`) so the lid, carrying
-the panel, can lie open beside the base with every wire connected (W13 122 mm to W12 218 mm).
+the panel, can lie open beside the base with every wire connected (W13 121 mm to W12 217 mm).
 
 ![Wiring path](../renders/wiring.svg)
 
@@ -386,10 +386,10 @@ down, outer face on the plate, no supports), regenerated with `python3 -I tools/
 - Front wall section carrying the panel belongs to the lid: one window per connector in it (plugs go in from outside,
   the box stays closed) and a U groove along its inside, open toward the base, holding the panel's top edge
   (`groove_depth` 2.5 mm, `MEASURE`). The base keeps a front lip (`base_lip` 1.5 mm, `MEASURE`) that the lid's wall overlaps
-  outside; at each front corner the lid wall's inner half steps 0.8 mm into a rebate in the base side wall, so the
+  outside; at each front corner the lid wall's inner half steps into a rebate in the base side wall, so the
   0.2 mm joint has no see-through slit. The base also has a floor U slot of two chamfered ridges (`floor_ridge` 1.5 mm, `MEASURE`) holding the panel's bottom edge;
   groove and slot width = panel 1.6 mm + `groove_clr` 0.3 mm (`MEASURE`). The lid prints outer face down, no
-  supports. Thin points: the lid's outer skin below the groove is thin (handle the lid by its top, not by that wall);
+  supports. The lid's front wall is 2.8 mm (`wall_f`), its outer skin over the base lip 1.2 mm. Thin point:
   the panel's row-1 joints on the inner face must clear the slot's back ridge. J1's window (9.2 × 11.2 mm over the 8.2 × 10.16 mm body) runs on
   through the box's front-right corner: a notch in the right wall, 3.2 mm along it, z −5.04 to 6.12, so the PSU wires
   come in flat from the right into the terminal's side entry. The terminal screws face the front, outside the box: no

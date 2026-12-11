@@ -26,8 +26,8 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
   panel corner holes Ø2 mm, unused. Main board corner holes Ø2 mm
   (3 mm from the edges at A, 2.7 mm at T), unused. Nothing left to measure on the bare boards.
 - 2026-12-11 (MECH-ENC-001): panel carried by the lid. New `MEASURE` values: `base_lip` 1.5, `floor_ridge` 1.5,
-  `groove_clr` 0.3, `groove_depth` 2.5 (scad), `PANEL_WIRE_SLACK` 70 mm (`tools/board.py`, every W# +70 mm, 122–218
-  mm). Check on the print: row-1 joints clear the floor slot's back ridge; the lid's thin outer skin below
+  `groove_clr` 0.3, `groove_depth` 2.5 (scad), `PANEL_WIRE_SLACK` 70 mm (`tools/board.py`, every W# +70 mm, 121–217
+  mm). Front wall `wall_f` 2.8 mm (panel 0.8 mm inward, F1–Q3 margin now 0.175 mm). Check on the print: row-1 joints clear the floor slot's back ridge; the lid's 1.2 mm outer skin below
   the groove lip.
 - `parts-inventory.md` (Synology): add the IRLZ44N, screw terminals, PTCs once received and measured.
 
@@ -35,7 +35,7 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
 
 - README *Open questions* (fan PWM at ~31 kHz, BS170 marking, fan control source).
 - Light PWM at ~3.9 kHz below 100 %: watch for camera banding.
-- NTC wires W10-W12 are long (197-218 mm, lid-open slack included): the Nano's A row is on the far side from the panel. Accepted so far.
+- NTC wires W10-W12 are long (197-217 mm, lid-open slack included): the Nano's A row is on the far side from the panel. Accepted so far.
 - A broken W14 (Q4 gate) after the bench check would go unnoticed (return current shifts onto the USB ground):
   accepted, bench TECH-PWR-001 catches it at build time.
 
