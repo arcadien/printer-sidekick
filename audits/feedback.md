@@ -5,6 +5,7 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-11 | Give the minimum wire section to use: several AWG in stock | Minimum section and AWG per wire use in the assembly guide | 360063d |
 | 2026-12-11 | Build the temperature sensors first, for the Spit measurements (TP4060 charge heating) | Build order in two stages: stage 1 main board complete, panel NTC section + F1/Q5/Q6 (outer-face trim), J5–J7 in the box, Nano, Klipper, thermistors on USB alone; stage 2 the 12 V side in the box | 3cbae64 |
 | 2026-12-09 | Printed box: fits, both bare boards well held; with the lid pillar in place the panel cannot go in once the JST headers or the screw terminal are soldered | Build order: J1–J7 soldered last, panel in its rails, from inside; connector holes kept open until then | 244957f |
 | 2026-12-09 | Lid screw heads Ø4.5 mm (from memory) | Counterbores Ø5.4 → Ø4.9, still `MEASURE` | 4bdbdff, 4922028 |
