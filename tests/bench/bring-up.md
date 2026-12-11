@@ -13,3 +13,4 @@ Sheets 1-2 run on the bare board, Nano not plugged.
 8. [FUNC-FAN-001 fan outputs](FUNC-FAN-001.md)
 9. [FUNC-FAN-002 fan speed](FUNC-FAN-002.md)
 10. [TECH-PWR-001 12 V power input](TECH-PWR-001.md) (step 5, full load)
+11. [MECH-ENC-001 front panel carried by the lid](MECH-ENC-001.md)
