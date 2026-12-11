@@ -130,7 +130,7 @@ straight gate buses, no crossing.
 
 `mechanicals/enclosure.scad`, two printed parts, implementing [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001):
 
-- **Base**: floor, main board, back and side walls. Its front edge keeps a 1.5 mm lip (`base_lip`) that the lid
+- **Base**: floor, main board, back and side walls. Its front edge keeps a 1.6 mm lip (`base_lip`), which closes the bottom of the lid's connector slot (open notch, no bridge), that the lid
   wall's 1.2 mm outer skin overlaps (front wall `wall_f` 2.8 mm). A floor U slot, two 1.5 mm ridges with a 0.6 mm 45° lead-in (`floor_ridge`),
   holds the panel's bottom edge front-to-back once the lid is closed.
 - **Lid**: top plus the whole front wall section that covers the panel, with the connector windows and a U groove
