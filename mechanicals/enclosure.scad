@@ -1,7 +1,8 @@
 // printer-sidekick enclosure, prototype. Board plan: tools/board.py, hardware/assembly.md.
 // Print file: python3 -I tools/enclosure_3mf.py -> mechanicals/enclosure.3mf (base and lid as two objects).
 // Origin: centre of hole A1 on the main board's top face; x along the columns (A..T), y along the rows (1..14), z up.
-// The panel stands against the front wall (y min), its connectors out through windows.
+// The panel stands against the front wall (y min), its connectors out through windows. That wall section belongs to the
+// lid: the panel, fully soldered, slides into the lid's groove, and the base floor holds its bottom edge when closed.
 // part = "base" | "lid" (each in print orientation) | "print" (both, side by side: preview) | "assembly"
 // | "open" (base, lid off, parts inside: opaque walls) | "open_ghost" (same, see-through walls).
 // The lid is flipped for printing with rotate([180, 0, 0]) (never mirror()).
@@ -22,15 +23,21 @@ above = 19;                                 // MEASURE. IRLZ44N standing: leads 
 zf = -main[2] - standoff;                   // floor top
 zb = zf - floor_t;                          // outside bottom
 
-// Panel: perfboard 80 x 20 mm, 28 x 6 holes, standing on the floor between two rails, outer face toward the
+// Panel: perfboard 80 x 20 mm, 28 x 6 holes, top edge in the lid's groove, bottom edge on the floor, outer face toward the
 // front wall. Position k (letter A..AB, A = 1, printed along the top long edge) at x = (20 - k) * P; row n (1..6,
 // printed on the short edge, 6 next to A: 1 = bottom on the floor) at z = pz0 + (n - 1) * P. Printed on both faces, mirrored.
 // Grid measured 2026-12-08: hole A 5.5 mm from its short edge, row 1 3.5 mm from its long edge (taken as the floor edge).
-panel = [80, 1.6, 20];                      // 1.6 mm thick (measured); corner holes Ø2 mm, centres 2 mm from the edges: unused (rails and lid blocks hold it)
+panel = [80, 1.6, 20];                      // 1.6 mm thick (measured); corner holes Ø2 mm, centres 2 mm from the edges: unused (the lid groove and the floor hold it)
 panel_y = -17.6;                            // outer face; F1 on the inner face reaches ~19 mm toward the main board, over Q3's side
 panel_gap = 1.2;                            // MEASURE. outer face to the wall: solder joints, leads trimmed flush
 px0 = 19 * P + 5.5 - panel[0];             // board corner (AB end): hole A (x = 19 P) 5.5 mm from the A edge
 pz0 = zf + 3.5;                             // row 1
+groove_clr = 0.3;                           // MEASURE. groove width = panel thickness + this; also the gap above the panel top edge
+groove_depth = 2.5;                         // MEASURE. panel top edge into the groove (row 6 joints end ~1 mm under it)
+groove_lip = 1.2;                           // inner lip thickness (3 lines)
+floor_ridge = 1.5;                          // MEASURE. floor U slot ridges holding the panel's bottom edge front-to-back
+floor_chamfer = 0.6;                        // 45 deg lead-in on the ridge tops, slot side
+base_lip = 1.5;                             // MEASURE. base front lip above the floor, overlapped outside by the lid's front wall
 // outer-face parts (tools/board.py PANEL): [first position, last position, row of the pins, body along the
 // panel, body across the pin line, body out of the panel face, room above the body in the window, lid label]
 // J1 TE 282837-2 screw terminal 5.08 mm (datasheets/fiche-technique-1421684-...): 10.16 x 8.2 x 10.0 mm, pin line
@@ -91,6 +98,9 @@ screw_head = 1.0;                           // head height (user, 2026-12-09)
 screw_r = 3;                                // pillar radius
 SCREWS = [[in0[0] + 2, in1[1] - 2], [in1[0] - 1.3, -11]];
 
+g0 = panel_y - groove_clr / 2;              // panel groove / slot faces (lid groove and floor slot)
+g1 = panel_y + panel[1] + groove_clr / 2;
+
 module box(a, b, z0, z1) translate([a[0], a[1], z0]) cube([b[0] - a[0], b[1] - a[1], z1 - z0]);
 
 module base() {
@@ -112,9 +122,17 @@ module base() {
                     }
                 }
             }
-            // panel: front rail fills the gap to the wall, back rail holds the inner face (below row 1)
-            box([px0, in0[1]], [px0 + panel[0], panel_y], zf, zf + 2);
-            box([px0, panel_y + panel[1] + 0.2], [px0 + panel[0], panel_y + panel[1] + 2.7], zf, zf + 2);   // 2.5 mm: >= 5 lines
+            // floor U slot under the panel: two ridges, lead-in chamfer on the slot side, the lid-carried panel drops in.
+            // Front ridge cut under J1 (its body reaches below the ridge top).
+            difference() {
+                translate([px0, 0, 0]) rotate([90, 0, 90]) linear_extrude(panel[0]) {
+                    polygon([[in0[1] - 0.1, zf], [g0, zf], [g0, zf + floor_ridge - floor_chamfer],
+                             [g0 - floor_chamfer, zf + floor_ridge], [in0[1] - 0.1, zf + floor_ridge]]);
+                    polygon([[g1, zf], [g1 + groove_lip, zf], [g1 + groove_lip, zf + floor_ridge],
+                             [g1 + floor_chamfer, zf + floor_ridge], [g1, zf + floor_ridge - floor_chamfer]]);
+                }
+                box([w_x0(J1), in0[1] - 1], [w_x1(J1), g0 + 0.1], zf - 0.1, zf + floor_ridge + 1);
+            }
             // cable-tie guide on the right wall's outer face, standing on the bed
             box([o1[0], tie_y - tie[1] / 2 - 2], [o1[0] + tie[0] + 2, tie_y + tie[1] / 2 + 2], zb, zb + tie[2]);
             for (s = SCREWS) intersection() {
@@ -123,12 +141,12 @@ module base() {
             }
         }
         for (s = SCREWS) translate([s[0], s[1], zb + H - 12]) cylinder(d = screw_d[0], h = 13, $fn = 16);
-        // one window per outer-face part: plugs and wires go in from outside, the box stays closed
-        for (c = CONN) window(c);
-        // a wall strip under 1 mm between two windows cannot print (0.4 mm lines): cut it over their common height
-        for (i = [0 : len(CONN) - 2]) let(a = CONN[i], b = CONN[i + 1], gap = w_x0(a) - w_x1(b))
-            if (gap > 0 && gap < 1)
-                box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0(a), w_z0(b)), min(w_z1(a), w_z1(b)));
+        // front wall section: the lid's; the base keeps an inner lip (inner half of the wall, base_lip high)
+        box([in0[0], o0[1] - 1], [in1[0], in0[1] + 0.1], zf + base_lip, zb + H + 1);
+        box([in0[0], o0[1] - 1], [in1[0], o0[1] + wall / 2], zf, zb + H + 1);
+        // rebate in the side walls' front ends (inner half): the lid wall's ends step in, no straight-through seam
+        for (x = [in0[0] - wall / 2, in1[0] - 0.1]) box([x, o0[1] + wall / 2 - 0.2], [x + wall / 2 + 0.1, in0[1] + 0.1], zf + base_lip, zb + H + 1);
+        windows();
         box([o1[0], tie_y - tie[1] / 2], [o1[0] + tie[0], tie_y + tie[1] / 2], zb - 1, zb + tie[2] + 1);   // tie tunnel
         // USB plug: a notch in the right wall, open to the top, closed by the lid
         translate([in1[0] - 1, nano_c[1] - usb_open[0] / 2, nano_z + usb_axis - usb_open[1] / 2])
@@ -140,8 +158,16 @@ function w_x0(c) = c_x(c) - c[3] / 2 - 0.5;   // window extents (CONN runs towar
 function w_x1(c) = c == J1 ? o1[0] + 1 : c_x(c) + c[3] / 2 + 0.5;
 function w_z0(c) = c_z(c) - c[4] / 2 - 0.5;
 function w_z1(c) = c_z(c) + c[4] / 2 + 0.5 + c[6];
-// J1's body reaches below the front rail's top: its window cuts the rail too, up to the panel face
-module window(c) box([w_x0(c), o0[1] - 1], [w_x1(c), c == J1 ? panel_y : in0[1] + 0.1], w_z0(c), w_z1(c));
+// J1's window reaches below the lid wall's bottom edge: it runs down to the floor top (no sliver left under it)
+module window(c) box([w_x0(c), o0[1] - 1], [w_x1(c), in0[1] + 0.1], w_z0(c) < zf + base_lip + 0.2 ? zf : w_z0(c), w_z1(c));
+// one window per outer-face part (cut in the base and the lid): plugs and wires go in from outside, the box stays closed
+module windows() {
+    for (c = CONN) window(c);
+    // a wall strip under 1 mm between two windows cannot print (0.4 mm lines): cut it over their common height
+    for (i = [0 : len(CONN) - 2]) let(a = CONN[i], b = CONN[i + 1], gap = w_x0(a) - w_x1(b))
+        if (gap > 0 && gap < 1)
+            box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0(a), w_z0(b)), min(w_z1(a), w_z1(b)));
+}
 
 label_depth = 0.6;
 label_h = 3.6;                              // cap height; connectors are 7.6 mm apart at the closest
@@ -164,6 +190,7 @@ module lid() {
     difference() {
         lid_body(lip);
         labels();
+        windows();
         for (s = SCREWS) translate([s[0], s[1], zb + H]) {
             translate([0, 0, -1]) cylinder(d = screw_d[1], h = 4, $fn = 16);
             translate([0, 0, 2 - screw_head - 0.1]) cylinder(d = screw_d[2], h = screw_head + 1, $fn = 32);   // head flush
@@ -190,10 +217,17 @@ module lid_body(lip) {
                 // board's top 4 mm: a lone 19 mm Ø2 pin snaps off
                 translate([h[0] ? 0 : -4, -0.8, 4]) cube([4, 1.6, top - 4.2]);
             }
-        // slotted blocks capturing the panel's top edge; back wall 2 mm (0.7 sliced to 1 line), x = 42 keeps clear of F1
-        for (x = [-18, 16, 42]) difference() {
-            translate([x - 3, panel_y - 1.1, zf + panel[2] - 1.5]) cube([6, panel[1] + 3.2, top - zf - panel[2] + 1.5]);
-            translate([x - 4, panel_y - 0.1, zf + panel[2] - 2]) cube([8, panel[1] + 0.2, 2]);
+        // front wall section between the base's side walls (0.2 mm each end), down to the base lip; outer half
+        // down to the floor top, over the lip: no see-through seam. Vertical only: prints without supports.
+        box([in0[0] + 0.2, o0[1]], [in1[0] - 0.2, in0[1]], zf + base_lip + 0.2, top);
+        box([in0[0] - wall / 2 + 0.2, o0[1] + wall / 2], [in1[0] + wall / 2 - 0.2, in0[1]], zf + base_lip + 0.2, top);   // ends into the side-wall rebates
+        box([in0[0] + 0.2, o0[1]], [in1[0] - 0.2, o0[1] + wall / 2 - 0.2], zf + 0.2, top);
+        // U groove along the wall, open toward the base: the panel's top edge slides in, groove_clr all round
+        gz = zf + panel[2] - groove_depth;
+        difference() {
+            box([px0, in0[1] - 0.1], [px0 + panel[0], g1 + groove_lip], gz, top);
+            box([px0 - 1, g0], [px0 + panel[0] + 1, g1], gz - 1, zf + panel[2] + groove_clr);
+            box([19 * P - ptc[0] / 2 - 1, g1 - 0.1], [19 * P + ptc[0] / 2 + 1, g1 + groove_lip + 1], gz - 1, top - 2);   // F1 disc
         }
     }
 }
