@@ -17,7 +17,7 @@ comments of `mechanicals/enclosure.scad`.
 
 ## Project checks
 - Pin map: every net of `board.py` (NTC1–3 → A3–A1, light D5, fan 1 D2 / D3 / D4, fan 2 D10 / D11 / D8) matches the README pin
-  table, `assembly.md` (step 8, Klipper section) and `sidekick.cfg`.
+  table, `assembly.md` (steps 9 and 15, the socket checks; Klipper section) and `sidekick.cfg`.
 - Build steps name only sensors / channels that `sidekick.cfg` configures (a commented-out section is not checkable).
 - Pad-per-hole boards: connections are bare buses (MB# main, PB# panel), insulated links (PL#, panel only)
   and inter-board wires (W#) as in `renders/board_links.md`; no doc mentions strip cuts, header pieces or a

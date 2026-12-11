@@ -39,7 +39,7 @@ under it (columns E–T, rows 8–14).
   Kapton worn through on a part at 12 V or drain potential) only pushes ~0.7 mA into the pin's clamp diode.
 - **Reverse polarity** on J1 powers nothing and shorts nothing, USB plugged in or not: Q4 (IRLZ44N in the 12 V return,
   main board) stays off and its body diode blocks J1 −. Still check the PSU cable's polarity before it meets the board
-  (build step 10).
+  (build step 16).
 - **Fuse**: resettable PTC fuse F1 (16 V, hold 3 A) on the panel's inner face, right after J1 (1 A light + 2 × 0.5 A
   fans, with margin). It trips on a short (~5–6 A) and resets once the 12 V is off and it has cooled; it does not trip
   on a 3–5 A overload (accepted: the wires and MOSFETs are rated above that). Nothing to replace. The PSU cable has
@@ -134,8 +134,16 @@ Wire colours (default convention of the `hardware-rbd-extension` plugin): black 
 
 ## Build order
 
+Two stages. **Stage 1, temperatures**: the three NTC inputs J5–J7 working on USB alone, no 12 V (enough for bench
+temperature measurements). **Stage 2, 12 V side**: fuse path, Q4 on the panel side, fans, light, J1–J4, PSU cable.
+The main board is finished at stage 1: its copper side is out of reach once it sits in the box. The panel goes into
+its rails at stage 1 (with J5–J7 on it, it no longer passes the lid pillar); its stage 2 work is done in the box, on
+its inner face.
+
 Each step ends with its check; do not go on with a failed check. Unpowered checks are continuity / resistance with
 the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
+
+### Stage 1: temperatures
 
 1. **Main board, resistors** (standing, component side). Rows 6–7, body on the row-6 hole, bent lead on row 7: R4
    in holes J7–J6, R2 M7–M6, R17 R7–R6, and the tach diodes CR1 in L7–L6, CR2 in P7–P6, cathode band on row 6 (the fan
@@ -148,7 +156,7 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    holes M4 N4 O4 and Q3 (fan 2) in holes R4 S4 T4, tab (drain) toward the back (row 5); Q2 (fan 1) turned round, tab toward the front (row 3), G D S in
    holes J4 I4 H4. *Check:* gate to source open; drain to source open with the meter + on the drain, a diode drop
    (~0.5 V in diode mode) with + on the source (body diode).
-3. **Nano female headers**, rows 8 and 14, columns F–T, soldered as usual (the Nano itself goes in at step 12).
+3. **Nano female headers**, rows 8 and 14, columns F–T, soldered as usual (the Nano itself goes in at step 10).
    *Check:* no continuity between neighbouring pins.
 4. **Main buses MB1–MB17** on the copper side (paths and lengths in `renders/board_links.md`), soldered on every pad
    they cross, onto the existing joints at the leads and header pins. *Check:* continuity along each bus; continuity
@@ -156,47 +164,73 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
    R1 (R16): the pull-downs, not a short; 47 kΩ from B4 (Q4 gate) to B1 and to B7; no continuity between neighbouring buses.
 5. **Main-board ends of W1–W14**, on the copper side, onto the joints of their pads, cut to the lengths of
    `renders/board_links.md`, colours as in the list; flag the wires marked "flag" there (all brown wires, both yellow and both
-   black) with their W number at both ends. These joints sit under the board once it is in the box: make them now.
+   black) with their W number at both ends. These joints sit under the board once it is in the box: make them now,
+   all fourteen. W9–W13 (5 V, A3–A1, GND) reach the panel at step 7; W1–W8 and W14 stay loose until step 14.
    *Check:* continuity from each wire end to its hole (W1 C4 Q4 drain, W2 N4 Q1 drain, W3 I4 Q2 drain, W4 K6, W5 L6,
    W6 S4 Q3 drain, W7 S6, W8 P6, W9 I14 5V, W10–W12 N14–P14, W13 N1 GND, W14 B7 12V).
-6. **Panel, outer face, prepare only**: J1–J7 are soldered at step 9, panel in its rails (with a lid pillar in place, the
-   panel does not go in with them on). Here, check each one fits its holes, then put it aside. J2–J7 with their pins on row 2 (table above). J1
+6. **Panel, outer face, prepare only**: J1–J7 are soldered with the panel in its rails (with a lid pillar in place,
+   the panel does not go in with them on): J5–J7 at step 8, J1–J4 at step 14. Here, check each one fits its holes,
+   then put it aside. J2–J7 with their pins on row 2 (table above). J1
    turned 90°, + in hole C3, − in hole C1, wire entry toward position A (the box's right short side), screws to the
    front: drill its two holes to 1.1–1.2 mm first (flat pins). J2, J3: cut
    the polarizing peg flush first (it sits 2.16 mm off the pin row, between two holes), lock wall up toward the lid:
    from outside, Molex circuit 1 then lands on the right, on hole E (J2) / J (J3), = pin 1, FANn-. From here on, keep the connector holes open: solder buses and wires on
    the pad beside the hole, not into it.
-7. **Panel, inner face** (standing): F1 (holes A4, A6), Q5 and Q6 (holes I2 I3 I4 and N2 N3 N4 = D G S), then
-   R6–R8, C1–C3, R11–R13 (NTC section above); trim their leads flush on the outer face (≤ 1 mm: only 1.2 mm to the
-   front wall, `panel_gap`, `MEASURE`); J1's body corner covers the edge of hole A4's pad (~0.6 mm in): solder F1's A4
-   lead on the inner face, cut it flush on the outer face, no solder there (J1 must sit flat at step 9). Then **buses PB1–PB22** (inner face), the **fan "−" links PL3–PL4** (brown, insulated: they cross the 12 V
-   buses PB5 / PB6) and the **5 V links PL1–PL2** (red with
-   white bands, insulated: they cross the GND and node buses). Then the **panel ends of W1–W14** on the inner face
-   (panel holes C1, P2, E2, I3, G2, J2, N3, L2, T5, T6, W6, Z6, I1, D5), before the panel stands in its rails. *Check* (connectors not in yet: a connector pin means its hole's pad, table above): each
-   flagged wire's W number matches its panel hole (`renders/board_links.md`); continuity J1 + (hole C3) to F1 (hole
-   A4); F1 under 0.1 Ω from A4 to A6; continuity between panel holes A6, D5, F2, K2, O2 (12V after F1) and to main hole B7; continuity between panel holes
-   I1, R2, U2, X2 (GND) and to main hole N1; J1 − (hole C1) to main hole C4 (Q4 drain): continuity; J1 − to GND (I1):
+7. **Panel, inner face** (standing), out of the box: F1 (holes A4, A6), Q5 and Q6 (holes I2 I3 I4 and N2 N3 N4 = D G
+   S), then R6–R8, C1–C3, R11–R13 (NTC section above). F1, Q5 and Q6 serve stage 2 but go in now: their leads are
+   trimmed on the outer face, which faces the front wall once the panel is in. Trim every lead flush on the outer face
+   (≤ 1 mm: only 1.2 mm to the front wall, `panel_gap`, `MEASURE`); J1's body corner covers the edge of hole A4's pad
+   (~0.6 mm in): solder F1's A4 lead on the inner face, cut it flush on the outer face, no solder there (J1 must sit
+   flat at step 14). Then the NTC section's buses: **PB9** (GND, D1–X1), **PB10–PB18**, and the **5 V links PL1–PL2**
+   (red with white bands, insulated: they cross the GND and node buses). Then the **panel ends of W9–W13** on the
+   inner face (panel holes T5, T6, W6, Z6, I1). *Check* (connectors not in yet: a connector pin means its hole's pad,
+   table above): W10–W13's flagged numbers match their panel holes (`renders/board_links.md`); continuity between
+   panel holes I1, R2, U2, X2 (GND) and to main hole N1; continuity between panel holes T3, W3, Z3, T5 (5 V) and to
+   main hole I14; 5 V to GND open; each thermistor pin 2 (panel holes S2, V2, Y2) reads 47 kΩ to panel hole T3 and
+   10 kΩ to its panel hole T6, W6, Z6; T6, W6, Z6 to main holes N14, O14, P14: continuity.
+8. **Into the box**: the panel in its rails, outer face to the front wall. Then J5–J7 from outside, through their
+   windows into their holes (step 6), soldered from inside on the inner face. *Check:* no continuity between
+   neighbouring J5–J7 pins. Then the main board on its corner posts, wires folded under it, the loose ends of W1–W8
+   and W14 kept apart. *Check:* the boards sit flat, no wire pinched under a corner.
+9. **Before the Nano goes in**, with the meter on the header sockets: 5 V to GND open (no thermistor plugged: the
+   47 kΩ pull-ups end on an open node); each XH thermistor pin 2 reaches its analog socket through 10 kΩ (J5 → A3,
+   J6 → A2, J7 → A1); each XH pin 1 to a GND socket: continuity.
+10. **Nano**: in its headers, USB toward the right wall. Plug the USB into the Pi; no 12 V at this stage. *Check:* `ls
+    /dev/serial/by-id` shows the CH340; 5 V on the panel's 5 V buses (hole T3).
+11. **Flash Klipper** (README, *Klipper config*), then set `serial:` in `klipper/sidekick.cfg`. *Check:* Klipper
+    connects to `aux`. The light and fan sections can stay: their outputs drive nothing yet.
+12. **Thermistors**: plug them into J5–J7, each `[temperature_sensor]` with its thermistor type in the cfg. *Check:*
+    each one reads room temperature in Klipper (a configured thermistor left unplugged reads out of range and Klipper
+    shuts down: comment out an input you do not use). Then the bench sheet
+    [`tests/bench/FUNC-NTC-001.md`](../tests/bench/FUNC-NTC-001.md).
+
+### Stage 2: 12 V side
+
+13. **Unplug**: USB out, thermistors out, Nano out of its headers; lift the main board off its posts on its wires to
+    reach the panel's inner face.
+14. **Panel, 12 V side**, in the box: J1–J4 from outside, through their windows into their holes (step 6), soldered
+    from inside on the inner face; J1 sits flat over F1's cut A4 lead. *Check:* no continuity between neighbouring
+    connector pins. Then **buses PB1–PB8 and PB19–PB22** (inner face, onto the connector joints), the **fan "−"
+    links PL3–PL4** (brown, insulated: they cross the 12 V buses PB5 / PB6), then the **panel ends of W1–W8 and W14**
+    (panel holes C1, P2, E2, I3, G2, J2, N3, L2, D5). *Check:* each flagged wire's W number matches its panel hole
+    (`renders/board_links.md`); continuity J1 + (hole C3) to F1 (hole
+   A4); F1 under 0.1 Ω from A4 to A6; continuity between panel holes A6, D5, F2, K2, O2 (12V after F1) and to main hole B7; J1 − (hole C1) to main hole C4 (Q4 drain): continuity; J1 − to GND (I1):
    ~0.5 V in diode mode with + on GND (Q4 body diode), open with + on J1 −; ~94 kΩ (R20 + R21) from D5 to GND; Q5: open from H2 (J2 pin 4, +) to
    E2 (J2 pin 1), ~0.5 V with + on E2 (body diode), Q6 the same from panel hole M2 to panel hole J2 (J3 pin 1), not a short; J2 pin 1
    (panel hole E2) to Q5 source (panel hole I4) and J3 pin 1 (panel hole J2) to Q6 source (panel hole N4): continuity; I4 and N4 to GND (I1): open with
-   + on I4 / N4, the Q2 / Q3 body diode (~0.5 V) with + on GND; each thermistor pin 2 reads
-   47 kΩ to panel hole T3 and 10 kΩ to its panel hole T6, W6, Z6; continuity J4 pin 2 to main hole N4, J2 pin 1 to
+   + on I4 / N4, the Q2 / Q3 body diode (~0.5 V) with + on GND; continuity J4 pin 2 to main hole N4, J2 pin 1 to
    main hole I4, J3 pin 1 to S4, J2 pin 4 to Q5 drain (panel hole I2), J3 pin 4 to Q6
    drain (N2), main hole K6 to Q5 gate (I3), S6 to Q6 gate (N3), J2 pin 3 to L6, J3 pin 3 to P6.
-8. **Before the Nano goes in**, with the meter on the header sockets:
-   - 12V to 5 V, 5 V to GND: no continuity (with no thermistor plugged the 47 kΩ pull-ups end on an open node);
-     12V to GND: ~94 kΩ (R20 + R21), not a short;
+15. **Before the Nano goes back in**, with the meter on the header sockets:
+   - 12V to 5 V, 5 V to GND: no continuity; 12V to GND: ~94 kΩ (R20 + R21), not a short;
    - no continuity from J1 + to any Nano header socket;
-   - each XH thermistor pin 2 reaches its analog socket through 10 kΩ (J5 → A3, J6 → A2, J7 → A1);
    - D2 socket → 220 Ω → Q2 gate (hole J4), D5 socket → 220 Ω → Q1 gate (hole M4), D10 socket → 220 Ω → Q3 gate
      (hole R4); D3 socket to Q5 gate (panel hole I3) and D11 to Q6 gate (N3): continuity; D3 / D11 to J2 / J3 pin 4: open
      (the BS170 isolates them); D4 → J2 pin 3 and D8 → J3 pin 3: ~0.6 V in diode mode with + on the socket, open
      the other way (CR1, CR2).
-9. **Into the box**: the panel in its rails, outer face to the front wall. Then J1–J7 from outside, through their
-   windows into their holes (step 6), soldered from inside on the inner face; J1 sits flat over F1's cut A4 lead.
-   *Check:* no continuity between neighbouring connector pins. Then the main board on its corner posts, wires folded under it. *Check:* the boards sit flat, no wire
-   pinched under a corner.
-10. **Cables**, printer unplugged from the wall while you work on the PSU terminals (Safety):
+
+   Then the main board back on its corner posts, wires folded under it. *Check:* it sits flat, no wire pinched.
+16. **Cables**, printer unplugged from the wall while you work on the PSU terminals (Safety):
     - PSU cable, red / black 0.5 mm²: the LP300 strap soldered into the red wire a few cm from the PSU end (flux on the
       nickel tabs; slide the heat-shrink on first), adhesive-lined heat-shrink over the strap and both joints, no pull
       on the tabs; ring or spade terminals on the PSU's V+ (red, through the LP300) / V− (black); the board end
@@ -207,18 +241,15 @@ the meter. Tools: soldering iron, flush cutters, wire stripper, multimeter.
     - Light cable: red to J4 pin 1 (+12 V), brown to pin 2 (−); the far end soldered at the LED bar.
     - Fans: their own plugs, no change (4-pin, or 3-pin / 2-pin on the first pins, keyed by the header).
     - *Check*, PSU cover back on, mains on, nothing on the board: +12 V on the red wire against the black one.
-11. **12 V alone** (no Nano, no USB): PSU cable into J1, then mains on. *Check:* 12 V on J2 pin 2,
+17. **12 V alone** (no Nano, no USB): PSU cable into J1, then mains on. *Check:* 12 V on J2 pin 2,
     J3 pin 2, J4 pin 1 against J1 −, nowhere else; 5 to 7 V from main hole B4 to D4 (Q4 gate on: 0 V means W14 or the divider is open; with no load
     the drain–source drop proves nothing).
-12. **Nano**: in its headers, USB toward the right wall. Plug the USB into the Pi, 12 V off. *Check:* `ls
-    /dev/serial/by-id` shows the CH340; 5 V on the panel's 5 V buses (hole T3).
-13. **Flash Klipper** (README, *Klipper config*), then set `serial:` in `klipper/sidekick.cfg`. *Check:* Klipper
-    connects to `aux`.
-14. **Channels**: 12 V off, plug the thermistors (J5–J7), the light (J4) and the fans (J2, J3), pick each fan's
-    variant in the cfg, then 12 V on. *Check:* each thermistor reads room temperature in Klipper (a configured
-    thermistor left unplugged reads out of range and Klipper shuts down); `light` at 10 %, 50 %, 100 %; each fan at
-    0, 50 %, 100 % and its RPM. Then the bench sheets ([`tests/bench/bring-up.md`](../tests/bench/bring-up.md)).
-15. **Lid** on: its pins rest on A1, A14, T6, its blocks capture the panel's top edge; two M2.5 × 10 flat-head
+18. **Nano** back in its headers, USB into the Pi. *Check:* Klipper connects to `aux`.
+19. **Channels**: 12 V off, plug the thermistors (J5–J7), the light (J4) and the fans (J2, J3), pick each fan's
+    variant in the cfg, then 12 V on. *Check:* each thermistor reads room temperature in Klipper; `light` at 10 %,
+    50 %, 100 %; each fan at 0, 50 %, 100 % and its RPM. Then the bench sheets
+    ([`tests/bench/bring-up.md`](../tests/bench/bring-up.md)).
+20. **Lid** on: its pins rest on A1, A14, T6, its blocks capture the panel's top edge; two M2.5 × 10 flat-head
     screws into the pillars (self-tapping in the plastic: snug, not tight).
 
 ## Off-board wires
