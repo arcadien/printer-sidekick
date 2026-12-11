@@ -49,7 +49,7 @@ layer3 = 0.6;                                // 3 layers at 0.2: thinnest printa
 // drawing). Screws on the front face, outside the box. Turned 90 deg: pins stacked at position 3 (+ row 3, - row 1),
 // wire entry toward +x, so the body is 8.2 along x (centre 0.8 mm right of the pin line) and 10.16 across, centred on
 // row 2. Its window runs on through the front-right corner of the box: the wires come in flat along +x.
-J1 = [3, 3, 2, 8.2, 10.16, 10, 0, "12V IN +TOP"];
+J1 = [3, 3, 2, 8.2, 10.16, 10, 0, "12V"];
 // Molex 47053-1000 (datasheets/470531000_sd.pdf): 10.20 x 5.84 x 7.50 mm, pin line 2.16 mm from the peg side,
 // 3.68 mm from the lock side. Window centred on the pin line: across = 2 x 3.68.
 FAN_HDR = [10.2, 2 * (5.84 - 2.16), 7.5, 0];
@@ -57,9 +57,9 @@ FAN_HDR = [10.2, 2 * (5.84 - 2.16), 7.5, 0];
 // 9.75 mm high with the plug in. The window is centred on the pin line: across = 2 x 3.65 fits the latch up or down.
 XH2 = [7.4, 2 * (5.9 - 2.25), 7, 0];
 CONN = [J1,
-        concat([5, 8, 2], FAN_HDR, ["FAN 1"]), concat([10, 13, 2], FAN_HDR, ["FAN 2"]),
-        concat([15, 16, 2], XH2, ["LIGHT 1A MAX"]),
-        concat([18, 19, 2], XH2, ["TEMP 1"]), concat([21, 22, 2], XH2, ["TEMP 2"]), concat([24, 25, 2], XH2, ["TEMP 3"])];
+        concat([5, 8, 2], FAN_HDR, ["F1"]), concat([10, 13, 2], FAN_HDR, ["F2"]),
+        concat([15, 16, 2], XH2, ["LED"]),
+        concat([18, 19, 2], XH2, ["T1"]), concat([21, 22, 2], XH2, ["T2"]), concat([24, 25, 2], XH2, ["T3"])];
 function c_x(c) = (20 - (c[0] + c[1]) / 2) * P + (c == J1 ? (4.9 - 3.3) / 2 : 0);   // body centre along x
 function c_z(c) = pz0 + (c[2] - 1) * P;               // pin line height
 
@@ -176,22 +176,16 @@ module windows(lid = false) {
             box([w_x1(b) - 0.1, o0[1] - 1], [w_x0(a) + 0.1, in0[1] + 0.1], max(w_z0_cut(a, lid), w_z0_cut(b, lid)), min(w_z1(a), w_z1(b)));
 }
 
-label_depth = 0.6;
-label_h = 3.6;                              // cap height; connectors are 7.6 mm apart at the closest
-label_grow = 0.15;                          // strokes +0.3 mm (~0.85 mm, 2 lines): the first layer can't draw thinner ones
+// connector labels engraved on the lid front wall's outer face, in the solid band above the notch (vertical in print)
+label_depth = 0.5;                          // wall_f - 0.5 = 2.3 mm left behind
+label_size = 3.0;                           // ~2.9 mm caps; "LED" next to "T1" (7.62 mm apart) sets it (>= 1.2 mm gap)
+label_z = zf + 19;                          // band: notch top (<= zf + 11.6) .. lid top (zf + 26.5)
+label_font = "Liberation Sans:style=Bold";
+function label_w(c) = textmetrics(c[7], size = label_size, font = label_font).size[0];
 
-module labels() {
-    z = zb + H + 2 - label_depth;
-    for (c = CONN) translate([c_x(c), o0[1], z]) linear_extrude(label_depth + 1) {
-        translate([0, 1.5]) polygon([[0, 0], [-2.2, 3.5], [2.2, 3.5]]);   // arrow to the front wall
-        translate([0, 6.5]) rotate(90)
-            offset(delta = label_grow) text(c[7], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
-    }
-    translate([o1[0], nano_c[1], z]) linear_extrude(label_depth + 1) {
-        translate([-1.5, 0]) polygon([[0, 0], [-3.5, -2.2], [-3.5, 2.2]]);   // arrow to the USB notch
-        translate([-6.5, 0]) offset(delta = label_grow) text("USB", size = label_h, font = "Liberation Sans:style=Bold", halign = "right", valign = "center");
-    }
-}
+module labels()
+    for (c = CONN) translate([c_x(c), o0[1] + label_depth, label_z]) rotate([90, 0, 0]) linear_extrude(label_depth + 1)
+        text(c[7], size = label_size, font = label_font, halign = "center", valign = "center");
 
 module lid() {
     lip = 3;
@@ -267,6 +261,9 @@ body_bottom = [for (c = CONN) c_z(c) - c[4] / 2];   // connector bodies' lowest 
 echo(base_lip = base_lip, body_bottom_above_floor = [for (z = body_bottom) z - zf], front_ridge_w = g0 - in0[1]);
 assert(base_lip >= layer3 && floor_ridge >= layer3 && g0 - in0[1] >= layer3, "feature under 3 layers");
 assert(min([for (k = [1 : len(CONN) - 1]) body_bottom[k]]) >= zf + base_lip + 0.2, "base lip reaches a connector body");
+label_gaps = [for (i = [0 : len(CONN) - 2]) c_x(CONN[i]) - c_x(CONN[i + 1]) - (label_w(CONN[i]) + label_w(CONN[i + 1])) / 2];
+echo(label_gaps = label_gaps);
+assert(min(label_gaps) >= layer3, "labels too close");
 echo(outside_mm = [o1[0] - o0[0] + tie[0] + 2, o1[1] - o0[1], H + 2]);   // x includes the tie guide
 
 if (part == "base") translate([0, 0, -zb]) base();
