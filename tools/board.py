@@ -220,6 +220,7 @@ BOARDS = [BOARD, PANEL_BOARD]
 PANEL_FACE_Y = -17.6 + 1.6      # panel inner face
 PANEL_COL_A_Z = -2.0            # panel column A (its bottom row of holes): enclosure.scad pz0
 WIRE_SLACK = 20                 # mm: stripped ends and a loose route
+PANEL_WIRE_SLACK = 70           # MEASURE. mm: lets the lid (carrying the panel) lie open beside the base, panel connected
 FLOOR_Z = -1.5 - 4.0            # floor top: copper side 4 mm up on the corner posts
 GAP_LANE = (0.0, 0.3, -0.3)     # mm: offsets of up to three wires sharing a gap between two hole columns
 
@@ -255,12 +256,13 @@ def wire_gaps(on_panel):
 
 def wire_length(i):
     """Cut length of inter-board wire i (0-based): aside into its gap on each board, down to the floor, along the
-    box axes, over the panel's back rail and up the inner face to its hole, plus WIRE_SLACK."""
+    box axes and up the panel's inner face to its hole, plus WIRE_SLACK and PANEL_WIRE_SLACK (every wire goes to the
+    panel)."""
     _, m, p, _, _ = WIRES[i]
     (mx, my, mz), (px, py, pz) = main_xyz(m), panel_xyz(p)
     dm, dp = wire_gaps(False)[i], wire_gaps(True)[i]
     return (abs(dm) + abs((mx + dm) - (px + dp)) + abs(dp) + abs(my - py) + (mz - FLOOR_Z) + (pz - FLOOR_Z)
-            + WIRE_SLACK)
+            + WIRE_SLACK + PANEL_WIRE_SLACK)
 
 
 def hole(b, h):
@@ -575,8 +577,9 @@ def write_links(path):
             rows.append('')
     rows += ['## Wires between the boards', '',
              ('Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: aside '
-             'into its gap between two hole columns, down to the floor, along the box axes, over the panel\'s back rail '
-             f'and up the inner face (`renders/wiring.svg`), + {WIRE_SLACK} mm (ends, slack).'), '',
+             'into its gap between two hole columns, down to the floor, along the box axes '
+             f'and up the inner face (`renders/wiring.svg`), + {WIRE_SLACK} mm (ends, slack) + {PANEL_WIRE_SLACK} mm '
+             '(the lid, which carries the panel, lies open beside the base).'), '',
              '| # | Net | Main board | Panel | Colour | Section | Cut length | Marking |',
              '|---|---|---|---|---|---|---|---|']
     for i, (net, m, p, col, sec) in enumerate(WIRES, 1):
@@ -625,8 +628,7 @@ IN0 = (PX0 - 0.5, -17.6 - 1.2)                  # inside of the walls (panel_gap
 IN1 = (MAIN0[0] + MAIN_SZ[0] + 0.5, MAIN0[1] + MAIN_SZ[1] + 0.5)
 WALL, ZF = 2, FLOOR_Z                           # wall, floor top
 POST = 2.2                                      # main-board corner posts: 4.4 mm square on each board corner
-RAIL_Y, RAIL_Z = (-15.8, -13.3), ZF + 2         # panel back rail (enclosure.scad), its top
-LANE_Y = (-5.7 - 0.6, RAIL_Y[1] + 0.5)          # wire lanes: between the front posts and the back rail
+LANE_Y = (-5.7 - 0.6, -15.8 + 0.5)              # wire lanes: between the front posts and the panel's inner face + 2 mm
 # outer-face connectors: ref, first / last position, body out of the face, label, external cable
 CONN_W = {'J2': 10.2, 'J3': 10.2}                # body widths along the panel (enclosure.scad FAN_HDR, XH2)
 
@@ -647,7 +649,7 @@ CONN_VIEW = [('J1', 3, 3, 10, '12 V IN', 'PSU cable'), ('J2', 5, 8, 7.5, 'FAN 1'
 
 def wiring_routes():
     """Top-view route of each inter-board wire: (x under the main board, main y, gap lane y, panel x). The x runs are
-    the gaps of wire_gaps() on each board; the lanes between the main board's corner posts and the panel's back rail
+    the gaps of wire_gaps() on each board; the lanes between the main board's corner posts and the panel
     are ordered by a pairwise-swap search for the fewest crossings (each crossing = a vertical run over another wire's
     jog)."""
     n = len(WIRES)
@@ -731,7 +733,7 @@ def render_wiring(path):
            txt(ox, 48, 'Top: the open box seen from above (lid off), front wall at the bottom. Bottom: the panel seen '
                f'from the front, through the wall (same x). {K} px = 1 mm.', 12, 'start'),
            txt(ox, 64, 'Wires dashed where they run under the main board (copper side, in the 4 mm standoff gap), '
-               'solid across the gap to the panel, flat on the floor, over the panel\'s back rail.', 12, 'start')]
+               'solid across the gap to the panel, flat on the floor, up the panel\'s inner face.', 12, 'start')]
     # walls, tie guide, USB notch
     o0, o1 = (IN0[0] - WALL, IN0[1] - WALL), (IN1[0] + WALL, IN1[1] + WALL)
     out.append(rect(*o0, *o1, '#d8dbe0', '#555'))
@@ -755,9 +757,7 @@ def render_wiring(path):
     for cx in (MAIN0[0], MAIN0[0] + MAIN_SZ[0]):
         for cy in (MAIN0[1], MAIN0[1] + MAIN_SZ[1]):
             out.append(rect(cx - POST, cy - POST, cx + POST, cy + POST, '#c8ccd2', '#555'))
-    out.append(rect(PX0, *RAIL_Y[:1], PX0 + 80, RAIL_Y[1], '#c8ccd2', '#555'))
     out.append(rect(PX0, -17.6, PX0 + 80, -16.0, '#f4ecd8', '#999'))
-    out.append(txt(X(o0[0]) - 4, Y(RAIL_Y[1]) + 9, 'back rail', 9, 'end', '#555'))
     out.append(txt(X(o0[0]) - 4, Y(-16.8) + 4, 'panel', 9, 'end', '#555'))
     out.append(rect(19 * P - 1.5, -16.0, 19 * P + 1.5, -16.0 + 19.3, 'orange', '#a60', 'fill-opacity="0.5"'))
     out.append(txt(X(19 * P), Y(3.3) - 4, 'F1', 10, fill='#a60', extra='font-weight="bold"'))
@@ -795,13 +795,10 @@ def render_wiring(path):
                        'paint-order="stroke" stroke="#fff" stroke-width="3"'))
     # front elevation of the panel (seen from the front, through the wall)
     out.append(txt(ox, ey0 - 30, 'Panel seen from the front, through the wall: where each wire lands on the inner '
-                   'face (it comes over the back rail and rises on the inner face, in the gap beside its hole)', 12, 'start'))
+                   'face (it comes along the floor and rises on the inner face, in the gap beside its hole)', 12, 'start'))
     out.append(f'<rect x="{X(PX0):.1f}" y="{Z(ZF + 20):.1f}" width="{80 * K}" height="{20 * K}" fill="#f4ecd8" stroke="#999"/>')
     out.append(f'<line x1="{X(IN0[0]):.1f}" y1="{Z(ZF):.1f}" x2="{X(IN1[0]):.1f}" y2="{Z(ZF):.1f}" stroke="#555" stroke-width="2"/>')
     out.append(txt(X(IN1[0]) + 6, Z(ZF) + 4, 'floor', 10, 'start', '#555'))
-    out.append(f'<rect x="{X(PX0):.1f}" y="{Z(RAIL_Z):.1f}" width="{80 * K}" height="{(RAIL_Z - ZF) * K:.1f}" '
-               'fill="#c8ccd2" fill-opacity="0.7" stroke="#555"/>')
-    out.append(txt(X(PX0) - 6, Z(RAIL_Z) + 12, 'back rail', 9, 'end', '#555'))
     for r in range(1, 29):
         out.append(txt(X((20 - r) * P), Z(ZF + 20) - 6, pos_letter(r), 8, fill='#777'))
     for c in range(6):
@@ -820,7 +817,7 @@ def render_wiring(path):
         hx, _, pz = panel_xyz(p)
         gx = routes[i][3]
         width = 3 if sec.startswith('0.5') else 2
-        out += cable([(X(gx), Z(RAIL_Z)), (X(gx), Z(pz)), (X(hx), Z(pz))], col, width)
+        out += cable([(X(gx), Z(ZF)), (X(gx), Z(pz)), (X(hx), Z(pz))], col, width)
         out.append(f'<circle cx="{X(hx):.1f}" cy="{Z(pz):.1f}" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>')
         out.append(txt(X(hx), Z(pz) - 6, f'W{i + 1}', 9, 'middle', '#808', 'font-weight="bold" '
                        'paint-order="stroke" stroke="#fff" stroke-width="3"'))
@@ -838,8 +835,8 @@ def render_wiring(path):
                  'Each wire runs in the gap beside its hole (as the',
                  'KiCad renders). Lanes in the gap are a suggestion:',
                  'keep the wires flat on the floor, between the',
-                 'corner posts and the back rail, then over the rail.',
-                 'Cut lengths include that route + 20 mm.',
+                 'corner posts and the panel, then up its inner face.',
+                 f'Cut lengths include that route + {WIRE_SLACK + PANEL_WIRE_SLACK} mm (lid open).',
                  'External cables: plugs from outside, no tool needed.'):
         out.append(txt(tx, y, line, 10, 'start', '#555'))
         y += 15
