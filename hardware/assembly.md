@@ -332,7 +332,7 @@ The panel and its wires are complete since step 21: stage 2 only adds the outsid
 30. **PSU end**, printer unplugged from the wall (Safety): red (through the LP300) on the PSU's V+, black on V−; PSU
     cover back on. Board end free, its two strands apart. *Check:* mains on, +12 V on the red wire against the black
     one (polarity!). Mains off.
-31. **Board end into J1**: red into J1 + (the top pin, `12V IN +TOP` on the lid), black into J1 − (bottom), both from
+31. **Board end into J1**: red into J1 + (the top pin, + on top; `12V` on the lid front), black into J1 − (bottom), both from
     the right side; no cable tie yet. *Check:* each strand clamped, no copper outside the terminal.
 32. **Light cable**: red to J4 pin 1 (+12 V), brown to pin 2 (−) in the XH housing; the far end soldered at the LED
     bar. Do not plug it yet. *Check:* XH pin 1 to the bar's +, pin 2 to its −.
@@ -399,8 +399,10 @@ down, outer face on the plate, no supports), regenerated with `python3 -I tools/
 - Right wall: a notch for the Nano's micro-USB plug, open to the top, closed by the lid (its lip has a gap there).
 - Lid: locating lip, held by two M2.5 × 10 flat-head screws (1 mm head flush in a Ø4.9 × 1.1 mm counterbore for a Ø4.5 head, from memory: `MEASURE`, Ø2.8 through) into
   pillars merged with the walls (Ø6, Ø2.2 pilot 12 mm deep): back-left corner, and the right wall in front of the
-  main board (F1, the main board and the panel's NTC parts fill the other corners); hold-down pins on main holes A1, A14, T6; engraved 0.6 mm along each connector's axis: `12V IN +TOP` (+ is J1's top pin), `FAN 1`, `FAN 2`,
-  `LIGHT 1A MAX`, `TEMP 1`–`TEMP 3`, arrows to the front wall; `USB` with an arrow to the notch.
+  main board (F1, the main board and the panel's NTC parts fill the other corners); hold-down pins on main holes A1, A14, T6. Front wall outer face, above the connector notch: labels engraved
+  0.5 mm (Liberation Sans Bold, ~2.9 mm caps), each centred over its connector: `12V` (J1, + on top), `F1`, `F2`,
+  `LED` (light, 1 A max), `T1`–`T3`. No label on the top face (its first layer can't draw them) and none for USB
+  (the base's 2 mm right wall leaves no room for a 0.5 mm engraving).
 
 The Nano's mounting holes are not used: the female headers hold it.
 
