@@ -17,7 +17,8 @@ the top, 1 = bottom edge on the box floor). Both boards are printed on both face
 from either face.
 Measured 2026-12-08. Internally (data below) a panel hole is <column A..F><position 1..28>,
 column A = row 1; panel_name() converts it for everything printed.
-Run: python3 -I tools/board.py  -> checks, then writes renders/board.svg and renders/board_links.md.
+Run: python3 -I tools/board.py  -> checks, then writes renders/board.svg, renders/wiring.svg (wiring path, to scale)
+and renders/board_links.md.
 """
 import itertools
 import math
@@ -219,6 +220,8 @@ BOARDS = [BOARD, PANEL_BOARD]
 PANEL_FACE_Y = -17.6 + 1.6      # panel inner face
 PANEL_COL_A_Z = -2.0            # panel column A (its bottom row of holes): enclosure.scad pz0
 WIRE_SLACK = 20                 # mm: stripped ends and a loose route
+FLOOR_Z = -1.5 - 4.0            # floor top: copper side 4 mm up on the corner posts
+GAP_LANE = (0.0, 0.3, -0.3)     # mm: offsets of up to three wires sharing a gap between two hole columns
 
 
 def panel_xyz(h):
@@ -231,9 +234,33 @@ def main_xyz(h):
     return c * P, (r - 1) * P, -1.5  # copper side: the board is 1.5 mm thick
 
 
-def wire_length(m, p):
-    """Cut length of an inter-board wire: route along the box axes plus the ends."""
-    return sum(abs(a - b) for a, b in zip(main_xyz(m), panel_xyz(p))) + WIRE_SLACK
+def wire_gaps(on_panel):
+    """Per wire, x offset (mm) from its hole to its run in the gap between two hole columns on one board (both boards
+    share the box x axis). Each takes the emptier of the two gaps beside its hole (no jog over a neighbour's pad), the
+    runs farthest from the edge picking first; up to three share a gap, spread by GAP_LANE. wiring.svg and
+    kicad_pcb.py both use it, so they draw the same route."""
+    xyz = [panel_xyz(p) if on_panel else main_xyz(m) for _, m, p, _, _ in WIRES]
+    # main board: a gap whose x a panel run takes counts as half busy (its top-view line could lie on that run)
+    other = set() if on_panel else {round(panel_xyz(p)[0] + d, 3) for (_, _, p, _, _), d in zip(WIRES, wire_gaps(True))}
+    used, dx = {}, [0.0] * len(WIRES)
+    for i in sorted(range(len(WIRES)), key=lambda i: -xyz[i][2 if on_panel else 1]):
+        g = min((round(xyz[i][0] + s * P, 3) for s in (-0.5, 0.5)),
+                key=lambda g: len(used.get(g, [])) + 0.5 * (g in other))
+        k = len(used.setdefault(g, []))
+        assert k < len(GAP_LANE), f'W{i + 1}: gap {g} full'
+        used[g].append(i)
+        dx[i] = g + GAP_LANE[k] - xyz[i][0]
+    return dx
+
+
+def wire_length(i):
+    """Cut length of inter-board wire i (0-based): aside into its gap on each board, down to the floor, along the
+    box axes, over the panel's back rail and up the inner face to its hole, plus WIRE_SLACK."""
+    _, m, p, _, _ = WIRES[i]
+    (mx, my, mz), (px, py, pz) = main_xyz(m), panel_xyz(p)
+    dm, dp = wire_gaps(False)[i], wire_gaps(True)[i]
+    return (abs(dm) + abs((mx + dm) - (px + dp)) + abs(dp) + abs(my - py) + (mz - FLOOR_Z) + (pz - FLOOR_Z)
+            + WIRE_SLACK)
 
 
 def hole(b, h):
@@ -344,7 +371,8 @@ def check(b):
 
 # ---- drawing ----
 
-COLOUR = {'red': '#d22', 'black': '#222', 'white': '#fff', 'yellow': '#e6c000', 'brown': '#8b4513', 'green': '#2a2', 'blue': '#24c'}
+COLOUR = {'red': '#d22', 'black': '#222', 'white': '#fff', 'yellow': '#e6c000', 'brown': '#8b4513', 'green': '#2a2', 'blue': '#24c',
+          'grey': '#aaa'}
 LINK_USE = [('black', 'GND'), ('red', '12 V'), ('red/white', '5 V (red, white band)'), ('yellow', 'fan tach'),
             ('brown', 'PWM, switched "-" of the light and fans, analog signals')]
 LINK_LEN_EXTRA = 6  # mm: 3 mm bent into each hole
@@ -546,13 +574,14 @@ def write_links(path):
                             f'{hole_mm(b, a, c) + LINK_LEN_EXTRA:.0f} mm |')
             rows.append('')
     rows += ['## Wires between the boards', '',
-             ('Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: route '
-             f'along the box axes + {WIRE_SLACK} mm (ends, slack).'), '',
+             ('Insulated stranded wire; main-board end on the copper side, panel end on the inner face. Length: aside '
+             'into its gap between two hole columns, down to the floor, along the box axes, over the panel\'s back rail '
+             f'and up the inner face (`renders/wiring.svg`), + {WIRE_SLACK} mm (ends, slack).'), '',
              '| # | Net | Main board | Panel | Colour | Section | Cut length | Marking |',
              '|---|---|---|---|---|---|---|---|']
     for i, (net, m, p, col, sec) in enumerate(WIRES, 1):
         mark = f'W{i} flag, both ends' if [w[3] for w in WIRES].count(col) > 1 else 'colour'  # look-alikes
-        rows.append(f'| W{i} | {net} | {m} | {panel_name(p)} | {col.replace("/", ", band ")} | {sec} | {wire_length(m, p):.0f} mm | {mark} |')
+        rows.append(f'| W{i} | {net} | {m} | {panel_name(p)} | {col.replace("/", ", band ")} | {sec} | {wire_length(i - 1):.0f} mm | {mark} |')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(rows) + '\n')
 
@@ -587,6 +616,238 @@ def render(boards, path):
         f.write('\n'.join(out) + '\n')
 
 
+# ---- wiring path: to-scale views of the open box (geometry copied from mechanicals/enclosure.scad) ----
+
+K = 8                                           # px per mm
+MAIN0, MAIN_SZ = (-6.0, -3.5), (6.0 + 19 * P + 5.5, 3.5 + 13 * P + 3.5)
+PX0 = 19 * P + 5.5 - 80                         # panel corner (AB end)
+IN0 = (PX0 - 0.5, -17.6 - 1.2)                  # inside of the walls (panel_gap 1.2)
+IN1 = (MAIN0[0] + MAIN_SZ[0] + 0.5, MAIN0[1] + MAIN_SZ[1] + 0.5)
+WALL, ZF = 2, FLOOR_Z                           # wall, floor top
+POST = 2.2                                      # main-board corner posts: 4.4 mm square on each board corner
+RAIL_Y, RAIL_Z = (-15.8, -13.3), ZF + 2         # panel back rail (enclosure.scad), its top
+LANE_Y = (-5.7 - 0.6, RAIL_Y[1] + 0.5)          # wire lanes: between the front posts and the back rail
+# outer-face connectors: ref, first / last position, body out of the face, label, external cable
+CONN_W = {'J2': 10.2, 'J3': 10.2}                # body widths along the panel (enclosure.scad FAN_HDR, XH2)
+
+
+def conn_x(ref, a, b):
+    """x span of an outer-face connector body (J1: TE 282837-2, 3.30 mm toward position 4, 4.90 toward A)."""
+    if ref == 'J1':
+        return (20 - a) * P - 3.3, (20 - a) * P + 4.9
+    xc, half = (40 - a - b) * P / 2, CONN_W.get(ref, 7.4) / 2
+    return xc - half, xc + half
+
+
+CONN_VIEW = [('J1', 3, 3, 10, '12 V IN', 'PSU cable'), ('J2', 5, 8, 7.5, 'FAN 1', 'fan 1'),
+             ('J3', 10, 13, 7.5, 'FAN 2', 'fan 2'), ('J4', 15, 16, 7, 'LIGHT', 'LED bar'),
+             ('J5', 18, 19, 7, 'TEMP 1', 'NTC 1'), ('J6', 21, 22, 7, 'TEMP 2', 'NTC 2'),
+             ('J7', 24, 25, 7, 'TEMP 3', 'NTC 3')]
+
+
+def wiring_routes():
+    """Top-view route of each inter-board wire: (x under the main board, main y, gap lane y, panel x). The x runs are
+    the gaps of wire_gaps() on each board; the lanes between the main board's corner posts and the panel's back rail
+    are ordered by a pairwise-swap search for the fewest crossings (each crossing = a vertical run over another wire's
+    jog)."""
+    n = len(WIRES)
+    xs = [main_xyz(m)[0] + d for (_, m, _, _, _), d in zip(WIRES, wire_gaps(False))]
+    ys = [main_xyz(m)[1] for _, m, _, _, _ in WIRES]
+    pxs = [panel_xyz(p)[0] + d for (_, _, p, _, _), d in zip(WIRES, wire_gaps(True))]
+    lane_y = [LANE_Y[0] - k * (LANE_Y[0] - LANE_Y[1]) / (n - 1) for k in range(n)]
+
+    def crossings(order):
+        lane = {i: lane_y[k] for k, i in enumerate(order)}
+        verts = [v for i in range(n) for v in ((xs[i], ys[i], lane[i]), (pxs[i], lane[i], PANEL_FACE_Y))]
+        c = 0
+        for i in range(n):
+            a, b = sorted((xs[i], pxs[i]))
+            c += sum(a < x < b and min(y0, y1) < lane[i] < max(y0, y1) for x, y0, y1 in verts)
+        return c + 100 * len(vertical_overlaps([(xs[i], ys[i], lane[i], pxs[i]) for i in range(n)]))
+
+    def descend(order):
+        best, improved = crossings(order), True
+        while improved:
+            improved = False
+            for a, b in itertools.combinations(range(n), 2):
+                order[a], order[b] = order[b], order[a]
+                c = crossings(order)
+                if c < best:
+                    best, improved = c, True
+                else:
+                    order[a], order[b] = order[b], order[a]
+        return best, order
+
+    starts = [sorted(range(n), key=k) for k in (lambda i: pxs[i], lambda i: -pxs[i], lambda i: xs[i], lambda i: -xs[i])]
+    start = crossings(starts[0])
+    best, order = min((descend(o) for o in starts), key=lambda r: r[0])  # local search: a few starting orders
+    lane = {i: lane_y[k] for k, i in enumerate(order)}
+    return [(xs[i], ys[i], lane[i], pxs[i]) for i in range(n)], (start, best)
+
+
+def vertical_overlaps(routes, tol=0.25):
+    """Pairs of wires whose vertical runs (top view) lie on the same line over a common stretch."""
+    segs = [(i, x, *sorted(ys)) for i, (mx, my, ln, px) in enumerate(routes)
+            for x, ys in ((mx, (MAIN0[1], ln)), (px, (ln, PANEL_FACE_Y)))]
+    return [(a[0] + 1, b[0] + 1) for a, b in itertools.combinations(segs, 2)
+            if a[0] != b[0] and abs(a[1] - b[1]) < tol and min(a[3], b[3]) - max(a[2], b[2]) > 0.1]
+
+
+def render_wiring(path):
+    """Top view of the open box (wires under the main board dashed) over a front view of the panel's inner face."""
+    xmin, xmax = IN0[0] - WALL - 2, IN1[0] + WALL + 22
+    ymin, ymax = IN0[1] - WALL - 34, IN1[1] + WALL + 2
+    ox, oy = 60, 80
+    X = lambda x: ox + (x - xmin) * K
+    Y = lambda y: oy + (ymax - y) * K
+    top_h = (ymax - ymin) * K
+    ez0, ez1 = ZF - 2, ZF + 20 + 2                  # elevation: floor .. panel top
+    ey0 = oy + top_h + 90
+    Z = lambda z: ey0 + (ez1 - z) * K
+    w = int(X(xmax) + 360)
+    h = int(Z(ez0) + 60)
+
+    def rect(x0, y0, x1, y1, fill, stroke='#555', extra=''):
+        return (f'<rect x="{X(min(x0, x1)):.1f}" y="{Y(max(y0, y1)):.1f}" width="{abs(x1 - x0) * K:.1f}" '
+                f'height="{abs(y1 - y0) * K:.1f}" fill="{fill}" stroke="{stroke}" {extra}/>')
+
+    def txt(x, y, s, size=11, anchor='middle', fill='#222', extra=''):
+        return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" {extra}>{esc(s)}</text>'
+
+    def cable(pts, col, width, dash=''):
+        base, _, band = col.partition('/')
+        d = 'M' + ' L'.join(f'{a:.1f},{b:.1f}' for a, b in pts)
+        da = f' stroke-dasharray="{dash}"' if dash else ''
+        out = [f'<path d="{d}" fill="none" stroke="#333" stroke-width="{width + 1.6}" stroke-linejoin="round"{da}/>',
+               f'<path d="{d}" fill="none" stroke="{COLOUR[base]}" stroke-width="{width}" stroke-linejoin="round"{da}/>']
+        if band:
+            out.append(f'<path d="{d}" fill="none" stroke="{COLOUR[band]}" stroke-width="{width / 2}" '
+                       f'stroke-dasharray="3 9"/>')
+        return out
+
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" font-family="sans-serif">',
+           '<rect width="100%" height="100%" fill="#fff"/>',
+           txt(ox, 28, 'printer-sidekick: wiring path, to scale', 20, 'start', extra='font-weight="bold"'),
+           txt(ox, 48, 'Top: the open box seen from above (lid off), front wall at the bottom. Bottom: the panel seen '
+               f'from the front, through the wall (same x). {K} px = 1 mm.', 12, 'start'),
+           txt(ox, 64, 'Wires dashed where they run under the main board (copper side, in the 4 mm standoff gap), '
+               'solid across the gap to the panel, flat on the floor, over the panel\'s back rail.', 12, 'start')]
+    # walls, tie guide, USB notch
+    o0, o1 = (IN0[0] - WALL, IN0[1] - WALL), (IN1[0] + WALL, IN1[1] + WALL)
+    out.append(rect(*o0, *o1, '#d8dbe0', '#555'))
+    out.append(rect(*IN0, *IN1, '#f6f6f2', '#555'))
+    tie_y = o0[1] + 12
+    out.append(rect(o1[0], tie_y - 4, o1[0] + 3.8, tie_y + 4, '#d8dbe0', '#555'))
+    out.append(rect(o1[0], tie_y - 2, o1[0] + 1.8, tie_y + 2, '#fff', '#555'))
+    out.append(txt(X(o1[0] + 4.5), Y(tie_y) + 4, 'cable-tie guide', 10, 'start', '#555'))
+    nano_y = 10 * P
+    out.append(rect(IN1[0], nano_y - 7.5, o1[0], nano_y + 7.5, '#fff', '#555', 'stroke-dasharray="3 2"'))
+    out.append(txt(X(o1[0] + 4.5), Y(nano_y) + 4, 'USB notch', 10, 'start', '#555'))
+    # main board, parts on it, panel and F1
+    out.append(rect(MAIN0[0], MAIN0[1], MAIN0[0] + MAIN_SZ[0], MAIN0[1] + MAIN_SZ[1], '#f4ecd8', '#999'))
+    out.append(rect(12 * P - 43.85 / 2, nano_y - 9.15, 12 * P + 43.85 / 2, nano_y + 9.15, '#1a5aa8', '#1a5aa8',
+                    'fill-opacity="0.15"'))
+    out.append(txt(X(18 * P), Y(nano_y) - 2, 'U1 Nano', 11, fill='#1a5aa8'))  # right of the W9-W12 runs
+    out.append(txt(X(18 * P), Y(nano_y) + 12, 'rows 8–14', 9, fill='#1a5aa8'))
+    for ref, c in (('Q4', 2), ('Q2', 8), ('Q1', 13), ('Q3', 18)):
+        out.append(rect(c * P - 5.27, 3 * P - 2.35, c * P + 5.27, 3 * P + 2.35, '#333', '#333', 'fill-opacity="0.25"'))
+        out.append(txt(X(c * P - 3.5), Y(3 * P - 2.35) + 12, ref, 10, extra='font-weight="bold"'))
+    for cx in (MAIN0[0], MAIN0[0] + MAIN_SZ[0]):
+        for cy in (MAIN0[1], MAIN0[1] + MAIN_SZ[1]):
+            out.append(rect(cx - POST, cy - POST, cx + POST, cy + POST, '#c8ccd2', '#555'))
+    out.append(rect(PX0, *RAIL_Y[:1], PX0 + 80, RAIL_Y[1], '#c8ccd2', '#555'))
+    out.append(rect(PX0, -17.6, PX0 + 80, -16.0, '#f4ecd8', '#999'))
+    out.append(txt(X(o0[0]) - 4, Y(RAIL_Y[1]) + 9, 'back rail', 9, 'end', '#555'))
+    out.append(txt(X(o0[0]) - 4, Y(-16.8) + 4, 'panel', 9, 'end', '#555'))
+    out.append(rect(19 * P - 1.5, -16.0, 19 * P + 1.5, -16.0 + 19.3, 'orange', '#a60', 'fill-opacity="0.5"'))
+    out.append(txt(X(19 * P), Y(3.3) - 4, 'F1', 10, fill='#a60', extra='font-weight="bold"'))
+    # outer-face connectors and the external cables
+    for ref, a, b, depth, label, ext in CONN_VIEW:
+        x0, x1 = conn_x(ref, a, b)
+        out.append(rect(x0, -17.6, x1, -17.6 - depth, '#fff', '#333'))
+        out.append(txt(X((x0 + x1) / 2), Y(-17.6) + 18, ref, 10, extra='font-weight="bold"'))
+        out.append(txt(X((x0 + x1) / 2), Y(-17.6) + 32, label, 8, fill='#555'))
+        xc = (x0 + x1) / 2
+        if ref == 'J1':  # wires enter along +x, round the corner, back along the right wall through the tie guide
+            pts = [(X(x1), Y(-23)), (X(o1[0] + 0.9), Y(-23)), (X(o1[0] + 0.9), Y(tie_y)),
+                   (X(o1[0] + 0.9), Y(IN1[1] + WALL + 1))]
+            out += cable([(x - 2, y) for x, y in pts], 'red', 3) + cable([(x + 2, y) for x, y in pts], 'black', 3)
+            out.append(txt(X(o1[0] + 4.5), Y(IN1[1] - 2), 'PSU cable, red / black 0.5 mm²', 10, 'start'))
+            out.append(txt(X(o1[0] + 4.5), Y(IN1[1] - 2) + 13, '→ printer PSU', 10, 'start'))
+            continue
+        if ref == 'J4':  # the light's "-" is switched: brown, never black
+            out += cable([(X(xc) - 2, Y(-17.6 - depth)), (X(xc) - 2, Y(ymin + 4))], 'red', 2.5)
+            out += cable([(X(xc) + 2, Y(-17.6 - depth)), (X(xc) + 2, Y(ymin + 4))], 'brown', 2.5)
+        else:  # fans and thermistors: their own cable, as supplied
+            out += cable([(X(xc), Y(-17.6 - depth)), (X(xc), Y(ymin + 4))], 'grey', 5)
+        out.append(txt(X(xc), Y(ymin + 4) + 14, ext, 10))
+    # inter-board wires: under the board along -y, across the gap in its lane, along -y to the panel
+    routes, _ = wiring_routes()
+    for i, (net, m, p, col, sec) in enumerate(WIRES):
+        mx, my, lane, px_ = routes[i]
+        hx = main_xyz(m)[0]
+        width = 3 if sec.startswith('0.5') else 2
+        out += cable([(X(hx), Y(my)), (X(mx), Y(my)), (X(mx), Y(MAIN0[1]))], col, width, '5 3')
+        out += cable([(X(mx), Y(MAIN0[1])), (X(mx), Y(lane)), (X(px_), Y(lane)), (X(px_), Y(PANEL_FACE_Y))], col,
+                     width)
+        out.append(f'<circle cx="{X(hx):.1f}" cy="{Y(my):.1f}" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>')
+        out.append(txt(X(hx), Y(my) - 6, f'W{i + 1}', 9, 'middle', '#808', 'font-weight="bold" '
+                       'paint-order="stroke" stroke="#fff" stroke-width="3"'))
+    # front elevation of the panel (seen from the front, through the wall)
+    out.append(txt(ox, ey0 - 30, 'Panel seen from the front, through the wall: where each wire lands on the inner '
+                   'face (it comes over the back rail and rises on the inner face, in the gap beside its hole)', 12, 'start'))
+    out.append(f'<rect x="{X(PX0):.1f}" y="{Z(ZF + 20):.1f}" width="{80 * K}" height="{20 * K}" fill="#f4ecd8" stroke="#999"/>')
+    out.append(f'<line x1="{X(IN0[0]):.1f}" y1="{Z(ZF):.1f}" x2="{X(IN1[0]):.1f}" y2="{Z(ZF):.1f}" stroke="#555" stroke-width="2"/>')
+    out.append(txt(X(IN1[0]) + 6, Z(ZF) + 4, 'floor', 10, 'start', '#555'))
+    out.append(f'<rect x="{X(PX0):.1f}" y="{Z(RAIL_Z):.1f}" width="{80 * K}" height="{(RAIL_Z - ZF) * K:.1f}" '
+               'fill="#c8ccd2" fill-opacity="0.7" stroke="#555"/>')
+    out.append(txt(X(PX0) - 6, Z(RAIL_Z) + 12, 'back rail', 9, 'end', '#555'))
+    for r in range(1, 29):
+        out.append(txt(X((20 - r) * P), Z(ZF + 20) - 6, pos_letter(r), 8, fill='#777'))
+    for c in range(6):
+        out.append(txt(X(PX0) - 6, Z(PANEL_COL_A_Z + c * P) + 3, str(c + 1), 8, 'end', '#777'))
+        for r in range(1, 29):
+            out.append(f'<circle cx="{X((20 - r) * P):.1f}" cy="{Z(PANEL_COL_A_Z + c * P):.1f}" r="2" fill="none" stroke="#b08850"/>')
+    for ref, a, b, depth, label, ext in CONN_VIEW:
+        x0, x1 = conn_x(ref, a, b)
+        z0, z1 = PANEL_COL_A_Z - 1.2, PANEL_COL_A_Z + 2 * P + 1.2
+        if ref == 'J1':
+            z0, z1 = PANEL_COL_A_Z + P - 5.08, PANEL_COL_A_Z + P + 5.08
+        out.append(f'<rect x="{X(x0):.1f}" y="{Z(z1):.1f}" width="{(x1 - x0) * K:.1f}" height="{(z1 - z0) * K:.1f}" '
+                   f'fill="#888" fill-opacity="0.15" stroke="#888" stroke-dasharray="3 2"/>')
+        out.append(txt(X((x0 + x1) / 2), Z(ZF) + 14, ref, 9, fill='#666'))
+    for i, (net, m, p, col, sec) in enumerate(WIRES):
+        hx, _, pz = panel_xyz(p)
+        gx = routes[i][3]
+        width = 3 if sec.startswith('0.5') else 2
+        out += cable([(X(gx), Z(RAIL_Z)), (X(gx), Z(pz)), (X(hx), Z(pz))], col, width)
+        out.append(f'<circle cx="{X(hx):.1f}" cy="{Z(pz):.1f}" r="3.5" fill="#fff" stroke="#c0c" stroke-width="2"/>')
+        out.append(txt(X(hx), Z(pz) - 6, f'W{i + 1}', 9, 'middle', '#808', 'font-weight="bold" '
+                       'paint-order="stroke" stroke="#fff" stroke-width="3"'))
+    # wire list beside the top view
+    tx, ty = X(xmax) + 20, oy + 10
+    out.append(txt(tx, ty, 'Wires between the boards (soldered both ends)', 12, 'start', extra='font-weight="bold"'))
+    for i, (net, m, p, col, sec) in enumerate(WIRES):
+        y = ty + 22 + i * 19
+        out += cable([(tx, y - 4), (tx + 22, y - 4)], col, 3 if sec.startswith('0.5') else 2)
+        out.append(txt(tx + 30, y, f'W{i + 1}  {net}: main {m} → panel {panel_name(p)}, {sec}, cut {wire_length(i):.0f} mm',
+                       10.5, 'start'))
+    y = ty + 22 + len(WIRES) * 19 + 10
+    for line in ('Thick line: 0.5 mm² (load current), thin: 0.14–0.25 mm².',
+                 'Main holes: copper side; panel holes: inner face.',
+                 'Each wire runs in the gap beside its hole (as the',
+                 'KiCad renders). Lanes in the gap are a suggestion:',
+                 'keep the wires flat on the floor, between the',
+                 'corner posts and the back rail, then over the rail.',
+                 'Cut lengths include that route + 20 mm.',
+                 'External cables: plugs from outside, no tool needed.'):
+        out.append(txt(tx, y, line, 10, 'start', '#555'))
+        y += 15
+    out.append('</svg>')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n')
+
+
 def self_test():
     """A bad board must be caught: a short, a split net, a shared hole, a link under the MCU, a crooked bus."""
     bad = {'cols': 'ABC', 'rows': 3, 'parts': [part('X1', 'res', '1k', {'1': ('A1', 'N1'), '2': ('C1', 'N2')}),
@@ -605,6 +866,10 @@ def self_test():
     assert any('runs under U9' in e for e in errs), errs
     assert crooked
     assert [panel_name(h) for h in ('B4', 'A26', 'F28')] == ['D2', 'Z1', 'AB6']
+    routes, (start, cross) = wiring_routes()
+    assert not vertical_overlaps(routes), vertical_overlaps(routes)
+    assert cross <= start, (start, cross)                                # the search never makes it worse
+    assert len({r[2] for r in routes}) == len(WIRES)                      # one lane per wire
 
 
 def main():
@@ -618,7 +883,9 @@ def main():
     render(BOARDS, 'renders/board.svg')
     xml.dom.minidom.parse('renders/board.svg')  # a malformed SVG fails here, not in the viewer
     write_links('renders/board_links.md')
-    print('main board and panel OK, renders/board.svg and renders/board_links.md written')
+    render_wiring('renders/wiring.svg')
+    xml.dom.minidom.parse('renders/wiring.svg')
+    print('main board and panel OK, renders/board.svg, renders/wiring.svg and renders/board_links.md written')
 
 
 if __name__ == '__main__':

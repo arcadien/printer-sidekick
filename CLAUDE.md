@@ -7,9 +7,9 @@ state of the current session: `status.md` (read it first when resuming).
 
 ## Map
 - `tools/board.py`: **source of truth** for the board (nets, parts, buses, links, inter-board wires, keep-outs). `python3 -I tools/board.py`
-  checks, then writes `renders/board.svg` + `renders/board_links.md` (never edit those by hand).
+  checks, then writes `renders/board.svg`, `renders/wiring.svg` (wiring path) + `renders/board_links.md` (never edit those by hand).
 - `tools/kicad_pcb.py` -> `hardware/kicad/{main,panel}.kicad_pcb`: KiCad PCBs mirroring the perfboards (generated from
-  `board.py`; run with the KiCad AppImage's python, see its docstring), renders `renders/{main,panel}_{top,bottom}.png`.
+  `board.py`; run with KiCad's bundled python (AppImage or Windows), see its docstring), renders `renders/{main,panel}_{top,bottom}.png`.
 - `mechanicals/enclosure.scad` -> `mechanicals/enclosure.3mf` via `python3 -I tools/enclosure_3mf.py [openscad]`. The 3MF
   is the user's OrcaSlicer project (plates, settings, lid without supports): the tool only refreshes its base and lid
   meshes; close the project in Orca first.

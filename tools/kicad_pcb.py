@@ -2,14 +2,17 @@
 
 Every perfboard hole is a plated pad; parts are stock footprints whose pads are snapped onto the holes board.py gives
 them; bare buses are 0.6 mm tracks on the face they are soldered on (B.Cu on both boards), insulated links 0.5 mm
-tracks on F.Cu routed between the pads; inter-board wires are only their end pads, labelled W# on the silkscreen.
+tracks on F.Cu routed between the pads. In the renders the buses and links are drawn over the tracks on B.SilkS
+(white, solid: the wires to solder, unlike the gold pads), and seen through on F.SilkS (thin dashes); inter-board wires W# are thin dashed B.SilkS lines from
+their pad, through the gap between two hole columns (board.wire_gaps, as renders/wiring.svg), to the front edge (main board) / floor edge (panel).
 Main board: F = component side, B = copper side. Panel: F = outer face (connectors), B = inner face (fuse, BS170,
 NTC front end, buses), so the bottom view is the inner face seen from inside the box.
 Not a board to manufacture: the copper side is made of wires. Grid offsets measured (enclosure.scad
 `main0`, `px0`, `pz0`).
 
-Run from the repository root with the python bundled in the KiCad AppImage (extract it once with --appimage-extract):
-  <squashfs-root>/bin/python3.11 tools/kicad_pcb.py
+Run from the repository root with the python bundled with KiCad:
+  Linux (AppImage, extract it once with --appimage-extract): <squashfs-root>/bin/python3.11 tools/kicad_pcb.py
+  Windows: "C:/Program Files/KiCad/10.0/bin/python.exe" tools/kicad_pcb.py
 -> hardware/kicad/main.kicad_pcb, hardware/kicad/panel.kicad_pcb (+ .kicad_pro).
 """
 import itertools
@@ -21,7 +24,9 @@ import sys
 import board as bd
 import pcbnew
 
-FP_LIBS = os.path.join(os.path.dirname(sys.executable), '..', 'usr', 'share', 'kicad', 'footprints')  # AppImage tree
+FP_LIBS = next(d for d in (os.path.join(os.path.dirname(sys.executable), '..', 'usr', 'share', 'kicad', 'footprints'),  # AppImage
+                           os.path.join(os.path.dirname(sys.executable), '..', 'share', 'kicad', 'footprints'))      # Windows
+               if os.path.isdir(d))
 PAD, DRILL = 1.6, 1.0  # mm: 1.6 leaves room for a 0.5 mm link between two pads at the default 0.2 mm clearance
 BUS_W, LINK_W = 0.6, 0.5
 TEXT = 1.0
@@ -144,6 +149,11 @@ def place(brd, lay, p, back, nets):
     fp.Rotate(a, pcbnew.EDA_ANGLE(-math.degrees(turn), pcbnew.DEGREES_T))
     fp.Move(pt(tx1, ty1) - pads[first].GetPosition())
     fp.Reference().SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))  # refs read horizontally
+    if p['ref'] == 'F1':  # beside its disc, between it and the row numbers (centred, it overprints row 5)
+        (x1, y1), (_, y2) = target[first][0], target[last][0]
+        fp.Reference().SetPosition(pt(x1 + 1.4, (y1 + y2) / 2))
+        fp.Reference().SetTextSize(pt(0.8, 0.8))
+        fp.Reference().SetTextAngle(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
     for num, ((x, y), net) in target.items():
         q = pads[num]
         off = math.hypot(pcbnew.ToMM(q.GetPosition().x) - x, pcbnew.ToMM(q.GetPosition().y) - y)
@@ -189,6 +199,16 @@ def segment(brd, a, c, width, layer):
     brd.Add(s)
 
 
+def dashed(brd, a, c, width, layer):
+    n = math.hypot(c[0] - a[0], c[1] - a[1])
+    on, off = DASH
+    t = 0.0
+    while t < n:
+        e = min(t + on, n)
+        segment(brd, *[(a[0] + (c[0] - a[0]) * f / n, a[1] + (c[1] - a[1]) * f / n) for f in (t, e)], width, layer)
+        t = e + off
+
+
 def track(brd, a, c, width, layer, net):
     t = pcbnew.PCB_TRACK(brd)
     t.SetStart(pt(*a))
@@ -208,6 +228,22 @@ def link_path(lay, a, c):
     side_c, side_r = dr / 2, dc / 2  # half a pitch beside the line of holes
     pts = [(c1, r1), (c1 + dc / 2 + side_c, r1 + dr / 2 + side_r), (c2 - dc / 2 + side_c, r2 - dr / 2 + side_r), (c2, r2)]
     return [lay.xy(*q) for q in pts]
+
+
+WIRE_W, DASH = 0.2, (0.6, 0.4)  # mm: dashed silkscreen line of an inter-board wire (3 fit the 0.94 mm gap)
+
+
+def wire_paths(lay):
+    """Inter-board wires on the sheet: hole -> aside into its gap between two hole columns (board.wire_gaps, the same
+    route as renders/wiring.svg; the sheet x runs the same way as the box x on both boards) -> straight to the edge the
+    wire leaves by (main: y = ORIGIN + h; panel: the back rail's top)."""
+    # panel: the run leaves the face at the back rail's top, 1.5 mm under row 1 (enclosure.scad), not at the floor edge
+    edge = lay.y0 + 1.5 if lay.is_panel else ORIGIN + lay.h
+    out = []
+    for i, ((_, m, p, _, _), dx) in enumerate(zip(bd.WIRES, bd.wire_gaps(lay.is_panel)), 1):
+        x, y = lay.hole(p if lay.is_panel else m)
+        out.append((i, [(x, y), (x + dx, y), (x + dx, edge)]))
+    return out
 
 
 def build(b):
@@ -259,15 +295,22 @@ def build(b):
     for net, pts in b['buses']:
         for a, c in itertools.pairwise(pts):
             track(brd, lay.hole(a), lay.hole(c), BUS_W, pcbnew.B_Cu, nets[net])
-            segment(brd, lay.hole(a), lay.hole(c), BUS_W, pcbnew.B_Mask)  # no mask on it: bare tinned wire look
+            segment(brd, lay.hole(a), lay.hole(c), BUS_W, pcbnew.B_SilkS)  # the bare wire, white over the gold pads
+            dashed(brd, lay.hole(a), lay.hole(c), WIRE_W, pcbnew.F_SilkS)  # seen through from the other face
     for a, c, net, _ in b['links']:
         path = link_path(lay, a, c)
         for p, q in itertools.pairwise(path):
             track(brd, p, q, LINK_W, pcbnew.F_Cu, nets[net])  # F.Cu: it crosses the B.Cu buses
             segment(brd, p, q, LINK_W, pcbnew.B_SilkS)  # where it really lies: over the buses, on the inner face
-    for i, (net, m, p, _, _) in enumerate(bd.WIRES, 1):
-        x, y = lay.hole(p if lay.is_panel else m)
-        text(brd, f'W{i}', x, y - 1.27, pcbnew.B_SilkS)  # soldered on B on both boards
+            dashed(brd, p, q, WIRE_W, pcbnew.F_SilkS)
+    for i, path in wire_paths(lay):
+        x, y = path[0]
+        if lay.is_panel:  # in the floor-edge margin, beside its run: by the hole it would hide under the NTC parts
+            text(brd, f'W{i}', path[2][0] + 1.27, path[2][1] + 1.0, pcbnew.B_SilkS, 0.8)
+        else:
+            text(brd, f'W{i}', x, y - 1.27, pcbnew.B_SilkS, 0.8)  # soldered on B on both boards
+        for a, c in itertools.pairwise(path):
+            dashed(brd, a, c, WIRE_W, pcbnew.B_SilkS)
     for h in b['keepout']:
         x, y = lay.hole(h)
         circle(brd, x, y, 1.3, pcbnew.F_SilkS)
@@ -277,7 +320,7 @@ def build(b):
     n_c, n_r = len(b['cols']), b['rows']
     for layer in (pcbnew.F_SilkS, pcbnew.B_SilkS):
         for r in range(1, n_r + 1):
-            for c in (-1.1, n_c + 0.1):
+            for c in (n_c + 0.1,) if lay.is_panel else (-1.1, n_c + 0.1):  # panel letters: top edge only, as printed
                 text(brd, bd.pos_letter(r) if lay.is_panel else str(r), *lay.xy(c, r), layer)
         for c in range(n_c):
             for r in (0.1, n_r + 0.9) if not lay.is_panel else (-0.2, n_r + 1.2):
