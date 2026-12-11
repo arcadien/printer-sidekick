@@ -17,7 +17,7 @@ comments of `mechanicals/enclosure.scad`.
 
 ## Project checks
 - Pin map: every net of `board.py` (NTC1–3 → A3–A1, light D5, fan 1 D2 / D3 / D4, fan 2 D10 / D11 / D8) matches the README pin
-  table, `assembly.md` (steps 22 and 32, the socket checks; Klipper section) and `sidekick.cfg`.
+  table, `assembly.md` (step 24, the socket checks; Klipper section) and `sidekick.cfg`.
 - Build steps name only sensors / channels that `sidekick.cfg` configures (a commented-out section is not checkable).
 - Pad-per-hole boards: connections are bare buses (MB# main, PB# panel), insulated links (PL#, panel only)
   and inter-board wires (W#) as in `renders/board_links.md`; no doc mentions strip cuts, header pieces or a
@@ -25,7 +25,8 @@ comments of `mechanicals/enclosure.scad`.
 - No link runs under a raised body (Nano: columns E–T, rows 8–14; TO-220; resettable fuse F1; the panel connectors stand on the outer face): `board.py` checks it. The Nano sits
   on rows 8 and 14, columns F–T; nothing on the component side under its body. The build order solders the Nano
   female headers before the main buses and W# ends (onto the joints, copper side), the main-board wire ends before
-  the board goes into the box, the panel's before it stands in its rails; the Nano is plugged in last.
+  the board goes into the box, the panel complete on the bench (connectors, buses, every W# end) before it slides into the lid's groove; the
+  Nano is plugged in just before the lid closes.
 - Kept-free holes: the list in `assembly.md` (*Kept-free holes*: A1, A14, T6) matches `board.py` `keepout` and the
   lid pins of the scad, and the plan legend names every kind (lid pin).
 - Inter-board wires: `assembly.md` uses the W# numbering, colours and sections of `board_links.md` (0.5 mm² for GND_IN,
@@ -38,6 +39,9 @@ comments of `mechanicals/enclosure.scad`.
 - Net names in tables are spelled as in `board.py` (ASCII `-`, real net names, not "fan" / "NTC").
 - Enclosure: the outside size in `assembly.md` matches the scad's `outside_mm` echo; the 3MF holds two objects
   (base, lid); scad ghosts match `board.py` sizes; no part outside the walls the docs don't mention.
+- Enclosure panel mount: the lid carries the front wall (windows, U groove for the panel's top edge), the base a front
+  lip and a floor slot (two chamfered ridges); no doc mentions base panel rails or lid slotted blocks. W# cut lengths in
+  `assembly.md` match `board_links.md` (they include `PANEL_WIRE_SLACK`).
 - Labels never look like hole names: `board_links.md` IDs (MB#, PB#, PL#, W#) are always written with their kind (bus,
   link, wire) or next to a hole pair; hole names next to part refs are always preceded by "hole(s)" / "panel
   hole(s)" ("R1 in holes R2–R1").
@@ -46,5 +50,6 @@ comments of `mechanicals/enclosure.scad`.
 ## Accepted exceptions
 Format: `- <file / item>: <deviation> — <why it is intended> (<date>)`.
 
+- `mechanicals/enclosure.scad` `groove_lip`, `floor_chamfer`: not tagged `MEASURE` — set by slicer line width and geometry, not by a part to measure (2026-12-11)
 - `datasheets/carte.avif`: untracked vendor photo of the Nano — kept out of the repo until the user's own photo
   replaces it (2026-12-07).

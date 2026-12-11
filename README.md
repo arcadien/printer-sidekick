@@ -1,6 +1,6 @@
 # printer-sidekick
 
-Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the embedded Raspberry Pi 4, driving two 12 V fans, one LED bar and three temperature sensors from two small perfboards: a main board, and a panel standing against the box's front wall that carries every outside connection (12 V screw terminal, PC fan headers, JST-XH) ([`hardware/assembly.md`](hardware/assembly.md)). Requirements: `requirements/`; design: [`docs/architecture.md`](docs/architecture.md); bench sheets: `tests/bench/`; shopping list: [`hardware/shopping.md`](hardware/shopping.md).
+Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the embedded Raspberry Pi 4, driving two 12 V fans, one LED bar and three temperature sensors from two small perfboards: a main board, and a panel carried by the lid's front wall (U groove at its top edge, floor slot of the base at its bottom edge) that carries every outside connection (12 V screw terminal, PC fan headers, JST-XH) ([`hardware/assembly.md`](hardware/assembly.md)). Requirements: `requirements/`; design: [`docs/architecture.md`](docs/architecture.md); bench sheets: `tests/bench/`; shopping list: [`hardware/shopping.md`](hardware/shopping.md).
 
 Status (2026-12-08): design done and reviewed ([`audits/`](audits/)), parts to buy; nothing built or flashed yet.
 
@@ -67,4 +67,4 @@ See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi'
 - Resettable fuse: body size (RGEF300 class) and its clearance to Q3 (`ptc` in `mechanicals/enclosure.scad`).
 - BS170 old stock: check the marking on the parts (pinout D G S, onsemi TO-92 datasheet in `datasheets/`).
 - Fan control source: enclosure temperature, MOSFET temperature, or max of both (`fan_generic` now; a `temperature_fan` later).
-- Next steps: buy the parts ([`hardware/shopping.md`](hardware/shopping.md)), measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (listed in [`hardware/assembly.md`](hardware/assembly.md), *Enclosure*), print the enclosure prototype.
+- Next steps: buy the parts ([`hardware/shopping.md`](hardware/shopping.md)), measure the values tagged `MEASURE` in `mechanicals/enclosure.scad` (listed in [`hardware/assembly.md`](hardware/assembly.md), *Enclosure*), print the enclosure prototype (the lid prints outer face down, no supports).
