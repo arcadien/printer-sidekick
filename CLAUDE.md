@@ -14,7 +14,7 @@ state of the current session: `status.md` (read it first when resuming).
   is the user's OrcaSlicer project (plates, settings, lid without supports): the tool only refreshes its base and lid
   meshes; close the project in Orca first.
 - `klipper/sidekick.cfg`: firmware pins (`aux:PDx` / `aux:PCx`).
-- `README.md` (design, circuit, open points), `hardware/assembly.md` (build guide, BOM, wiring table).
+- `README.md` (design, circuit, open points), `hardware/assembly.md` (build guide, wiring table), `hardware/bom.md` (bill of materials), `hardware/shopping.md`.
 - `hardware/review-checklist.md`: project review checklist (used by `/hardware-rbd-extension:hw-review`).
 - `datasheets/`: part datasheets. `datasheets/carte.avif` stays untracked (vendor photo).
 - Parts on hand: `~/SynologyDrive/claude/parts-inventory.md`.

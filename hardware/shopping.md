@@ -1,6 +1,6 @@
 # Shopping list
 
-For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `parts-inventory.md` (2026-12-08);
+For the parts of [`bom.md`](bom.md). Stock checked against `parts-inventory.md` (2026-12-08);
 "check" = not listed there, or a detail to confirm before ordering.
 
 | Part | Spec | Qty | Used for | Status |
@@ -22,7 +22,7 @@ For the parts of [`assembly.md`](assembly.md) (*Parts*). Stock checked against `
 | Arduino Nano type | ATmega328P + CH340G | 1 | U1 | in stock |
 | LED strip | 12 V, 0.48 A/m | ~2 m | light | in stock (length to check) |
 | NTC thermistors | 100k 3950, XH-2 crimped | 3 | J5–J7 | in stock |
-| Wire, heat-shrink, ring terminals, USB cable | as in *Parts* | — | wiring | check |
+| Wire, heat-shrink, ring terminals, USB cable | as in [`bom.md`](bom.md) | — | wiring | check |
 | Cable ties (serflex) | ≤ 3.6 mm wide | 1 + spare | PSU cable, guide on the box's right wall | check |
 | Lid screws | M2.5 × 10, flat head 1 mm high, self-tapping into the printed pillars | 2 | enclosure lid | check |
 
