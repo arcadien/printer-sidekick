@@ -178,17 +178,18 @@ module windows(lid = false) {
 
 label_depth = 0.6;
 label_h = 3.6;                              // cap height; connectors are 7.6 mm apart at the closest
+label_grow = 0.15;                          // strokes +0.3 mm (~0.85 mm, 2 lines): the first layer can't draw thinner ones
 
 module labels() {
     z = zb + H + 2 - label_depth;
     for (c = CONN) translate([c_x(c), o0[1], z]) linear_extrude(label_depth + 1) {
         translate([0, 1.5]) polygon([[0, 0], [-2.2, 3.5], [2.2, 3.5]]);   // arrow to the front wall
         translate([0, 6.5]) rotate(90)
-            text(c[7], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
+            offset(delta = label_grow) text(c[7], size = label_h, font = "Liberation Sans:style=Bold", valign = "center");
     }
     translate([o1[0], nano_c[1], z]) linear_extrude(label_depth + 1) {
         translate([-1.5, 0]) polygon([[0, 0], [-3.5, -2.2], [-3.5, 2.2]]);   // arrow to the USB notch
-        translate([-6.5, 0]) text("USB", size = label_h, font = "Liberation Sans:style=Bold", halign = "right", valign = "center");
+        translate([-6.5, 0]) offset(delta = label_grow) text("USB", size = label_h, font = "Liberation Sans:style=Bold", halign = "right", valign = "center");
     }
 }
 
