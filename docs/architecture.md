@@ -130,14 +130,17 @@ straight gate buses, no crossing.
 
 `mechanicals/enclosure.scad`, two printed parts, implementing [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001):
 
-- **Base**: floor, main board, back and side walls. Its front edge carries a lip (1-2 mm, MEASURE) that the lid's
-  front wall section overlaps, and its edge holds the panel's bottom edge in Z once the lid is closed.
+- **Base**: floor, main board, back and side walls. Its front edge keeps a 1.5 mm lip (`base_lip`) that the lid
+  wall's 0.8 mm outer skin overlaps. A floor U slot, two 1.5 mm ridges with a 0.6 mm 45° lead-in (`floor_ridge`),
+  holds the panel's bottom edge front-to-back once the lid is closed.
 - **Lid**: top plus the whole front wall section that covers the panel, with the connector windows and a U groove
-  (vertical lips) holding the panel. Printed outer face down, groove lips vertical, so no supports.
+  holding the panel's top edge: width panel thickness 1.6 + 0.3 mm (`groove_clr`), depth 2.5 mm (`groove_depth`),
+  vertical lips. The wall's ends overlap the base side walls (no see-through slit). Printed outer face down, so no
+  supports.
 - **Assembly order**: solder the panel completely on the bench, slide it into the lid's groove, wire it to the main
-  board, close the lid. The main-to-panel W# wires get extra length (60-80 mm, MEASURE) so the lid lies open beside
-  the base with the panel connected.
-- Groove width, lip height and wire slack are set on a test print (MEASURE), not facts.
+  board, close the lid. The main-to-panel W# wires get 70 mm extra length (`PANEL_WIRE_SLACK`) so the lid lies
+  open beside the base with the panel connected.
+- All the values above are nominals to check on a test print (MEASURE), not facts.
 
 ## Dependency Injection Map
 
