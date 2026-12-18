@@ -26,8 +26,8 @@ Build steps and wire cut list: [`assembly.md`](assembly.md); what is on hand or 
 | C1–C3 | 3 | 100 nF ceramic, 2.54 mm | NTC filter |
 | — | 1 | JST-XH 2-pin female housing with crimp contacts | light cable (the thermistors are already crimped; fans plug in as they come) |
 | — | ~0.6 m | bare tinned copper wire, ~0.6 mm | buses MB#, PB# (cut list) |
-| — | — | insulated stranded wire: black and brown 0.5 mm²; black, brown, yellow, red 0.14–0.25 mm² | inter-board wires W1–W14 (cut list) |
-| — | — | insulated solid wire, red and brown | 5 V links PL1–PL2 (red), fan "−" links PL3–PL4 (brown) on the panel |
+| — | — | insulated stranded wire: black and brown 0.5 mm²; black, brown, yellow, red (W9, 5 V: add white heat-shrink bands) 0.14–0.25 mm² | inter-board wires W1–W14 (cut list) |
+| — | — | insulated solid wire, red and brown | 5 V links PL1–PL2 (red, add white heat-shrink bands), fan "−" links PL3–PL4 (brown) on the panel |
 | — | — | red / black flexible wire, 0.5 mm²; red / brown flexible wire, 0.25–0.5 mm² | PSU cable (2 A); light cable, 1 A max (lengths `MEASURE`) |
 | — | 1 | USB cable, micro-USB to the Pi's USB-A | length `MEASURE` |
 | — | — | heat-shrink: white (5 V band); label tape or heat-shrink flags for the W# wires flagged in the cut list | markings |

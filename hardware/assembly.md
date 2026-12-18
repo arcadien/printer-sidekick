@@ -102,8 +102,9 @@ bus across them. The panel has none: the lid's groove holds its top edge, the ba
 
 Bill of materials: [`bom.md`](bom.md). Shopping status: [`shopping.md`](shopping.md).
 
-Wire colours (default convention of the `hardware-rbd-extension` plugin): black GND, red 12 V, red with a white band
-5 V, yellow tach, brown PWM, switched "−" (light, fans) and analog. The AKZ692 screw terminals
+Wire colours (project convention): black GND, red 12 V, red with a white band (heat-shrink)
+5 V, yellow tach, brown PWM, switched "−" (light, fans) and analog. W1 (GND_IN, before Q4) and W13 (GND, after Q4) are
+both black but different nets: never swap them, that bypasses the reverse-polarity protection. The AKZ692 screw terminals
 ([drawing](../datasheets/Zeichnung_AKZ692_254_V.jpg), 2.54 mm) are not used.
 
 Minimum wire section per use (a thicker wire is fine; the AWG number goes up as the wire gets thinner):
