@@ -211,6 +211,8 @@ WIRES = [
     ('GND', 'N1', 'A9', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current; A4 is under J1
     ('12V', 'B7', 'E4', 'red', '0.14–0.25 mm²'),       # Q4 gate divider only (~0.13 mA)
 ]
+WIRE_AT = {'main': {m: (i, col) for i, (_, m, _, col, _) in enumerate(WIRES, 1)},   # hole -> wire number, colour
+           'panel': {p: (i, col) for i, (_, _, p, col, _) in enumerate(WIRES, 1)}}
 BOARD['wires'] = [(m, net) for net, m, _, _, _ in WIRES]
 PANEL_BOARD['wires'] = [(p, net) for net, _, p, _, _ in WIRES]
 
@@ -376,8 +378,11 @@ def check(b):
 
 COLOUR = {'red': '#d22', 'black': '#222', 'white': '#fff', 'yellow': '#e6c000', 'brown': '#8b4513', 'green': '#2a2', 'blue': '#24c',
           'grey': '#aaa'}
-LINK_USE = [('black', 'GND'), ('red', '12 V'), ('red/white', '5 V (red, white band)'), ('yellow', 'fan tach'),
+LINK_USE = [('black', 'GND (W1 GND_IN: PSU "-", before Q4; W13 GND: after Q4)'), ('red', '12 V'), ('red/white', '5 V (red, white band)'), ('yellow', 'fan tach'),
             ('brown', 'PWM, switched "-" of the light and fans, analog signals')]
+COLOUR_NOTE = ('Wire colours (project convention): black GND, red 12 V, red with a white band 5 V, yellow fan tach, brown PWM, '
+               'switched "-" (light, fans) and analog. W1 (GND_IN, before Q4) and W13 (GND, after Q4) are both black but '
+               'different nets: swapped, they bypass the reverse-polarity protection.')
 LINK_LEN_EXTRA = 6  # mm: 3 mm bent into each hole
 
 
@@ -389,6 +394,10 @@ def wire(x1, y1, x2, y2, col, width=3):
         out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{COLOUR[band]}" stroke-width="{width / 2}" '
                    f'stroke-dasharray="4 6"/>')
     return out
+
+
+def colour_name(col):
+    return col.replace('/', ', band ')
 
 
 def hole_mm(b, a, c):
@@ -416,16 +425,26 @@ def esc(s):
 
 
 # label placement where the default one collides (render only)
-REF_LEFT = {'R4', 'CR1', 'Q1', 'Q2', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
-PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main D3 / TACH1 wire ends side by side: labels outside the pair
+REF_LEFT = {'R4', 'CR1', 'Q1', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
+REF_LAST_PIN = {'J2', 'J3'}   # ref beside the last pin: a wire end is labelled at the first
+LABEL_DOWN = {'O14', 'E20', 'I4'}   # this label one line lower: clear of the next wire end (W10, W12) or of Q2
+PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1, 'A9': -1}  # main D3 / TACH1 side by side: labels outside the pair; W13 clear of Q5
 
 
 def wire_end(b, h, net, mirror):
     x, y = xy(b, h, mirror)
     side = PAIR_LABEL_SIDE[h] * (-1 if mirror else 1) if h in PAIR_LABEL_SIDE else 1
     lx, anchor = (x - 8, 'end') if side < 0 else (x + 8, 'start')
-    return [f'<path d="M{x},{y - 7}L{x + 7},{y}L{x},{y + 7}L{x - 7},{y}z" fill="none" stroke="#c0c" stroke-width="2"/>',
-            f'<text x="{lx}" y="{y + 12}" font-size="7" fill="#c0c" text-anchor="{anchor}">{esc(net)}</text>']
+    num, col = WIRE_AT['panel' if b is PANEL_BOARD else 'main'][h]
+    base, _, band = col.partition('/')
+    out = [f'<path d="M{x},{y - 8}L{x + 8},{y}L{x},{y + 8}L{x - 8},{y}z" fill="{COLOUR[base]}" stroke="#c0c" stroke-width="1.5"/>']
+    if band:
+        out.append(f'<line x1="{x - 5}" y1="{y}" x2="{x + 5}" y2="{y}" stroke="{COLOUR[band]}" stroke-width="3"/>')
+    if any(h == hp for pt in b['parts'] for hp, _ in pt['pins'].values()):  # a part lead shares the hole
+        out.append(f'<circle cx="{x}" cy="{y}" r="3" fill="{"#555" if mirror else "#fff"}" stroke="#000"/>')
+    out.append(f'<text x="{lx}" y="{y + (21 if h in LABEL_DOWN else 12)}" font-size="7" fill="#a0a" text-anchor="{anchor}" stroke="#fff" stroke-width="2" '
+               f'paint-order="stroke"><tspan font-weight="bold">W{num}</tspan> {esc(net)}</text>')
+    return out
 
 
 def panel(b, mirror):
@@ -503,13 +522,13 @@ def panel(b, mirror):
             continue
         if len(pins) >= 2:
             pts = ' '.join(f'{xy(b, h)[0]},{xy(b, h)[1]}' for h, _ in pins)
-            out.append(f'<polyline points="{pts}" fill="none" stroke="#444" stroke-width="3"/>')
+            out.append(f'<polyline points="{pts}" fill="none" stroke="#999" stroke-width="1.5"/>')
         for pin, (h, net) in pt['pins'].items():
             x, y = xy(b, h)
             out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#000"/>')
             if pt['kind'] in ('to220', 'xh', 'diode', 'to92'):
                 out.append(f'<text x="{x + 6}" y="{y - 4}" font-size="7">{esc(pin)}</text>')
-        x, y = xy(b, pins[0][0])
+        x, y = xy(b, pins[-1 if pt['ref'] in REF_LAST_PIN else 0][0])
         lx, anchor = (x - 6, 'end') if pt['ref'] in REF_LEFT else (x + 6, 'start')
         out.append(f'<text x="{lx}" y="{y + 10}" font-size="9" font-weight="bold" text-anchor="{anchor}">{pt["ref"]}'
                    f'</text>')
@@ -527,25 +546,27 @@ def panel(b, mirror):
 def legend(x, y):
     """Key of the wire colours and marks, under the drawings."""
     out = []
-    for i, (col, use_) in enumerate(LINK_USE):
-        out += wire(x + i * 170, y, x + i * 170 + 24, y, col, 4)
-        out.append(f'<text x="{x + i * 170 + 30}" y="{y + 4}" font-size="11">{esc(use_)}</text>')
+    lx = x
+    for col, use_ in LINK_USE:
+        out += wire(lx, y, lx + 24, y, col, 4)
+        out.append(f'<text x="{lx + 30}" y="{y + 4}" font-size="11">{esc(use_)}</text>')
+        lx += 60 + 6 * len(use_)
     y += 18
     out.append(f'<circle cx="{x + 6}" cy="{y}" r="4" fill="#fff" stroke="#000"/>'
                f'<text x="{x + 16}" y="{y + 4}" font-size="11">part lead</text>'
                f'<line x1="{x + 110}" y1="{y}" x2="{x + 134}" y2="{y}" stroke="#9aa" stroke-width="5"/>'
                f'<text x="{x + 140}" y="{y + 4}" font-size="11">bare tinned bus wire (copper side of the main board, '
                f'inner face of the panel)</text>'
-               f'<path d="M{x + 606},{y - 7}L{x + 613},{y}L{x + 606},{y + 7}L{x + 599},{y}z" fill="none" stroke="#c0c" '
-               f'stroke-width="2"/><text x="{x + 620}" y="{y + 4}" font-size="11">wire to the other board</text>'
+               f'<path d="M{x + 606},{y - 7}L{x + 613},{y}L{x + 606},{y + 7}L{x + 599},{y}z" fill="#fff" stroke="#c0c" '
+               f'stroke-width="2"/><text x="{x + 620}" y="{y + 4}" font-size="11">W# wire end, in its colour</text>'
                f'<rect x="{x + 790}" y="{y - 6}" width="20" height="12" fill="#888" fill-opacity="0.2" stroke="#888"/>'
                f'<text x="{x + 816}" y="{y + 4}" font-size="11">body (panel connectors, TO-220, Nano; fuse in orange)</text>'
                f'<circle cx="{x + 1136}" cy="{y}" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>'
                f'<text x="{x + 1148}" y="{y + 4}" font-size="11">keep free: lid pin</text>')
     y += 18
     out.append(f'<text x="{x}" y="{y + 4}" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, '
-               f'FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2; '
-               f'12V_IN terminal + to fuse F1, 12V after F1, GND_IN terminal - to Q4 drain, Q4G its gate; Dn Nano pins; NTCk '
+               f'FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2;</text>'
+               f'<text x="{x}" y="{y + 18}" font-size="11">12V_IN terminal + to fuse F1, 12V after F1, GND_IN terminal - to Q4 drain, Q4G its gate; Dn Nano pins; NTCk '
                f'divider node; A1-A3 analog pins (after R11-R13).</text>')
     return out
 
@@ -554,7 +575,7 @@ def write_links(path):
     """Cut list of the buses, links and inter-board wires (generated from the hole positions)."""
     rows = ['# Wires of the sidekick boards (generated by tools/board.py, do not edit)', '',
             ('Bare tinned copper wire (~0.6 mm) soldered on every pad it crosses; length = hole to hole + '
-            f'{LINK_LEN_EXTRA} mm. Insulated wire colours: hardware-rbd-extension plugin default convention.'), '',
+            f'{LINK_LEN_EXTRA} mm.'), '', COLOUR_NOTE, '',
             ('Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = the printed edge, not '
             'printed>, A1 = front-left corner (panel side). Panel: <position A..AB><row 1..6>, both printed: letters along '
             'the top long edge (A at the J1 end), numbers on the short edge (1 = floor edge, 6 = top edge, next to A). '
@@ -573,7 +594,7 @@ def write_links(path):
             rows += [f'## {b["name"].capitalize()} board: insulated links', '',
                      '| # | From | To | Net | Colour | Cut length |', '|---|---|---|---|---|---|']
             for i, (a, c, net, col) in enumerate(b['links'], 1):
-                rows.append(f'| {pre}L{i} | {nm(a)} | {nm(c)} | {net} | {col.replace("/", ", band ")} | '
+                rows.append(f'| {pre}L{i} | {nm(a)} | {nm(c)} | {net} | {colour_name(col)} | '
                             f'{hole_mm(b, a, c) + LINK_LEN_EXTRA:.0f} mm |')
             rows.append('')
     rows += ['## Wires between the boards', '',
@@ -585,7 +606,7 @@ def write_links(path):
              '|---|---|---|---|---|---|---|---|']
     for i, (net, m, p, col, sec) in enumerate(WIRES, 1):
         mark = f'W{i} flag, both ends' if [w[3] for w in WIRES].count(col) > 1 else 'colour'  # look-alikes
-        rows.append(f'| W{i} | {net} | {m} | {panel_name(p)} | {col.replace("/", ", band ")} | {sec} | {wire_length(i - 1):.0f} mm | {mark} |')
+        rows.append(f'| W{i} | {net} | {m} | {panel_name(p)} | {colour_name(col)} | {sec} | {wire_length(i - 1):.0f} mm | {mark} |')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(rows) + '\n')
 
@@ -593,21 +614,21 @@ def write_links(path):
 def render(boards, path):
     """Component sides on the left, copper sides (mirrored) on the right."""
     widths = [len(b['cols']) * S + 2 * M + 30 for b in boards]
-    h = max(b['rows'] for b in boards) * S + 2 * M + 110
+    h = max(b['rows'] for b in boards) * S + 2 * M + 124
     total = sum(widths)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * total + 40}" height="{h}" font-family="sans-serif">',
            ('<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" '
            'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>'),
            '<rect width="100%" height="100%" fill="#fff"/>',
-           (f'<text x="{M}" y="{h - 26}" font-size="13">Component side: main board | panel, inner face (seen '
+           (f'<text x="{M}" y="{h - 26}" font-size="12">Component side: main board | panel, inner face (seen '
            f'from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>'),
-           (f'<text x="{total + 40 + M}" y="{h - 26}" font-size="13">Copper side, mirrored: panel outer face | main '
+           (f'<text x="{total + 40 + M}" y="{h - 26}" font-size="12">Copper side, mirrored: panel outer face | main '
            f'board (bare buses)</text>'),
            (f'<text x="{M}" y="{h - 8}" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: '
            f'renders/board_links.md. Hole names: main &lt;column A..T, printed&gt;&lt;row 1..14, '
            f'our convention, 1 = the printed edge&gt;; panel &lt;position A..AB&gt;&lt;row 1..6&gt;, both printed. Both '
            f'boards printed on both faces, mirrored.</text>')]
-    out += legend(M, h - 92)
+    out += legend(M, h - 106)
     for x0, bs, mirror in ((0, boards, False), (total + 40, boards[::-1], True)):
         for b in bs:
             w = len(b['cols']) * S + 2 * M + 30
@@ -707,7 +728,7 @@ def render_wiring(path):
     ez0, ez1 = ZF - 2, ZF + 20 + 2                  # elevation: floor .. panel top
     ey0 = oy + top_h + 90
     Z = lambda z: ey0 + (ez1 - z) * K
-    w = int(X(xmax) + 360)
+    w = int(X(xmax) + 440)
     h = int(Z(ez0) + 60)
 
     def rect(x0, y0, x1, y1, fill, stroke='#555', extra=''):
@@ -770,9 +791,9 @@ def render_wiring(path):
         out.append(txt(X((x0 + x1) / 2), Y(PANEL_Y) + 32, label, 8, fill='#555'))
         xc = (x0 + x1) / 2
         if ref == 'J1':  # wires enter along +x, round the corner, back along the right wall through the tie guide
-            pts = [(X(x1), Y(-23)), (X(o1[0] + 0.9), Y(-23)), (X(o1[0] + 0.9), Y(tie_y)),
-                   (X(o1[0] + 0.9), Y(IN1[1] + WALL + 1))]
-            out += cable([(x - 2, y) for x, y in pts], 'red', 3) + cable([(x + 2, y) for x, y in pts], 'black', 3)
+            for d, col in ((-2.5, 'red'), (2.5, 'black')):  # side by side all the way, red inside the corner
+                xr = X(o1[0] + 0.9) + d
+                out += cable([(X(x1), Y(-23) + d), (xr, Y(-23) + d), (xr, Y(IN1[1] + WALL + 1))], col, 3)
             out.append(txt(X(o1[0] + 4.5), Y(IN1[1] - 2), 'PSU cable, red / black 0.5 mm²', 10, 'start'))
             out.append(txt(X(o1[0] + 4.5), Y(IN1[1] - 2) + 13, '→ printer PSU', 10, 'start'))
             continue
@@ -828,7 +849,7 @@ def render_wiring(path):
     for i, (net, m, p, col, sec) in enumerate(WIRES):
         y = ty + 22 + i * 19
         out += cable([(tx, y - 4), (tx + 22, y - 4)], col, 3 if sec.startswith('0.5') else 2)
-        out.append(txt(tx + 30, y, f'W{i + 1}  {net}: main {m} → panel {panel_name(p)}, {sec}, cut {wire_length(i):.0f} mm',
+        out.append(txt(tx + 30, y, f'W{i + 1}  {net}, {colour_name(col)}: main {m} → panel {panel_name(p)}, {sec}, cut {wire_length(i):.0f} mm',
                        10.5, 'start'))
     y = ty + 22 + len(WIRES) * 19 + 10
     for line in ('Thick line: 0.5 mm² (load current), thin: 0.14–0.25 mm².',
@@ -838,7 +859,9 @@ def render_wiring(path):
                  'keep the wires flat on the floor, between the',
                  'corner posts and the panel, then up its inner face.',
                  f'Cut lengths include that route + {WIRE_SLACK + PANEL_WIRE_SLACK} mm (lid open).',
-                 'External cables: plugs from outside, no tool needed.'):
+                 'W1 and W13 are both black but different nets (before / after Q4).',
+                 'External cables: plugs from outside, no tool needed.',
+                 'Grey (fans, thermistors): their own wire colours, as supplied.'):
         out.append(txt(tx, y, line, 10, 'start', '#555'))
         y += 15
     out.append('</svg>')

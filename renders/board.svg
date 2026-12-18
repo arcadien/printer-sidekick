@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1624" height="806" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1624" height="820" font-family="sans-serif">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#036"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="40" y="780" font-size="13">Component side: main board | panel, inner face (seen from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>
-<text x="872" y="780" font-size="13">Copper side, mirrored: panel outer face | main board (bare buses)</text>
-<text x="40" y="798" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: renders/board_links.md. Hole names: main &lt;column A..T, printed&gt;&lt;row 1..14, our convention, 1 = the printed edge&gt;; panel &lt;position A..AB&gt;&lt;row 1..6&gt;, both printed. Both boards printed on both faces, mirrored.</text>
+<text x="40" y="794" font-size="12">Component side: main board | panel, inner face (seen from inside the box, turned a quarter turn clockwise: row 1 on the floor, position A at the top)</text>
+<text x="872" y="794" font-size="12">Copper side, mirrored: panel outer face | main board (bare buses)</text>
+<text x="40" y="812" font-size="11">Pitch 2.54 mm, double-sided plated pads. Cut lengths: renders/board_links.md. Hole names: main &lt;column A..T, printed&gt;&lt;row 1..14, our convention, 1 = the printed edge&gt;; panel &lt;position A..AB&gt;&lt;row 1..6&gt;, both printed. Both boards printed on both faces, mirrored.</text>
 <line x1="40" y1="714" x2="64" y2="714" stroke="#222" stroke-width="4" stroke-opacity="0.85"/>
-<text x="70" y="718" font-size="11">GND</text>
-<line x1="210" y1="714" x2="234" y2="714" stroke="#d22" stroke-width="4" stroke-opacity="0.85"/>
-<text x="240" y="718" font-size="11">12 V</text>
-<line x1="380" y1="714" x2="404" y2="714" stroke="#d22" stroke-width="4" stroke-opacity="0.85"/>
-<line x1="380" y1="714" x2="404" y2="714" stroke="#fff" stroke-width="2.0" stroke-dasharray="4 6"/>
-<text x="410" y="718" font-size="11">5 V (red, white band)</text>
-<line x1="550" y1="714" x2="574" y2="714" stroke="#e6c000" stroke-width="4" stroke-opacity="0.85"/>
-<text x="580" y="718" font-size="11">fan tach</text>
-<line x1="720" y1="714" x2="744" y2="714" stroke="#8b4513" stroke-width="4" stroke-opacity="0.85"/>
-<text x="750" y="718" font-size="11">PWM, switched "-" of the light and fans, analog signals</text>
-<circle cx="46" cy="732" r="4" fill="#fff" stroke="#000"/><text x="56" y="736" font-size="11">part lead</text><line x1="150" y1="732" x2="174" y2="732" stroke="#9aa" stroke-width="5"/><text x="180" y="736" font-size="11">bare tinned bus wire (copper side of the main board, inner face of the panel)</text><path d="M646,725L653,732L646,739L639,732z" fill="none" stroke="#c0c" stroke-width="2"/><text x="660" y="736" font-size="11">wire to the other board</text><rect x="830" y="726" width="20" height="12" fill="#888" fill-opacity="0.2" stroke="#888"/><text x="856" y="736" font-size="11">body (panel connectors, TO-220, Nano; fuse in orange)</text><circle cx="1176" cy="732" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/><text x="1188" y="736" font-size="11">keep free: lid pin</text>
-<text x="40" y="754" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2; 12V_IN terminal + to fuse F1, 12V after F1, GND_IN terminal - to Q4 drain, Q4G its gate; Dn Nano pins; NTCk divider node; A1-A3 analog pins (after R11-R13).</text>
+<text x="70" y="718" font-size="11">GND (W1 GND_IN: PSU "-", before Q4; W13 GND: after Q4)</text>
+<line x1="424" y1="714" x2="448" y2="714" stroke="#d22" stroke-width="4" stroke-opacity="0.85"/>
+<text x="454" y="718" font-size="11">12 V</text>
+<line x1="508" y1="714" x2="532" y2="714" stroke="#d22" stroke-width="4" stroke-opacity="0.85"/>
+<line x1="508" y1="714" x2="532" y2="714" stroke="#fff" stroke-width="2.0" stroke-dasharray="4 6"/>
+<text x="538" y="718" font-size="11">5 V (red, white band)</text>
+<line x1="694" y1="714" x2="718" y2="714" stroke="#e6c000" stroke-width="4" stroke-opacity="0.85"/>
+<text x="724" y="718" font-size="11">fan tach</text>
+<line x1="802" y1="714" x2="826" y2="714" stroke="#8b4513" stroke-width="4" stroke-opacity="0.85"/>
+<text x="832" y="718" font-size="11">PWM, switched "-" of the light and fans, analog signals</text>
+<circle cx="46" cy="732" r="4" fill="#fff" stroke="#000"/><text x="56" y="736" font-size="11">part lead</text><line x1="150" y1="732" x2="174" y2="732" stroke="#9aa" stroke-width="5"/><text x="180" y="736" font-size="11">bare tinned bus wire (copper side of the main board, inner face of the panel)</text><path d="M646,725L653,732L646,739L639,732z" fill="#fff" stroke="#c0c" stroke-width="2"/><text x="660" y="736" font-size="11">W# wire end, in its colour</text><rect x="830" y="726" width="20" height="12" fill="#888" fill-opacity="0.2" stroke="#888"/><text x="856" y="736" font-size="11">body (panel connectors, TO-220, Nano; fuse in orange)</text><circle cx="1176" cy="732" r="6" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/><text x="1188" y="736" font-size="11">keep free: lid pin</text>
+<text x="40" y="754" font-size="11">Net names: L1G / F1G / F2G gates of Q1 / Q2 / Q3; L1-, FAN1-, FAN2- switched "-" (drains); FANn_PWM control wire at the drain of Q5 / Q6 (BS170, panel); TACHn tach wire at the cathode of CR1 / CR2;</text><text x="40" y="768" font-size="11">12V_IN terminal + to fuse F1, 12V after F1, GND_IN terminal - to Q4 drain, Q4G its gate; Dn Nano pins; NTCk divider node; A1-A3 analog pins (after R11-R13).</text>
 <g transform="translate(0,0)">
 <rect x="29.0" y="29.0" width="440" height="308" fill="#f4ecd8" stroke="#999"/>
 <text x="40" y="20" font-size="10" text-anchor="middle">A</text>
@@ -435,16 +435,16 @@
 <circle cx="150" cy="172" r="4" fill="#fff" stroke="#1a5aa8"/>
 <text x="150" y="185" font-size="7" text-anchor="middle">TX1</text>
 <rect x="163.0" y="229.0" width="106" height="62" fill="#333" fill-opacity="0.2" stroke="#333"/>
-<polyline points="238,260 216,260 194,260" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="238,260 216,260 194,260" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="238" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="244" y="256" font-size="7">G</text>
 <circle cx="216" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="222" y="256" font-size="7">D</text>
 <circle cx="194" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="200" y="256" font-size="7">S</text>
-<text x="232" y="270" font-size="9" font-weight="bold" text-anchor="end">Q2</text>
+<text x="244" y="270" font-size="9" font-weight="bold" text-anchor="start">Q2</text>
 <rect x="273.0" y="229.0" width="106" height="62" fill="#333" fill-opacity="0.2" stroke="#333"/>
-<polyline points="304,260 326,260 348,260" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="304,260 326,260 348,260" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="304" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="310" y="256" font-size="7">G</text>
 <circle cx="326" cy="260" r="4" fill="#fff" stroke="#000"/>
@@ -453,7 +453,7 @@
 <text x="354" y="256" font-size="7">S</text>
 <text x="298" y="270" font-size="9" font-weight="bold" text-anchor="end">Q1</text>
 <rect x="383.0" y="229.0" width="84" height="62" fill="#333" fill-opacity="0.2" stroke="#333"/>
-<polyline points="414,260 436,260 458,260" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="414,260 436,260 458,260" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="414" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="420" y="256" font-size="7">G</text>
 <circle cx="436" cy="260" r="4" fill="#fff" stroke="#000"/>
@@ -462,7 +462,7 @@
 <text x="464" y="256" font-size="7">S</text>
 <text x="408" y="270" font-size="9" font-weight="bold" text-anchor="end">Q3</text>
 <rect x="31.0" y="229.0" width="106" height="62" fill="#333" fill-opacity="0.2" stroke="#333"/>
-<polyline points="62,260 84,260 106,260" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,260 84,260 106,260" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="256" font-size="7">G</text>
 <circle cx="84" cy="260" r="4" fill="#fff" stroke="#000"/>
@@ -470,81 +470,93 @@
 <circle cx="106" cy="260" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="256" font-size="7">S</text>
 <text x="68" y="270" font-size="9" font-weight="bold" text-anchor="start">Q4</text>
-<polyline points="62,216 62,194" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,216 62,194" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="216" r="4" fill="#fff" stroke="#000"/>
 <circle cx="62" cy="194" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="226" font-size="9" font-weight="bold" text-anchor="start">R20</text>
-<polyline points="62,304 62,326" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,304 62,326" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="62" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="314" font-size="9" font-weight="bold" text-anchor="start">R21</text>
-<polyline points="238,194 238,216" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="238,194 238,216" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="238" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="238" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="232" y="204" font-size="9" font-weight="bold" text-anchor="end">R4</text>
-<polyline points="282,194 282,216" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="282,194 282,216" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="282" cy="194" r="4" fill="#fff" stroke="#000"/>
 <text x="288" y="190" font-size="7">A</text>
 <circle cx="282" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="288" y="212" font-size="7">K</text>
 <text x="276" y="204" font-size="9" font-weight="bold" text-anchor="end">CR1</text>
-<polyline points="304,194 304,216" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="304,194 304,216" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="304" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="304" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="310" y="204" font-size="9" font-weight="bold" text-anchor="start">R2</text>
-<polyline points="370,194 370,216" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="370,194 370,216" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="370" cy="194" r="4" fill="#fff" stroke="#000"/>
 <text x="376" y="190" font-size="7">A</text>
 <circle cx="370" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="376" y="212" font-size="7">K</text>
 <text x="376" y="204" font-size="9" font-weight="bold" text-anchor="start">CR2</text>
-<polyline points="414,194 414,216" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="414,194 414,216" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="414" cy="194" r="4" fill="#fff" stroke="#000"/>
 <circle cx="414" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="420" y="204" font-size="9" font-weight="bold" text-anchor="start">R17</text>
-<polyline points="238,304 238,326" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="238,304 238,326" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="238" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="238" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="244" y="314" font-size="9" font-weight="bold" text-anchor="start">R3</text>
-<polyline points="304,304 304,326" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="304,304 304,326" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="304" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="304" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="310" y="314" font-size="9" font-weight="bold" text-anchor="start">R1</text>
-<polyline points="414,304 414,326" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="414,304 414,326" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="414" cy="304" r="4" fill="#fff" stroke="#000"/>
 <circle cx="414" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="420" y="314" font-size="9" font-weight="bold" text-anchor="start">R16</text>
 <circle cx="40" cy="326" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>
 <circle cx="40" cy="40" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>
 <circle cx="458" cy="216" r="7" fill="none" stroke="#06c" stroke-width="2" stroke-dasharray="3 2"/>
-<path d="M84,253L91,260L84,267L77,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="92" y="272" font-size="7" fill="#c0c" text-anchor="start">GND_IN</text>
-<path d="M326,253L333,260L326,267L319,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="334" y="272" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
-<path d="M216,253L223,260L216,267L209,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="224" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
-<path d="M260,209L267,216L260,223L253,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="252" y="228" font-size="7" fill="#c0c" text-anchor="end">D3</text>
-<path d="M282,209L289,216L282,223L275,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="290" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH1</text>
-<path d="M436,253L443,260L436,267L429,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="444" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
-<path d="M436,209L443,216L436,223L429,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="444" y="228" font-size="7" fill="#c0c" text-anchor="start">D11</text>
-<path d="M370,209L377,216L370,223L363,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="378" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
-<path d="M216,33L223,40L216,47L209,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="224" y="52" font-size="7" fill="#c0c" text-anchor="start">5V</text>
-<path d="M326,33L333,40L326,47L319,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="334" y="52" font-size="7" fill="#c0c" text-anchor="start">A3</text>
-<path d="M348,33L355,40L348,47L341,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="356" y="52" font-size="7" fill="#c0c" text-anchor="start">A2</text>
-<path d="M370,33L377,40L370,47L363,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="378" y="52" font-size="7" fill="#c0c" text-anchor="start">A1</text>
-<path d="M326,319L333,326L326,333L319,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="334" y="338" font-size="7" fill="#c0c" text-anchor="start">GND</text>
-<path d="M62,187L69,194L62,201L55,194z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="206" font-size="7" fill="#c0c" text-anchor="start">12V</text>
+<path d="M84,252L92,260L84,268L76,260z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="84" cy="260" r="3" fill="#fff" stroke="#000"/>
+<text x="92" y="272" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W1</tspan> GND_IN</text>
+<path d="M326,252L334,260L326,268L318,260z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="326" cy="260" r="3" fill="#fff" stroke="#000"/>
+<text x="334" y="272" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W2</tspan> L1-</text>
+<path d="M216,252L224,260L216,268L208,260z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="216" cy="260" r="3" fill="#fff" stroke="#000"/>
+<text x="224" y="281" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W3</tspan> FAN1-</text>
+<path d="M260,208L268,216L260,224L252,216z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<text x="252" y="228" font-size="7" fill="#a0a" text-anchor="end" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W4</tspan> D3</text>
+<path d="M282,208L290,216L282,224L274,216z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="282" cy="216" r="3" fill="#fff" stroke="#000"/>
+<text x="290" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W5</tspan> TACH1</text>
+<path d="M436,252L444,260L436,268L428,260z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="436" cy="260" r="3" fill="#fff" stroke="#000"/>
+<text x="444" y="272" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W6</tspan> FAN2-</text>
+<path d="M436,208L444,216L436,224L428,216z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<text x="444" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W7</tspan> D11</text>
+<path d="M370,208L378,216L370,224L362,216z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="370" cy="216" r="3" fill="#fff" stroke="#000"/>
+<text x="378" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W8</tspan> TACH2</text>
+<path d="M216,32L224,40L216,48L208,40z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<line x1="211" y1="40" x2="221" y2="40" stroke="#fff" stroke-width="3"/>
+<circle cx="216" cy="40" r="3" fill="#fff" stroke="#000"/>
+<text x="224" y="52" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W9</tspan> 5V</text>
+<path d="M326,32L334,40L326,48L318,40z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="326" cy="40" r="3" fill="#fff" stroke="#000"/>
+<text x="334" y="52" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W10</tspan> A3</text>
+<path d="M348,32L356,40L348,48L340,40z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="348" cy="40" r="3" fill="#fff" stroke="#000"/>
+<text x="356" y="61" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W11</tspan> A2</text>
+<path d="M370,32L378,40L370,48L362,40z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="370" cy="40" r="3" fill="#fff" stroke="#000"/>
+<text x="378" y="52" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W12</tspan> A1</text>
+<path d="M326,318L334,326L326,334L318,326z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<text x="334" y="338" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
+<path d="M62,186L70,194L62,202L54,194z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="194" r="3" fill="#fff" stroke="#000"/>
+<text x="70" y="206" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W14</tspan> 12V</text>
 </g>
 <g transform="translate(550,0)">
 <rect x="29.0" y="29.0" width="132" height="616" fill="#f4ecd8" stroke="#999"/>
@@ -833,7 +845,7 @@
 <polyline points="106,282 106,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="98" y="276" font-size="8" fill="#603" text-anchor="end">FAN2-</text>
 <rect x="31.0" y="119.0" width="62" height="84" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="62,128 62,150 62,172 62,194" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,128 62,150 62,172 62,194" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="128" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="124" font-size="7">1</text>
 <circle cx="62" cy="150" r="4" fill="#fff" stroke="#000"/>
@@ -842,9 +854,9 @@
 <text x="68" y="168" font-size="7">3</text>
 <circle cx="62" cy="194" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="190" font-size="7">4</text>
-<text x="68" y="138" font-size="9" font-weight="bold" text-anchor="start">J2</text>
+<text x="68" y="204" font-size="9" font-weight="bold" text-anchor="start">J2</text>
 <rect x="31.0" y="229.0" width="62" height="84" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="62,238 62,260 62,282 62,304" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,238 62,260 62,282 62,304" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="238" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="234" font-size="7">1</text>
 <circle cx="62" cy="260" r="4" fill="#fff" stroke="#000"/>
@@ -853,48 +865,48 @@
 <text x="68" y="278" font-size="7">3</text>
 <circle cx="62" cy="304" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="300" font-size="7">4</text>
-<text x="68" y="248" font-size="9" font-weight="bold" text-anchor="start">J3</text>
+<text x="68" y="314" font-size="9" font-weight="bold" text-anchor="start">J3</text>
 <rect x="31.0" y="339.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="62,348 62,370" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,348 62,370" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="348" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="344" font-size="7">1</text>
 <circle cx="62" cy="370" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="366" font-size="7">2</text>
 <text x="68" y="358" font-size="9" font-weight="bold" text-anchor="start">J4</text>
 <rect x="31.0" y="405.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="62,414 62,436" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,414 62,436" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="414" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="410" font-size="7">1</text>
 <circle cx="62" cy="436" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="432" font-size="7">2</text>
 <text x="68" y="424" font-size="9" font-weight="bold" text-anchor="start">J5</text>
 <rect x="31.0" y="471.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="62,480 62,502" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,480 62,502" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="480" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="476" font-size="7">1</text>
 <circle cx="62" cy="502" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="498" font-size="7">2</text>
 <text x="68" y="490" font-size="9" font-weight="bold" text-anchor="start">J6</text>
 <rect x="31.0" y="537.0" width="62" height="40" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="62,546 62,568" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,546 62,568" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="546" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="542" font-size="7">1</text>
 <circle cx="62" cy="568" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="564" font-size="7">2</text>
 <text x="68" y="556" font-size="9" font-weight="bold" text-anchor="start">J7</text>
 <rect x="31.0" y="53.0" width="84" height="62" fill="#888" fill-opacity="0.2" stroke="#888"/>
-<polyline points="84,84 40,84" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="84,84 40,84" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="84" cy="84" r="4" fill="#fff" stroke="#000"/>
 <text x="90" y="80" font-size="7">1</text>
 <circle cx="40" cy="84" r="4" fill="#fff" stroke="#000"/>
 <text x="46" y="80" font-size="7">2</text>
 <text x="90" y="94" font-size="9" font-weight="bold" text-anchor="start">J1</text>
 <rect x="97.0" y="31.0" width="62" height="40" fill="#c60" fill-opacity="0.2" stroke="#c60"/>
-<polyline points="106,40 150,40" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="106,40 150,40" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="106" cy="40" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="40" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="50" font-size="9" font-weight="bold" text-anchor="start">F1</text>
-<polyline points="62,216 84,216 106,216" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,216 84,216 106,216" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="212" font-size="7">D</text>
 <circle cx="84" cy="216" r="4" fill="#fff" stroke="#000"/>
@@ -902,7 +914,7 @@
 <circle cx="106" cy="216" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="212" font-size="7">S</text>
 <text x="68" y="226" font-size="9" font-weight="bold" text-anchor="start">Q5</text>
-<polyline points="62,326 84,326 106,326" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="62,326 84,326 106,326" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="68" y="322" font-size="7">D</text>
 <circle cx="84" cy="326" r="4" fill="#fff" stroke="#000"/>
@@ -910,39 +922,39 @@
 <circle cx="106" cy="326" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="322" font-size="7">S</text>
 <text x="68" y="336" font-size="9" font-weight="bold" text-anchor="start">Q6</text>
-<polyline points="106,436 106,458" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="106,436 106,458" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="106" cy="436" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="458" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="446" font-size="9" font-weight="bold" text-anchor="start">R6</text>
-<polyline points="128,436 128,414" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="128,436 128,414" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="128" cy="436" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="414" r="4" fill="#fff" stroke="#000"/>
 <text x="134" y="446" font-size="9" font-weight="bold" text-anchor="start">C1</text>
-<polyline points="150,436 150,458" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="150,436 150,458" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="150" cy="436" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="458" r="4" fill="#fff" stroke="#000"/>
 <text x="156" y="446" font-size="9" font-weight="bold" text-anchor="start">R11</text>
-<polyline points="106,502 106,524" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="106,502 106,524" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="106" cy="502" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="524" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="512" font-size="9" font-weight="bold" text-anchor="start">R7</text>
-<polyline points="128,502 128,480" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="128,502 128,480" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="128" cy="502" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="480" r="4" fill="#fff" stroke="#000"/>
 <text x="134" y="512" font-size="9" font-weight="bold" text-anchor="start">C2</text>
-<polyline points="150,502 150,524" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="150,502 150,524" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="150" cy="502" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="524" r="4" fill="#fff" stroke="#000"/>
 <text x="156" y="512" font-size="9" font-weight="bold" text-anchor="start">R12</text>
-<polyline points="106,568 106,590" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="106,568 106,590" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="106" cy="568" r="4" fill="#fff" stroke="#000"/>
 <circle cx="106" cy="590" r="4" fill="#fff" stroke="#000"/>
 <text x="112" y="578" font-size="9" font-weight="bold" text-anchor="start">R8</text>
-<polyline points="128,568 128,546" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="128,568 128,546" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="128" cy="568" r="4" fill="#fff" stroke="#000"/>
 <circle cx="128" cy="546" r="4" fill="#fff" stroke="#000"/>
 <text x="134" y="578" font-size="9" font-weight="bold" text-anchor="start">C3</text>
-<polyline points="150,568 150,590" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="150,568 150,590" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="150" cy="568" r="4" fill="#fff" stroke="#000"/>
 <circle cx="150" cy="590" r="4" fill="#fff" stroke="#000"/>
 <text x="156" y="578" font-size="9" font-weight="bold" text-anchor="start">R13</text>
@@ -952,34 +964,46 @@
 <line x1="87" y1="524" x2="87" y2="590" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
 <line x1="109" y1="128" x2="109" y2="172" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
 <line x1="109" y1="238" x2="109" y2="282" stroke="#8b4513" stroke-width="3" stroke-opacity="0.85"/>
-<path d="M40,77L47,84L40,91L33,84z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="96" font-size="7" fill="#c0c" text-anchor="start">GND_IN</text>
-<path d="M62,363L69,370L62,377L55,370z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="382" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
-<path d="M62,121L69,128L62,135L55,128z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="140" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
-<path d="M84,209L91,216L84,223L77,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="92" y="228" font-size="7" fill="#c0c" text-anchor="start">D3</text>
-<path d="M62,165L69,172L62,179L55,172z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="184" font-size="7" fill="#c0c" text-anchor="start">TACH1</text>
-<path d="M62,231L69,238L62,245L55,238z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="250" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
-<path d="M84,319L91,326L84,333L77,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="92" y="338" font-size="7" fill="#c0c" text-anchor="start">D11</text>
-<path d="M62,275L69,282L62,289L55,282z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="294" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
-<path d="M128,451L135,458L128,465L121,458z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="470" font-size="7" fill="#c0c" text-anchor="start">5V</text>
-<path d="M150,451L157,458L150,465L143,458z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="470" font-size="7" fill="#c0c" text-anchor="start">A3</text>
-<path d="M150,517L157,524L150,531L143,524z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="536" font-size="7" fill="#c0c" text-anchor="start">A2</text>
-<path d="M150,583L157,590L150,597L143,590z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="602" font-size="7" fill="#c0c" text-anchor="start">A1</text>
-<path d="M40,209L47,216L40,223L33,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="228" font-size="7" fill="#c0c" text-anchor="start">GND</text>
-<path d="M128,99L135,106L128,113L121,106z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="118" font-size="7" fill="#c0c" text-anchor="start">12V</text>
+<path d="M40,76L48,84L40,92L32,84z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="40" cy="84" r="3" fill="#fff" stroke="#000"/>
+<text x="48" y="96" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W1</tspan> GND_IN</text>
+<path d="M62,362L70,370L62,378L54,370z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="370" r="3" fill="#fff" stroke="#000"/>
+<text x="70" y="382" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W2</tspan> L1-</text>
+<path d="M62,120L70,128L62,136L54,128z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="128" r="3" fill="#fff" stroke="#000"/>
+<text x="70" y="140" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W3</tspan> FAN1-</text>
+<path d="M84,208L92,216L84,224L76,216z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="84" cy="216" r="3" fill="#fff" stroke="#000"/>
+<text x="92" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W4</tspan> D3</text>
+<path d="M62,164L70,172L62,180L54,172z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="172" r="3" fill="#fff" stroke="#000"/>
+<text x="70" y="184" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W5</tspan> TACH1</text>
+<path d="M62,230L70,238L62,246L54,238z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="238" r="3" fill="#fff" stroke="#000"/>
+<text x="70" y="250" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W6</tspan> FAN2-</text>
+<path d="M84,318L92,326L84,334L76,326z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="84" cy="326" r="3" fill="#fff" stroke="#000"/>
+<text x="92" y="338" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W7</tspan> D11</text>
+<path d="M62,274L70,282L62,290L54,282z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="282" r="3" fill="#fff" stroke="#000"/>
+<text x="70" y="294" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W8</tspan> TACH2</text>
+<path d="M128,450L136,458L128,466L120,458z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<line x1="123" y1="458" x2="133" y2="458" stroke="#fff" stroke-width="3"/>
+<text x="136" y="479" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W9</tspan> 5V</text>
+<path d="M150,450L158,458L150,466L142,458z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="150" cy="458" r="3" fill="#fff" stroke="#000"/>
+<text x="158" y="470" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W10</tspan> A3</text>
+<path d="M150,516L158,524L150,532L142,524z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="150" cy="524" r="3" fill="#fff" stroke="#000"/>
+<text x="158" y="536" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W11</tspan> A2</text>
+<path d="M150,582L158,590L150,598L142,590z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="150" cy="590" r="3" fill="#fff" stroke="#000"/>
+<text x="158" y="602" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W12</tspan> A1</text>
+<path d="M40,208L48,216L40,224L32,216z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<text x="32" y="228" font-size="7" fill="#a0a" text-anchor="end" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
+<path d="M128,98L136,106L128,114L120,106z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<text x="136" y="118" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W14</tspan> 12V</text>
 </g>
 <g transform="translate(832,0)">
 <rect x="29.0" y="29.0" width="132" height="616" fill="#e8d2a8" stroke="#999"/>
@@ -1263,34 +1287,46 @@
 <circle cx="62" cy="546" r="3" fill="#555"/>
 <circle cx="40" cy="568" r="3" fill="#555"/>
 <circle cx="40" cy="590" r="3" fill="#555"/>
-<path d="M150,77L157,84L150,91L143,84z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="96" font-size="7" fill="#c0c" text-anchor="start">GND_IN</text>
-<path d="M128,363L135,370L128,377L121,370z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="382" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
-<path d="M128,121L135,128L128,135L121,128z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="140" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
-<path d="M106,209L113,216L106,223L99,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="114" y="228" font-size="7" fill="#c0c" text-anchor="start">D3</text>
-<path d="M128,165L135,172L128,179L121,172z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="184" font-size="7" fill="#c0c" text-anchor="start">TACH1</text>
-<path d="M128,231L135,238L128,245L121,238z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="250" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
-<path d="M106,319L113,326L106,333L99,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="114" y="338" font-size="7" fill="#c0c" text-anchor="start">D11</text>
-<path d="M128,275L135,282L128,289L121,282z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="294" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
-<path d="M62,451L69,458L62,465L55,458z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="470" font-size="7" fill="#c0c" text-anchor="start">5V</text>
-<path d="M40,451L47,458L40,465L33,458z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="470" font-size="7" fill="#c0c" text-anchor="start">A3</text>
-<path d="M40,517L47,524L40,531L33,524z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="536" font-size="7" fill="#c0c" text-anchor="start">A2</text>
-<path d="M40,583L47,590L40,597L33,590z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="48" y="602" font-size="7" fill="#c0c" text-anchor="start">A1</text>
-<path d="M150,209L157,216L150,223L143,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="228" font-size="7" fill="#c0c" text-anchor="start">GND</text>
-<path d="M62,99L69,106L62,113L55,106z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="118" font-size="7" fill="#c0c" text-anchor="start">12V</text>
+<path d="M150,76L158,84L150,92L142,84z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="150" cy="84" r="3" fill="#555" stroke="#000"/>
+<text x="158" y="96" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W1</tspan> GND_IN</text>
+<path d="M128,362L136,370L128,378L120,370z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="370" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="382" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W2</tspan> L1-</text>
+<path d="M128,120L136,128L128,136L120,128z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="128" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="140" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W3</tspan> FAN1-</text>
+<path d="M106,208L114,216L106,224L98,216z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="106" cy="216" r="3" fill="#555" stroke="#000"/>
+<text x="114" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W4</tspan> D3</text>
+<path d="M128,164L136,172L128,180L120,172z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="172" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="184" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W5</tspan> TACH1</text>
+<path d="M128,230L136,238L128,246L120,238z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="238" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="250" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W6</tspan> FAN2-</text>
+<path d="M106,318L114,326L106,334L98,326z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="106" cy="326" r="3" fill="#555" stroke="#000"/>
+<text x="114" y="338" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W7</tspan> D11</text>
+<path d="M128,274L136,282L128,290L120,282z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="282" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="294" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W8</tspan> TACH2</text>
+<path d="M62,450L70,458L62,466L54,458z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<line x1="57" y1="458" x2="67" y2="458" stroke="#fff" stroke-width="3"/>
+<text x="70" y="479" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W9</tspan> 5V</text>
+<path d="M40,450L48,458L40,466L32,458z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="40" cy="458" r="3" fill="#555" stroke="#000"/>
+<text x="48" y="470" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W10</tspan> A3</text>
+<path d="M40,516L48,524L40,532L32,524z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="40" cy="524" r="3" fill="#555" stroke="#000"/>
+<text x="48" y="536" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W11</tspan> A2</text>
+<path d="M40,582L48,590L40,598L32,590z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="40" cy="590" r="3" fill="#555" stroke="#000"/>
+<text x="48" y="602" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W12</tspan> A1</text>
+<path d="M150,208L158,216L150,224L142,216z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<text x="158" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
+<path d="M62,98L70,106L62,114L54,106z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<text x="70" y="118" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W14</tspan> 12V</text>
 </g>
 <g transform="translate(1074,0)">
 <rect x="29.0" y="29.0" width="440" height="308" fill="#e8d2a8" stroke="#999"/>
@@ -1738,33 +1774,45 @@
 <circle cx="194" cy="326" r="3" fill="#555"/>
 <circle cx="84" cy="304" r="3" fill="#555"/>
 <circle cx="84" cy="326" r="3" fill="#555"/>
-<path d="M414,253L421,260L414,267L407,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="422" y="272" font-size="7" fill="#c0c" text-anchor="start">GND_IN</text>
-<path d="M172,253L179,260L172,267L165,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="180" y="272" font-size="7" fill="#c0c" text-anchor="start">L1-</text>
-<path d="M282,253L289,260L282,267L275,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="290" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN1-</text>
-<path d="M238,209L245,216L238,223L231,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="246" y="228" font-size="7" fill="#c0c" text-anchor="start">D3</text>
-<path d="M216,209L223,216L216,223L209,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="208" y="228" font-size="7" fill="#c0c" text-anchor="end">TACH1</text>
-<path d="M62,253L69,260L62,267L55,260z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="272" font-size="7" fill="#c0c" text-anchor="start">FAN2-</text>
-<path d="M62,209L69,216L62,223L55,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="70" y="228" font-size="7" fill="#c0c" text-anchor="start">D11</text>
-<path d="M128,209L135,216L128,223L121,216z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="228" font-size="7" fill="#c0c" text-anchor="start">TACH2</text>
-<path d="M282,33L289,40L282,47L275,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="290" y="52" font-size="7" fill="#c0c" text-anchor="start">5V</text>
-<path d="M172,33L179,40L172,47L165,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="180" y="52" font-size="7" fill="#c0c" text-anchor="start">A3</text>
-<path d="M150,33L157,40L150,47L143,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="158" y="52" font-size="7" fill="#c0c" text-anchor="start">A2</text>
-<path d="M128,33L135,40L128,47L121,40z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="136" y="52" font-size="7" fill="#c0c" text-anchor="start">A1</text>
-<path d="M172,319L179,326L172,333L165,326z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="180" y="338" font-size="7" fill="#c0c" text-anchor="start">GND</text>
-<path d="M436,187L443,194L436,201L429,194z" fill="none" stroke="#c0c" stroke-width="2"/>
-<text x="444" y="206" font-size="7" fill="#c0c" text-anchor="start">12V</text>
+<path d="M414,252L422,260L414,268L406,260z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="414" cy="260" r="3" fill="#555" stroke="#000"/>
+<text x="422" y="272" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W1</tspan> GND_IN</text>
+<path d="M172,252L180,260L172,268L164,260z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="172" cy="260" r="3" fill="#555" stroke="#000"/>
+<text x="180" y="272" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W2</tspan> L1-</text>
+<path d="M282,252L290,260L282,268L274,260z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="282" cy="260" r="3" fill="#555" stroke="#000"/>
+<text x="290" y="281" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W3</tspan> FAN1-</text>
+<path d="M238,208L246,216L238,224L230,216z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<text x="246" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W4</tspan> D3</text>
+<path d="M216,208L224,216L216,224L208,216z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="216" cy="216" r="3" fill="#555" stroke="#000"/>
+<text x="208" y="228" font-size="7" fill="#a0a" text-anchor="end" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W5</tspan> TACH1</text>
+<path d="M62,252L70,260L62,268L54,260z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="62" cy="260" r="3" fill="#555" stroke="#000"/>
+<text x="70" y="272" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W6</tspan> FAN2-</text>
+<path d="M62,208L70,216L62,224L54,216z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<text x="70" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W7</tspan> D11</text>
+<path d="M128,208L136,216L128,224L120,216z" fill="#e6c000" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="216" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W8</tspan> TACH2</text>
+<path d="M282,32L290,40L282,48L274,40z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<line x1="277" y1="40" x2="287" y2="40" stroke="#fff" stroke-width="3"/>
+<circle cx="282" cy="40" r="3" fill="#555" stroke="#000"/>
+<text x="290" y="52" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W9</tspan> 5V</text>
+<path d="M172,32L180,40L172,48L164,40z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="172" cy="40" r="3" fill="#555" stroke="#000"/>
+<text x="180" y="52" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W10</tspan> A3</text>
+<path d="M150,32L158,40L150,48L142,40z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="150" cy="40" r="3" fill="#555" stroke="#000"/>
+<text x="158" y="61" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W11</tspan> A2</text>
+<path d="M128,32L136,40L128,48L120,40z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="128" cy="40" r="3" fill="#555" stroke="#000"/>
+<text x="136" y="52" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W12</tspan> A1</text>
+<path d="M172,318L180,326L172,334L164,326z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<text x="180" y="338" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
+<path d="M436,186L444,194L436,202L428,194z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
+<circle cx="436" cy="194" r="3" fill="#555" stroke="#000"/>
+<text x="444" y="206" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W14</tspan> 12V</text>
 </g>
 </svg>
