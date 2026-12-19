@@ -2,7 +2,7 @@
 
 Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the embedded Raspberry Pi 4, driving two 12 V fans, one LED bar and three temperature sensors from two small perfboards: a main board, and a panel carried by the lid's front wall (U groove at its top edge, floor slot of the base at its bottom edge) that carries every outside connection (12 V screw terminal, PC fan headers, JST-XH) ([`hardware/assembly.md`](hardware/assembly.md)). Requirements: `requirements/`; design: [`docs/architecture.md`](docs/architecture.md); bench sheets: `tests/bench/`; shopping list: [`hardware/shopping.md`](hardware/shopping.md).
 
-Status (2026-12-08): design done and reviewed ([`audits/`](audits/)), parts to buy; nothing built or flashed yet.
+Status (2026-12-19): being built; the three temperature inputs read room temperature on USB power alone, with a throwaway test sketch. Klipper not flashed, 12 V side not tested, no bench sheet passed yet ([`status.md`](status.md)).
 
 ## Repository
 
@@ -59,7 +59,7 @@ DS18B20 is not an option on the Nano: Klipper supports it only through the Linux
 
 ## Klipper config (draft)
 
-See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi's own Klipper checkout (`make menuconfig` → atmega328p, 16 MHz, serial at 250000 baud), otherwise Klipper refuses to start on version mismatch. Flash over the Nano's USB: `avrdude -p atmega328p -c arduino -P /dev/ttyUSB0 -b 57600 -U flash:w:out/klipper.elf.hex:i` (`-b 115200` if the bootloader is Optiboot, the "new bootloader" Nanos).
+See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi's own Klipper checkout (`make menuconfig` → atmega328p, 16 MHz, serial at 250000 baud), otherwise Klipper refuses to start on version mismatch. Flash over the Nano's USB: `avrdude -p atmega328p -c arduino -P /dev/ttyUSB0 -b 115200 -U flash:w:out/klipper.elf.hex:i` (this Nano has the "new bootloader", Optiboot; an old-bootloader one needs `-b 57600`).
 
 ## Open questions
 

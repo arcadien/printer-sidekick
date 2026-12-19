@@ -1,6 +1,6 @@
-# Status (2026-12-09)
+# Status (2026-12-19)
 
-Hand-over note for the next session. Design done, parts to buy, nothing built or flashed yet.
+Hand-over note for the next session. Being built: temperature inputs working, Klipper not flashed, 12 V side not tested.
 
 - Design: `README.md` (circuit, open questions), `docs/architecture.md` (decisions), `hardware/assembly.md` (build),
   `tools/board.py` (source of truth for both boards).
@@ -11,6 +11,10 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
 - 2026-12-09: J1 is the TE 282837-2, turned 90° (pins stacked at panel position C, wire entry toward the right
   short side through a corner notch, cable-tie guide on the right wall); enclosure thin features thickened for slicing.
   Feedback-originated changes: `audits/feedback.md`.
+- 2026-12-19, first power-up on USB alone, no 12 V: a throwaway sketch (not in the repo) read the three 100k 3950
+  probes together, J5 (A3) 21.4 °C, J6 (A2) 20.5–20.7 °C, J7 (A1) 20.3–20.9 °C, no reference thermometer; inputs
+  left empty read open. This is not the bench sheet FUNC-NTC-001 (accuracy 20–100 °C, short, Klipper errors), still
+  to run. The Nano holds that sketch until Klipper is flashed; its bootloader takes uploads at 115200 baud.
 - `datasheets/carte.avif`: vendor photo of the Nano, **keep untracked** (it lives on the Windows machine only, so it
   is absent from this checkout: not an error).
 
@@ -41,5 +45,5 @@ Hand-over note for the next session. Design done, parts to buy, nothing built or
 
 ## Next
 
-Buy (`hardware/shopping.md`), measure, print the enclosure prototype, build (`assembly.md`), then the bench sheets
-(`tests/bench/`).
+Flash Klipper (`assembly.md` step 27), read the three probes in Klipper, then the rest of `assembly.md` (12 V side) and
+the bench sheets (`tests/bench/`).
