@@ -32,7 +32,6 @@ Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = th
 
 | # | Net | Path | Cut length |
 |---|---|---|---|
-| PB1 | 12V_IN | A4 - A3 - C3 | 14 mm |
 | PB2 | 12V | A6 - C6 - C5 | 14 mm |
 | PB3 | 12V | O5 - C5 | 36 mm |
 | PB4 | 12V | O5 - O2 | 14 mm |
@@ -70,7 +69,7 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 
 | # | Net | Main board | Panel | Colour | Section | Cut length | Marking |
 |---|---|---|---|---|---|---|---|
-| W1 | GND_IN | C4 | C1 | black | 0.5 mm² | 158 mm | W1 flag, both ends |
+| W1 | GND_IN | C4 | A1 | black | 0.5 mm² | 164 mm | W1 flag, both ends |
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 148 mm | W2 flag, both ends |
 | W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 143 mm | W3 flag, both ends |
 | W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 136 mm | W4 flag, both ends |
