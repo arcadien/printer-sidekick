@@ -33,7 +33,8 @@ Hand-over note for the next session. Being built: temperature inputs working, Kl
   `groove_clr` 0.3, `groove_depth` 2.5 (scad), `PANEL_WIRE_SLACK` 70 mm (`tools/board.py`, every W# +70 mm, 121–217
   mm). Front wall `wall_f` 2.8 mm (panel 0.8 mm inward, F1–Q3 margin now 0.175 mm). Check on the print: row-1 joints clear the floor slot's back ridge; the lid's 1.2 mm outer skin below
   the groove lip.
-- `parts-inventory.md` (Synology): add the IRLZ44N, screw terminals, PTCs once received and measured.
+- 2026-12-25: J1 screw terminal, IRLZ44N, F1, LP300 strap and spare BS170 received; the Molex 47053-1000 fan headers
+  (J2, J3) not yet. `parts-inventory.md` (Synology): add the received parts once measured.
 
 ## Open design points
 
