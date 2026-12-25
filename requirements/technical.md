@@ -11,7 +11,7 @@
 
 **Dependencies:** none
 
-**Description:** The fans and the LED bar are supplied from an external 12 V source through a 2-pole screw terminal on the device, separate from the USB supply of the logic, so that the power wiring needs no crimping and the USB port never carries load current. A 3 A fuse on the device protects the input (1 A LED + 2 × 0.5 A fans, with margin). The 12 V ground is shared with the logic ground.
+**Description:** The fans and the LED bar are supplied from an external 12 V source through a 2-pole screw terminal on the device, separate from the USB supply of the logic, so that the power wiring needs no crimping and no load current is drawn from the USB supply. The USB ground, tied to the 12 V ground through the host, may carry a small share of the return current in parallel with the device's return path; that share is accepted and bounded in the architecture. A 3 A fuse on the device protects the input (1 A LED + 2 × 0.5 A fans, with margin). The 12 V ground is shared with the logic ground.
 
 ### TECH-PWR-002
 
