@@ -7,8 +7,8 @@ Build steps and wire cut list: [`assembly.md`](assembly.md); what is on hand or 
 
 | Ref | Qty | Part | Note |
 |---|---|---|---|
-| — | 1 | perfboard 20 × 14 holes (60 × 40 mm), double-sided, pad per hole | main board (on hand) |
-| — | 1 | perfboard 28 × 6 holes (80 × 20 mm), double-sided, pad per hole | panel (on hand) |
+| — | 1 | perfboard 20 × 14 holes (60 × 40 mm), double-sided, pad per hole | main board (on hand); the 4 × 6 cm board of a common 4-board set (2 × 8, 3 × 7, 4 × 6, 5 × 7 cm, sold on Amazon for example; photo `datasheets/plaquettes.jpg`) |
+| — | 1 | perfboard 28 × 6 holes (80 × 20 mm), double-sided, pad per hole | panel (on hand); the 2 × 8 cm board of the same set: a ~5.5 mm margin past position A, which carries J1's body |
 | U1 | 1 | Arduino Nano type, ATmega328P + CH340G, 5 V, micro-USB | ATmega328P and 16 MHz crystal checked on the received board |
 | — | 2 | 15-pin female header, 2.54 mm | Nano socket, rows 8 and 14, columns F–T |
 | Q1, Q2, Q3, Q4 | 4 | IRLZ44N, TO-220 (logic-level) | light (1 A), fan 1, fan 2 (0.5 A), Q4 reverse-polarity switch in the 12 V return (2 A): RDS(on) ≤ 25 mΩ at VGS 5 V, ≤ 25 mW (Q1–Q3), ≤ 0.1 W (Q4), no heatsink. Pins G D S, tab = drain. Standing, leads ~2 mm above the board. Datasheet in `datasheets/`. |
@@ -25,7 +25,7 @@ Build steps and wire cut list: [`assembly.md`](assembly.md); what is on hand or 
 | R20, R21 | 2 | 47 kΩ | Q4 gate divider (VGS ≈ 6 V at 12 V), main board |
 | C1–C3 | 3 | 100 nF ceramic, 2.54 mm | NTC filter |
 | — | 1 | JST-XH 2-pin female housing with crimp contacts | light cable (the thermistors are already crimped; fans plug in as they come) |
-| — | ~0.6 m | bare tinned copper wire, ~0.6 mm | buses MB#, PB# (cut list) |
+| — | ~1 m | bare tinned copper wire, ~0.6 mm | buses MB#, PB# (cut list: 0.6 m, plus margin) |
 | — | — | insulated stranded wire: black and brown 0.5 mm²; black, brown, yellow, red (W9, 5 V: add white heat-shrink bands) 0.14–0.25 mm² | inter-board wires W1–W14 (cut list) |
 | — | — | insulated solid wire, red and brown | 5 V links PL1–PL2 (red, add white heat-shrink bands), fan "−" links PL3–PL4 (brown) on the panel |
 | — | — | red / black flexible wire, 0.5 mm²; red / brown flexible wire, 0.25–0.5 mm² | PSU cable (2 A); light cable, 1 A max (lengths `MEASURE`) |
