@@ -5,6 +5,8 @@ Feedback (user remarks, measurements, bench results) that started a change, newe
 
 | Date | Feedback | Change | Commits |
 |------|----------|--------|---------|
+| 2026-12-25 | J1 moved from panel position C to A on the board: the panel has a margin past A (`datasheets/plaquettes.jpg`), the terminal fits | J1 + on A3, − on A1, body over positions A–B and the margin; W1 panel end A1 (164 mm); KiCad panel and renders regenerated; printed box kept (J1's old window still fits, label 5 mm off until the next reprint) | 1e939de, 3caca60, this docs commit |
+| 2026-12-25 | F1: one lead bent and soldered directly onto a J1 pin | F1 lead 1 on J1 +'s pin (lap joint, hole A4 empty), lead 2 in A6; bus PB1 removed, the other PB# keep their numbers; F1 fitted right after J1 (step 16); KiCad fuse footprint at 7.5 mm pitch | 1e939de, 3caca60, this docs commit |
 | 2026-12-12 | Engraved labels on the lid's bed face print as dots: the first layer does not extrude them, even with strokes +0.3 mm | Labels moved to the lid front wall outer face (vertical in print), short: 12V F1 F2 LED T1 T2 T3; none on the bed face, no USB label | e48bcb7, c0de444, 24d2acd |
 | 2026-12-11 | Sliced lid (Orca screenshot): one-layer strip bridging the connector windows, tree supports under it; notched wall OK if rigid | Lid windows open as one notch through the wall's free edge, the base lip (1.6 mm) closes their bottom; fingers under 3 mm merged; nothing under 3 layers (assert) | 39f7772, 95377ed, d96c122 |
 | 2026-12-11 | Lid front wall too thin: move the connectors and terminal into the box | Front wall 2.8 mm (`wall_f`), 1.2 mm skin over the lip; panel 0.8 mm inward (F1–Q3 margin 0.175 mm) | 9dc4c5a, 160a2f9, fea1766 |

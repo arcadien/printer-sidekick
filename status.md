@@ -8,8 +8,12 @@ Hand-over note for the next session. Being built: temperature inputs working, Kl
   baseline `6d3393e`: `git log 6d3393e..`. Pushed state: `git log origin/main`.
 - Second review `audits/review-2026-12-08-2.md` (baseline `3531b3e`): all 5 findings closed (1 accepted, 2-5 fixed
   2026-12-25).
-- 2026-12-09: J1 is the TE 282837-2, turned 90° (pins stacked at panel position C, wire entry toward the right
-  short side through a corner notch, cable-tie guide on the right wall); enclosure thin features thickened for slicing.
+- 2026-12-09: J1 is the TE 282837-2, turned 90° (pins stacked, wire entry toward the right short side through a
+  corner notch, cable-tie guide on the right wall); enclosure thin features thickened for slicing. 2026-12-25, as
+  built: J1 moved from position C to A (+ A3, − A1, W1 on A1), its body over the panel's margin past A; it fits.
+  F1's lead 1 soldered straight onto J1's + pin (no PB1 any more, hole A4 empty). The printed box and
+  `enclosure.scad` / `enclosure.3mf` keep J1's window and `12V` label from position C: J1 at A still fits (window
+  5 mm wider than needed, label 5 mm left of J1); move them to position 1 at the next reprint.
   Feedback-originated changes: `audits/feedback.md`.
 - 2026-12-19, first power-up on USB alone, no 12 V: a throwaway sketch (not in the repo) read the three 100k 3950
   probes together, J5 (A3) 21.4 °C, J6 (A2) 20.5–20.7 °C, J7 (A1) 20.3–20.9 °C, no reference thermometer; inputs

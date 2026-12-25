@@ -12,7 +12,7 @@ Two double-sided pad-per-hole perfboards (2.54 mm pitch, 1.0 mm holes, plated th
   positions `A..Z, AA, AB` along the long edge (the printed letters, A at the J1 end = right end seen from the
   front), rows `1..6` across, 1 on the floor edge, 6 on the top edge (printed on the short edge, 6 next to A). Both
   faces are printed, mirrored: a hole has the same name from either face. Hole A sits 5.5 mm from its short edge,
-  row 1 3.5 mm from the floor edge. Example: J1 + is hole C3.
+  row 1 3.5 mm from the floor edge. Example: J1 + is hole A3.
 
 No copper joins the pads: every connection is a bare tinned bus wire (~0.6 mm) soldered on each pad it crosses
 (copper side of the main board, inner face of the panel), an insulated link (four on the panel: two 5 V, two fan "−"; none on
@@ -62,11 +62,12 @@ under it (columns E–T, rows 8–14).
 
 Outer face, pins on panel row 2; connector bodies cover rows 1–3 (J1: rows 1–4), so the inner-face parts sit in rows 4–6, or in
 rows 1–4 of a free position between connectors (Q5 at I and Q6 at N, rows 2–4). One free position between connectors.
-J1 is turned 90°: pins stacked at position C (+ on row 3, − on row 1), its body over positions B–D, rows 1–4.
+J1 is turned 90°: pins stacked at position A (+ on row 3, − on row 1), its body over positions A–B, rows 1–4, and
+over the board's margin past A (wire-entry face 0.6 mm inside the board edge).
 
 | Ref | Positions | Pin 1 → n | Use |
 |---|---|---|---|
-| J1 | B–D (pins C3, C1) | 12V_IN (+), GND_IN (−) | 12 V in, 2-pole screw terminal, 5.08 mm, turned 90°, pins stacked (+ on top), side wire entry toward the right short side, screws to the front |
+| J1 | A–B (pins A3, A1) | 12V_IN (+), GND_IN (−) | 12 V in, 2-pole screw terminal, 5.08 mm, turned 90°, pins stacked (+ on top), side wire entry toward the right short side, screws to the front |
 | J2 | E–H | FAN1-, 12V, TACH1, FAN1_PWM | fan 1, 4-pin PC fan header (2- and 3-pin plugs use pins 1–2 / 1–3) |
 | J3 | J–M | FAN2-, 12V, TACH2, FAN2_PWM | fan 2, same |
 | J4 | O–P | 12V, L1- | light (12 V LED bar, 1 A max), JST-XH 2 |
@@ -74,12 +75,12 @@ J1 is turned 90°: pins stacked at position C (+ on row 3, − on row 1), its bo
 | J6 | U–V | GND, NTC2 | thermistor 2 (TEMP 2) |
 | J7 | X–Y | GND, NTC3 | thermistor 3 (TEMP 3) |
 
-12 V path: J1 + (hole C3) → bus PB1 (C3 – A3 – A4) → F1 (holes A4 → A6, resettable fuse standing on the inner face) → buses PB2–PB6
+12 V path: J1 + (hole A3) → F1 (lead 1 soldered onto J1's + pin, lead 2 in hole A6, resettable fuse standing on the inner face) → buses PB2–PB6
 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2); wire W14 takes the 12 V from hole D5 to Q4's gate divider on the
-main board. Return: J1 − (hole C1) is not on the panel GND: wire W1 (0.5 mm²) takes it to Q4's drain on the main
+main board. Return: J1 − (hole A1) is not on the panel GND: wire W1 (0.5 mm²) takes it to Q4's drain on the main
 board; the panel GND bus PB9 (NTC grounds) reaches the main GND through wire W13 (hole I1). F1's disc stands at position A: keep holes B4–B6 free
 of standing parts. Its body (~11 mm wide, `MEASURE`) sticks up to ~19 mm out of the inner face (seated on its leads' kink) toward Q3, ~2 mm clear by
-estimate: check with the boards in the box before soldering it; if it touches, bend it on its leads away from Q3.
+estimate: checked at step 25; if it touches, bend it on its leads away from Q3.
 
 Fan control wires: Q5 (BS170, fan 1) standing in holes I2 I3 I4 = D G S, Q6 (fan 2) in holes N2 N3 N4; drain buses
 PB7 / PB8 to J2 / J3 pin 4 (holes H2, M2); the gates take the wires W4 / W7 (D3 / D11). Each source goes to its
@@ -193,11 +194,7 @@ named in a check mean the pad of their hole (table in *Panel*). Keep the row-1 j
 solder blob, leads flush): the floor slot's back ridge (1.5 mm, `floor_ridge`, `MEASURE`) stands against that face
 once the lid is closed.
 
-13. **F1** (resettable fuse), standing on the inner face, panel holes A4 and A6, disc at position A (holes B4–B6 stay
-    free of standing parts). Its body (~11 mm wide, `MEASURE`) sticks up ~19 mm toward Q3, ~2 mm clear by estimate
-    (checked at step 25). J1's body corner covers the edge of A4's pad (~0.6 mm): solder the A4 lead on the inner face
-    only, cut it flush on the outer face, no solder there (J1 sits flat on it at step 16). *Check:* under 0.1 Ω from
-    A4 to A6.
+13. **F1** (resettable fuse): fitted at step 16, right after J1, because its lead 1 is soldered onto J1's + pin.
 14. **Q5, Q6** (BS170), standing: Q5 in panel holes I2 I3 I4, Q6 in N2 N3 N4 = D G S, flat face toward you, leads
     down. Check that order on the datasheet of the stock part first (a 2N7000 is S G D). *Check:* gate to source
     open; drain to source open with + on the drain, ~0.5 V with + on the source.
@@ -210,9 +207,13 @@ once the lid is closed.
     | 10 kΩ series | R11, S6–T6 | R12, V6–W6 | R13, Y6–Z6 |
 
     *Check:* each resistor reads its value.
-16. **Connectors J1–J7** on the outer face, soldered on the inner face. J1: drill its two holes C3, C1 to
-    1.1–1.2 mm (flat pins), then fit it turned 90°, + in C3, − in C1, wire entry toward position A (the box's right
-    short side), screws to the front; it sits flat over F1's cut A4 lead. J2, J3: cut the polarizing peg flush (it
+16. **Connectors J1–J7** on the outer face, soldered on the inner face. J1: drill its two holes A3, A1 to
+    1.1–1.2 mm (flat pins), then fit it turned 90°, + in A3, − in A1, wire entry toward position A (the box's right
+    short side), screws to the front; hole A4 stays empty (J1's body top edge runs over its centre). Then **F1**,
+    standing on the inner face, disc at position A (holes B4–B6 stay free of standing parts): lead 2 in hole A6, lead 1
+    bent down onto J1's + pin where it leaves the inner face (hole A3) and soldered along it, not in a hole of its own.
+    Its body (~11 mm wide, `MEASURE`) sticks up ~19 mm toward Q3, ~2 mm clear by estimate (checked at step 25).
+    *Check:* under 0.1 Ω from J1 + (A3) to A6. J2, J3: cut the polarizing peg flush (it
     sits 2.16 mm off the pin row, between two holes); lock wall up toward the lid, so seen from outside Molex circuit
     1 lands on the right, on hole E (J2) / J (J3) = pin 1, FANn-. J4–J7: pins on row 2. *Check:* each one sits flat
     in its holes; no continuity between neighbouring connector pins.
@@ -220,24 +221,24 @@ once the lid is closed.
     red with white bands, insulated: they cross the GND and node buses. *Check:* continuity between panel holes I1,
     R2, U2, X2 (GND) and between T3, W3, Z3 (5 V); 5 V to GND open; each thermistor pin 2 (panel holes S2, V2, Y2)
     reads 47 kΩ to T3 and 10 kΩ to its T6, W6, Z6.
-18. **12 V buses** PB1–PB6 (inner face, onto the connector joints). *Check:* continuity from J1 + (panel hole C3) to
-    F1 (A4); continuity between panel holes A6, D5, F2, K2, O2 (12 V after F1); C3 to A6 still under 0.1 Ω.
+18. **12 V buses** PB2–PB6 (inner face, onto the connector joints; there is no PB1, F1 sits on J1's pin). *Check:*
+    continuity between panel holes A6, D5, F2, K2, O2 (12 V after F1); A3 to A6 still under 0.1 Ω.
 19. **Fan buses** PB7, PB8, PB19–PB22, then the **fan "−" links** PL3 (E4–G4) and PL4 (J4–L4), brown, insulated:
     they cross the 12 V buses PB5 / PB6. *Check:* continuity H2–I2 (J2 pin 4 to Q5 drain), M2–N2 (J3 pin 4 to Q6
     drain), E2–I4 (J2 pin 1 to Q5 source), J2–N4 (J3 pin 1 to Q6 source); E2 and J2 to the 12 V bus: open; Q5 open
     from H2 (+) to E2, ~0.5 V with + on E2 (body diode), Q6 the same from M2 to J2: not a short.
-20. **Panel ends of W1–W14**, on the inner face: W1 C1, W2 P2, W3 E2, W4 I3, W5 G2, W6 J2, W7 N3, W8 L2, W9 T5, W10
+20. **Panel ends of W1–W14**, on the inner face: W1 A1, W2 P2, W3 E2, W4 I3, W5 G2, W6 J2, W7 N3, W8 L2, W9 T5, W10
     T6, W11 W6, W12 Z6, W13 I1, W14 D5. Lead each one straight off the face toward the main board (the back), at the
     height of its hole: never bent up over row 6 (the top edge goes into the lid's groove, a wire there is pinched
     under its lip) nor down to the floor edge (trapped by the floor slot's back ridge). *Check:* each flag's W number
     matches its panel hole.
 21. **Across the boards** (unpowered):
     - continuity: panel hole I1 to main hole N1 (GND), T5 to main I14 (5 V), T6, W6, Z6 to main N14, O14, P14;
-      panel 12 V (A6) to main hole B7; J1 − (panel hole C1) to main hole C4 (Q4 drain); J4 pin 2 (panel hole P2) to
+      panel 12 V (A6) to main hole B7; J1 − (panel hole A1) to main hole C4 (Q4 drain); J4 pin 2 (panel hole P2) to
       main hole N4; J2 pin 1 (E2) to main hole I4; J3 pin 1 (J2) to main hole S4; main hole K6 to Q5 gate (panel hole
       I3), main S6 to Q6 gate (panel hole N3); J2 pin 3 (G2) to main hole L6, J3 pin 3 (L2) to P6;
-    - J1 − (panel hole C1) to GND (panel hole I1): ~0.5 V in diode mode with + on GND (Q4 body diode), open with + on
-      C1;
+    - J1 − (panel hole A1) to GND (panel hole I1): ~0.5 V in diode mode with + on GND (Q4 body diode), open with + on
+      A1;
     - ~94 kΩ (R20 + R21) from panel hole D5 to GND;
     - panel holes I4 and N4 to GND: open with + on I4 / N4, ~0.5 V (Q2 / Q3 body diode) with + on GND.
 
@@ -356,7 +357,7 @@ down, outer face on the plate, no supports), regenerated with `python3 -I tools/
   groove and slot width = panel 1.6 mm + `groove_clr` 0.3 mm (`MEASURE`). The lid prints outer face down, no
   supports. The lid's front wall is 2.8 mm (`wall_f`), its outer skin over the base lip 1.2 mm. Thin point:
   the panel's row-1 joints on the inner face must clear the slot's back ridge. J1's window (9.2 × 11.2 mm over the 8.2 × 10.16 mm body) runs on
-  through the box's front-right corner: a notch in the right wall, 3.2 mm along it, z −5.04 to 6.12, so the PSU wires
+  through the box's front-right corner: a notch in the right wall, 2.9 mm along it, z −5.04 to 6.12, so the PSU wires
   come in flat from the right into the terminal's side entry. The terminal screws face the front, outside the box: no
   hole in the lid.
 - Right wall, outer face, tunnel centre ~12 mm behind the front corner: a cable-tie guide (block 3.8 × 8 × 10 mm, vertical tunnel
