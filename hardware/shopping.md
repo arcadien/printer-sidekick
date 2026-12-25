@@ -7,7 +7,7 @@ For the parts of [`bom.md`](bom.md). Stock checked against `parts-inventory.md` 
 |---|---|---|---|---|
 | Screw terminal | TE 282837-2, 2-pole, 5.08 mm pitch, side wire entry, PCB | 1 | J1, 12 V in | received 2026-12-25 (drawing in `datasheets/`) |
 | IRLZ44N | N-MOSFET, logic-level, TO-220 | 4 | Q1 light, Q2 / Q3 fans, Q4 reverse polarity | received 2026-12-25 |
-| Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | 1 + spare | F1 | received 2026-12-25 |
+| Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch: ESKA FRG300-16F (`datasheets/fiche-technique-524788-eska-frg300-16f-ptc-3a-16v.pdf`) | 1 + spare | F1 | received 2026-12-25 |
 | PTC strap fuse | ESKA LP300: hold 3 A, trip 6.3 A, 24 V, nickel tabs (Conrad reference to find; FLT070F is the 0.7 A of the series) | 1 + spare | PSU cable, at the PSU's V+ | received 2026-12-25 |
 | Adhesive-lined heat-shrink | Ø 12 mm, 3:1 (the strap is 13.3 mm wide) | ~5 cm | PSU cable | check |
 | PC fan header | 4-pin, 2.54 mm, vertical, keyed (Molex 47053 style): Molex 47053-1000, KK 254 vertical header with friction lock, 4 circuits, 3.50 mm PC tail, €3.20 for 5 | 2 (pack of 5) | J2, J3 | **not received yet** (drawing in `datasheets/470531000_sd.pdf`) |

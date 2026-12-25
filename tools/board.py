@@ -157,7 +157,7 @@ PANEL_BOARD = {
              area('A', 'D', 2, 4, PANEL_COLS) - {'A3', 'C3'}),
         # 12 V in: J1 + -> F1 resettable fuse (inner face, behind J1) -> 12 V rail; J1 - (GND_IN) goes to the
         # reverse-polarity switch Q4 on the main board through wire W1
-        part('F1', 'fuse', 'resettable PTC fuse 16 V, hold 3 A (e.g. Littelfuse RGEF300), radial, 5.08 mm',
+        part('F1', 'fuse', 'resettable PTC fuse 16 V, hold 3 A (ESKA FRG300-16F), radial, 5.08 mm',
              {'1': ('D1', '12V_IN'), '2': ('F1', '12V')}, 'standing on the inner face, body size MEASURE',
              area('D', 'F', 1, 2, PANEL_COLS) - {'D1', 'F1'}),  # position 2 kept clear of the disc
         # fan control wires, open drain (Intel 4-wire spec): gate straight on D3 / D11 (wire W4 / W7), drain on header

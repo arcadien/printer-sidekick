@@ -95,7 +95,7 @@ straight gate buses, no crossing.
   leaves the rail above ~4 V keeps Q4 on. Rejected: a capacitor holding the gate up through the fault: at 15-30 A even
   a fully-on Q4 drops 0.4-0.75 V, so the USB share barely changes, and the capacitor slows the turn-on. The SOT-23
   AO3401A of the previous design (−4 A) would have failed first (review 2026-12-08, finding 3).
-- **Fuse: resettable PTC, 16 V, hold 3 A** (e.g. Littelfuse RGEF300, radial, lead pitch 5.08 mm, body size to
+- **Fuse: resettable PTC, 16 V, hold 3 A** (ESKA FRG300-16F, datasheet in `datasheets/` under its FRU300 rows, radial, lead pitch 5.08 mm, body size to
   measure), soldered on the panel's inner face, next to J1: nothing to replace, so no window and no outer-face access.
   Hold 3 A, trip ~5-6 A; derated to ~2.4 A hold at 40 °C, still above the 2 A real maximum load; ~0.1-0.2 W
   dissipated at 2 A. It protects against shorts, not against a 3-5 A overload: accepted, the wires (0.5 mm²) and the

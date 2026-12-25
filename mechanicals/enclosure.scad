@@ -73,7 +73,7 @@ usb_out = 1.5;                              // micro-USB socket past the Nano ed
 usb_open = [15, 11];                        // plug overmold (cable-dependent, ~11 x 7 assumed) + >= 2 mm all round
 usb_axis = nano[2] + 3.0 / 2;               // socket axis above the Nano PCB underside (socket 3.0 mm high, measured)
 
-// F1 resettable fuse (RGEF300 class) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
+// F1 resettable fuse (ESKA FRG300-16F) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
 // disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. The height counts
 // from the leads' seating kink (datasheet dimension B), so it includes the leads between the inner face and the disc.
 ptc = [3.0, 11.4, 19.3];                    // MEASURE (datasheet FRU300 max 3.0 x 11.4 x 17.3; Conrad FRG300-16F listing 19.3 high). Its tip must stay clear of Q3 (front face y 5.27)

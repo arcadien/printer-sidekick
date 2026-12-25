@@ -12,7 +12,7 @@ Build steps and wire cut list: [`assembly.md`](assembly.md); what is on hand or 
 | U1 | 1 | Arduino Nano type, ATmega328P + CH340G, 5 V, micro-USB | ATmega328P and 16 MHz crystal checked on the received board |
 | — | 2 | 15-pin female header, 2.54 mm | Nano socket, rows 8 and 14, columns F–T |
 | Q1, Q2, Q3, Q4 | 4 | IRLZ44N, TO-220 (logic-level) | light (1 A), fan 1, fan 2 (0.5 A), Q4 reverse-polarity switch in the 12 V return (2 A): RDS(on) ≤ 25 mΩ at VGS 5 V, ≤ 25 mW (Q1–Q3), ≤ 0.1 W (Q4), no heatsink. Pins G D S, tab = drain. Standing, leads ~2 mm above the board. Datasheet in `datasheets/`. |
-| F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch (e.g. Littelfuse RGEF300) | inner face, standing; body size `MEASURE` |
+| F1 | 1 | resettable PTC fuse, 16 V, hold 3 A, radial, 5.08 mm lead pitch: ESKA FRG300-16F ([datasheet](../datasheets/fiche-technique-524788-eska-frg300-16f-ptc-3a-16v.pdf), FRU300 rows) | inner face, standing; body size `MEASURE` |
 | Q5, Q6 | 2 | BS170, N-MOSFET, TO-92, 60 V (old stock) | fan control wires, open drain; pins D G S (check the datasheet) |
 | J1 | 1 | TE 282837-2 screw terminal, 2-pole, 5.08 mm pitch, side wire entry, PCB (`datasheets/fiche-technique-1421684-...pdf`) | 12 V in; 10.16 × 8.2 × 10.0 mm; flat pins 0.9 × 0.5 mm (~1.03 mm diagonal), TE asks for Ø1.1 holes: drill its two holes to 1.1–1.2 mm |
 | J2, J3 | 2 | 4-pin PC fan header, 2.54 mm, vertical (Molex 47053-1000, KK 254 with friction lock) | fans; 0.65 mm square pins (Molex asks Ø1.02 holes: the 1.0 mm holes fit); polarizing peg cut off (step 16) |

@@ -14,7 +14,7 @@
 
 ## Steps
 
-1. Inspect the input: 2-pole screw terminal, resettable PTC fuse on the board, marked hold 3 A (e.g. RGEF300).
+1. Inspect the input: 2-pole screw terminal, resettable PTC fuse on the board, marked hold 3 A (ESKA FRG300-16F).
 2. Meter in diode mode: input "-" terminal to the Nano GND socket on the front row (main hole I8), both ways (Q4
    body diode); input "+" to the Nano socket 5 V and VIN pins: no continuity.
 3. Wire the PSU to the terminal with bare wire ends (no crimp), switch on. Read the PSU current, the 12 V at each
