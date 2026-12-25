@@ -491,9 +491,10 @@ def panel(b, mirror):
                 out.append(f'<text x="{x + math.copysign(S / 2, x2 - x)}" y="{y + 12}" font-size="8" fill="#603" '
                            f'text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">{esc(net)}'
                            f'</text>')
-            else:
-                out.append(f'<text x="{x - 8}" y="{y - 6}" font-size="8" fill="#603" text-anchor="end">{esc(net)}'
-                           f'</text>')
+            else:  # across the rows: centred on its own column, in the gap beyond its first hole (never read as the next column)
+                ty = y - math.copysign(S / 2, y2 - y) + 3
+                out.append(f'<text x="{x}" y="{ty}" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" '
+                           f'stroke-width="2" paint-order="stroke">{esc(net)}</text>')
     if mirror:  # copper side / outer face: leads and wire ends
         for pt in b['parts']:
             for pin, (h, net) in pt['pins'].items():

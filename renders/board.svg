@@ -801,9 +801,9 @@
 <line x1="187.0" y1="29.0" x2="187.0" y2="645.0" stroke="#036" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="197.0" y="337.0" font-size="10" fill="#036" text-anchor="middle" transform="rotate(90 197.0 337.0)">28 holes, board 28 x 6 holes (80 x 20 mm)</text>
 <polyline points="150,40 150,84 128,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="34" font-size="8" fill="#603" text-anchor="end">12V</text>
+<text x="150" y="32.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="128,348 128,84" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="342" font-size="8" fill="#603" text-anchor="end">12V</text>
+<text x="128" y="362.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="128,348 62,348" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="117.0" y="360" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="128,150 62,150" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -811,11 +811,11 @@
 <polyline points="128,260 62,260" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="117.0" y="272" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">12V</text>
 <polyline points="62,194 62,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="54" y="188" font-size="8" fill="#603" text-anchor="end">FAN1_PWM</text>
+<text x="62" y="186.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN1_PWM</text>
 <polyline points="62,304 62,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="54" y="298" font-size="8" fill="#603" text-anchor="end">FAN2_PWM</text>
+<text x="62" y="296.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN2_PWM</text>
 <polyline points="40,106 40,546" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="100" font-size="8" fill="#603" text-anchor="end">GND</text>
+<text x="40" y="98.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,414 128,414" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="51.0" y="426" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="62,436 150,436" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -837,11 +837,11 @@
 <polyline points="62,128 106,128" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="73.0" y="140" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN1-</text>
 <polyline points="106,172 106,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="98" y="166" font-size="8" fill="#603" text-anchor="end">FAN1-</text>
+<text x="106" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN1-</text>
 <polyline points="62,238 106,238" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="73.0" y="250" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN2-</text>
 <polyline points="106,282 106,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="98" y="276" font-size="8" fill="#603" text-anchor="end">FAN2-</text>
+<text x="106" y="274.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN2-</text>
 <rect x="31.0" y="119.0" width="62" height="84" fill="#888" fill-opacity="0.2" stroke="#888"/>
 <polyline points="62,128 62,150 62,172 62,194" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="62" cy="128" r="4" fill="#fff" stroke="#000"/>
@@ -1677,39 +1677,39 @@
 <circle cx="40" cy="62" r="4" fill="none" stroke="#b08850"/>
 <circle cx="40" cy="40" r="4" fill="none" stroke="#b08850"/>
 <polyline points="260,172 260,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="252" y="166" font-size="8" fill="#603" text-anchor="end">D2</text>
+<text x="260" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D2</text>
 <polyline points="238,172 238,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="230" y="166" font-size="8" fill="#603" text-anchor="end">D3</text>
+<text x="238" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D3</text>
 <polyline points="216,172 216,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="208" y="166" font-size="8" fill="#603" text-anchor="end">D4</text>
+<text x="216" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D4</text>
 <polyline points="194,172 194,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="186" y="166" font-size="8" fill="#603" text-anchor="end">D5</text>
+<text x="194" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D5</text>
 <polyline points="128,172 128,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="120" y="166" font-size="8" fill="#603" text-anchor="end">D8</text>
+<text x="128" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D8</text>
 <polyline points="84,172 84,194" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="76" y="166" font-size="8" fill="#603" text-anchor="end">D10</text>
+<text x="84" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D10</text>
 <polyline points="62,172 62,216" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="54" y="166" font-size="8" fill="#603" text-anchor="end">D11</text>
+<text x="62" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">D11</text>
 <polyline points="260,216 260,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="252" y="210" font-size="8" fill="#603" text-anchor="end">F1G</text>
+<text x="260" y="208.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">F1G</text>
 <polyline points="194,216 194,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="186" y="210" font-size="8" fill="#603" text-anchor="end">L1G</text>
+<text x="194" y="208.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">L1G</text>
 <polyline points="84,216 84,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="76" y="210" font-size="8" fill="#603" text-anchor="end">F2G</text>
+<text x="84" y="208.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">F2G</text>
 <polyline points="282,172 282,194 304,194 304,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="274" y="166" font-size="8" fill="#603" text-anchor="end">GND</text>
+<text x="282" y="164.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="304,326 40,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="293.0" y="338" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="150,260 150,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="142" y="254" font-size="8" fill="#603" text-anchor="end">GND</text>
+<text x="150" y="252.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,260 40,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="254" font-size="8" fill="#603" text-anchor="end">GND</text>
+<text x="40" y="252.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="436,216 436,304" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="428" y="210" font-size="8" fill="#603" text-anchor="end">Q4G</text>
+<text x="436" y="208.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">Q4G</text>
 <polyline points="436,326 304,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="425.0" y="338" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="392,260 392,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="384" y="254" font-size="8" fill="#603" text-anchor="end">GND</text>
+<text x="392" y="252.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <circle cx="40" cy="40" r="3" fill="#555"/>
 <circle cx="62" cy="40" r="3" fill="#555"/>
 <circle cx="84" cy="40" r="3" fill="#555"/>
