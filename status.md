@@ -6,8 +6,8 @@ Hand-over note for the next session. Being built: temperature inputs working, Kl
   `tools/board.py` (source of truth for both boards).
 - Review of 2026-12-08: `audits/review-2026-12-08.md`, a status per finding and its commits; changes since its
   baseline `6d3393e`: `git log 6d3393e..`. Pushed state: `git log origin/main`.
-- **Open:** second review `audits/review-2026-12-08-2.md` (baseline `3531b3e`), 5 findings, none fixed yet;
-  finding 1 (Q4 off during a hard short, USB ground carries the fault) first.
+- Second review `audits/review-2026-12-08-2.md` (baseline `3531b3e`): all 5 findings closed (1 accepted, 2-5 fixed
+  2026-12-25).
 - 2026-12-09: J1 is the TE 282837-2, turned 90° (pins stacked at panel position C, wire entry toward the right
   short side through a corner notch, cable-tie guide on the right wall); enclosure thin features thickened for slicing.
   Feedback-originated changes: `audits/feedback.md`.
