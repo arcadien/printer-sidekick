@@ -274,7 +274,7 @@ the base while you work.
 
 #### E. Temperatures on USB
 
-26. **USB** to the Pi, no 12 V at this stage. *Check:* `ls /dev/serial/by-id` shows the CH340; 5 V from an XH
+26. **USB** to the Pi, no 12 V at this stage. *Check:* `ls -l /dev/serial/by-path` gains one line when the Nano is plugged in (its port, used for flashing and `serial:`; by-id cannot tell it from the printer's own CH340); 5 V from an XH
     thermistor pin 1 (GND) to its pin 2 (through the 47 kΩ pull-up: the meter reads close to 5 V).
 27. **Flash Klipper** (README, *Klipper config*), then set `serial:` in `klipper/sidekick.cfg`. The light and fan
     sections can stay: their outputs drive nothing yet. *Check:* Klipper connects to `aux` (then shuts down on the

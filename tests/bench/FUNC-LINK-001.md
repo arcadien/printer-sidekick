@@ -10,7 +10,7 @@
 ## Setup
 
 1. Nano flashed (PLAT-MCU-001) and plugged in the board. 12 V input disconnected.
-2. `[mcu aux]` declared in the host config with its `/dev/serial/by-id` path, `restart_method: arduino`; printer
+2. `[mcu aux]` declared in the host config with its `/dev/serial/by-path` link (by-id is the same name as the CR-10 mainboard's CH340), `restart_method: arduino`; printer
    mainboard config and firmware untouched.
 
 ## Steps
