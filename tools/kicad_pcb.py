@@ -45,7 +45,7 @@ FOOTPRINT = {
     'diode': ('Diode_THT', 'D_DO-35_SOD27_P2.54mm_Vertical_AnodeUp'),
     'res': ('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical'),
     'cap': ('Capacitor_THT', 'C_Disc_D3.8mm_W2.6mm_P2.50mm'),
-    'fuse': ('Capacitor_THT', 'C_Disc_D10.0mm_W2.5mm_P5.00mm'),  # radial PTC disc: closest stock outline
+    'fuse': ('Capacitor_THT', 'C_Disc_D11.0mm_W5.0mm_P7.50mm'),  # radial PTC disc: closest stock outline; drawn centred on its pads, the real disc sits over rows 4-6 (lead 1 bent onto J1 +)
     'screw': ('TerminalBlock_Phoenix', 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal'),
     'fan': ('Connector', 'FanPinHeader_1x04_P2.54mm_Vertical'),
     'jst': ('Connector_JST', 'JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'),
@@ -114,7 +114,7 @@ def pad_number(p, pin):
     return str(order.index(pin) + 1) if order else pin
 
 
-TURNED = {'J1'}  # screw terminal, pins stacked: stock wire entry would face position 4, board.py wants it toward A (+x)
+TURNED = {'J1'}  # screw terminal, pins stacked: stock wire entry would face position 2, board.py wants it toward A (+x)
 
 
 def style_pad(pad):
@@ -151,7 +151,7 @@ def place(brd, lay, p, back, nets):
     fp.Reference().SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))  # refs read horizontally
     if p['ref'] == 'F1':  # beside its disc, between it and the row numbers (centred, it overprints row 5)
         (x1, y1), (_, y2) = target[first][0], target[last][0]
-        fp.Reference().SetPosition(pt(x1 + 1.4, (y1 + y2) / 2))
+        fp.Reference().SetPosition(pt(x1 + 3.2, (y1 + y2) / 2))
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextAngle(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
     for num, ((x, y), net) in target.items():

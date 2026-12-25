@@ -148,18 +148,20 @@ PANEL_BOARD = {
     'drawn_down': True,  # drawn with position A at the top: a true view of each face
     'size': '28 x 6 holes (80 x 20 mm)',
     'parts': [connector(*c) for c in PANEL] + [
-        # J1 turned 90 deg: pins stacked at position 3 (+ row 3, - row 1), wire entry toward position A (+x, the right
-        # short side). TE 282837-2 body 8.2 deep: 3.30 mm toward position 4, 4.90 toward A, so its corner stops 0.18 mm
-        # short of F1's lead D1, over its pad edge (F1 soldered on the inner face there); 10.16 along the pins: rows 1-4, top edge on row 4. Body: holes whose centre it
+        # J1 turned 90 deg: pins stacked at position 1 (+ row 3, - row 1), wire entry toward position A (+x, the right
+        # short side). TE 282837-2 body 8.2 deep: 3.30 mm toward position 2, 4.90 toward A, over the board's margin past
+        # position A (hole A 5.5 mm from the edge: 0.6 mm left, as built 2026-12-25); 10.16 along the pins: rows 0-4,
+        # top edge over the centre of hole D1 (empty: F1's lead 1 is soldered onto J1 +). Body: holes whose centre it
         # covers, edge included.
         part('J1', 'xh', 'screw terminal 2-pole, 5.08 mm pitch, TE 282837-2, turned 90°: pins stacked, wire entry '
-             'toward the right short side', {'1': ('C3', '12V_IN'), '2': ('A3', 'GND_IN')}, '12 V in (+ top, - bottom)',
-             area('A', 'D', 2, 4, PANEL_COLS) - {'A3', 'C3'}),
+             'toward the right short side', {'1': ('C1', '12V_IN'), '2': ('A1', 'GND_IN')}, '12 V in (+ top, - bottom)',
+             area('A', 'D', 1, 2, PANEL_COLS) - {'A1', 'C1'}),
         # 12 V in: J1 + -> F1 resettable fuse (inner face, behind J1) -> 12 V rail; J1 - (GND_IN) goes to the
-        # reverse-polarity switch Q4 on the main board through wire W1
+        # reverse-polarity switch Q4 on the main board through wire W1. As built 2026-12-25: F1's lead 1 is bent and
+        # soldered onto J1 +'s pin where it leaves the inner face (lap joint, not in the hole), lead 2 in hole F1 (printed A6).
         part('F1', 'fuse', 'resettable PTC fuse 16 V, hold 3 A (ESKA FRG300-16F), radial, 5.08 mm',
-             {'1': ('D1', '12V_IN'), '2': ('F1', '12V')}, 'standing on the inner face, body size MEASURE',
-             area('D', 'F', 1, 2, PANEL_COLS) - {'D1', 'F1'}),  # position 2 kept clear of the disc
+             {'1': ('C1', '12V_IN'), '2': ('F1', '12V')}, 'standing on the inner face, body size MEASURE',
+             area('D', 'F', 1, 2, PANEL_COLS) - {'F1'}),  # position 2 kept clear of the disc
         # fan control wires, open drain (Intel 4-wire spec): gate straight on D3 / D11 (wire W4 / W7), drain on header
         # pin 4, source on the fan's switched ground (header pin 1, FANn-), not GND: with the supply switch off the fan
         # can then find no ground through its PWM pin. The fan pulls the wire up. 60 V: the Nano pin never sees it.
@@ -178,7 +180,7 @@ PANEL_BOARD = {
     # on the inner face (the outer face carries the connector bodies over rows 1-3, J1's up to row 4)
     'buses': [
         # polyline start = where the drawing puts the net name: chosen clear of the refs and pin letters
-        ('12V_IN', ['D1', 'C1', 'C3']), ('12V', ['F1', 'F3', 'E3']),
+        ('12V', ['F1', 'F3', 'E3']),
         ('12V', ['E15', 'E3']), ('12V', ['E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
         ('FAN1_PWM', ['B8', 'B9']), ('FAN2_PWM', ['B13', 'B14']),
         ('GND', ['A4', 'A24']),
@@ -191,12 +193,14 @@ PANEL_BOARD = {
     'links': [('C20', 'C23', '5V', 'red/white'), ('C23', 'C26', '5V', 'red/white'),
               ('D5', 'D7', 'FAN1-', 'brown'), ('D10', 'D12', 'FAN2-', 'brown')],
     'keepout': {},
+    'lap_joints': {('F1.1', 'J1.1')},  # lead soldered onto another lead of the same hole
+    'bus_first': 2,  # PB1 (J1 + to F1) gone 2026-12-25 (F1 on J1's pin): the other PB# keep their numbers
 }
 
 # insulated wires between the boards: (net, main hole, panel hole, colour, section). On the main board they are
 # soldered on the copper side and leave under the board edge; on the panel, on the inner face.
 WIRES = [
-    ('GND_IN', 'C4', 'A3', 'black', '0.5 mm²'),
+    ('GND_IN', 'C4', 'A1', 'black', '0.5 mm²'),
     ('L1-', 'N4', 'B16', 'brown', '0.5 mm²'),
     ('FAN1-', 'I4', 'B5', 'brown', '0.5 mm²'),
     ('D3', 'K6', 'C9', 'brown', '0.14–0.25 mm²'),
@@ -208,7 +212,7 @@ WIRES = [
     ('A3', 'N14', 'F20', 'brown', '0.14–0.25 mm²'),
     ('A2', 'O14', 'F23', 'brown', '0.14–0.25 mm²'),
     ('A1', 'P14', 'F26', 'brown', '0.14–0.25 mm²'),
-    ('GND', 'N1', 'A9', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current; A4 is under J1
+    ('GND', 'N1', 'A9', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current
     ('12V', 'B7', 'E4', 'red', '0.14–0.25 mm²'),       # Q4 gate divider only (~0.13 mA)
 ]
 WIRE_AT = {'main': {m: (i, col) for i, (_, m, _, col, _) in enumerate(WIRES, 1)},   # hole -> wire number, colour
@@ -304,7 +308,7 @@ def check(b):
     for pt in b['parts']:
         for pin, (h, net) in pt['pins'].items():
             name = f"{pt['ref']}.{pin}"
-            if h in leads:
+            if h in leads and (name, leads[h]) not in b.get('lap_joints', ()):
                 errs.append(f'{name}: hole {h} already taken by {leads[h]}')
             leads[h] = name
             hole(b, h)
@@ -426,7 +430,7 @@ def esc(s):
 
 # label placement where the default one collides (render only)
 REF_LEFT = {'R4', 'CR1', 'Q1', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
-REF_LAST_PIN = {'J2', 'J3'}   # ref beside the last pin: a wire end is labelled at the first
+REF_LAST_PIN = {'J2', 'J3', 'F1'}   # ref beside the last pin: a wire end is labelled at the first (F1: J1's ref there)
 LABEL_DOWN = {'O14', 'E20', 'I4'}   # this label one line lower: clear of the next wire end (W10, W12) or of Q2
 PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1, 'A9': -1}  # main D3 / TACH1 side by side: labels outside the pair; W13 clear of Q5
 
@@ -586,7 +590,7 @@ def write_links(path):
         pre = 'M' if b is BOARD else 'P'  # MB# / PB# / PL#: never read as a hole name
         rows += [f'## {b["name"].capitalize()} board: bare buses ({side})', '',
                  '| # | Net | Path | Cut length |', '|---|---|---|---|']
-        for i, (net, pts) in enumerate(b['buses'], 1):
+        for i, (net, pts) in enumerate(b['buses'], b.get('bus_first', 1)):
             ln = sum(hole_mm(b, a, c) for a, c in itertools.pairwise(pts)) + LINK_LEN_EXTRA
             rows.append(f'| {pre}B{i} | {net} | {" - ".join(map(nm, pts))} | {ln:.0f} mm |')
         rows.append('')
@@ -656,14 +660,14 @@ CONN_W = {'J2': 10.2, 'J3': 10.2}                # body widths along the panel (
 
 
 def conn_x(ref, a, b):
-    """x span of an outer-face connector body (J1: TE 282837-2, 3.30 mm toward position 4, 4.90 toward A)."""
+    """x span of an outer-face connector body (J1: TE 282837-2, 3.30 mm toward position 2, 4.90 toward A)."""
     if ref == 'J1':
         return (20 - a) * P - 3.3, (20 - a) * P + 4.9
     xc, half = (40 - a - b) * P / 2, CONN_W.get(ref, 7.4) / 2
     return xc - half, xc + half
 
 
-CONN_VIEW = [('J1', 3, 3, 10, '12 V IN', 'PSU cable'), ('J2', 5, 8, 7.5, 'FAN 1', 'fan 1'),
+CONN_VIEW = [('J1', 1, 1, 10, '12 V IN', 'PSU cable'), ('J2', 5, 8, 7.5, 'FAN 1', 'fan 1'),
              ('J3', 10, 13, 7.5, 'FAN 2', 'fan 2'), ('J4', 15, 16, 7, 'LIGHT', 'LED bar'),
              ('J5', 18, 19, 7, 'TEMP 1', 'NTC 1'), ('J6', 21, 22, 7, 'TEMP 2', 'NTC 2'),
              ('J7', 24, 25, 7, 'TEMP 3', 'NTC 3')]

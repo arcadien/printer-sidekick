@@ -49,7 +49,8 @@ layer3 = 0.6;                                // 3 layers at 0.2: thinnest printa
 // drawing). Screws on the front face, outside the box. Turned 90 deg: pins stacked at position 3 (+ row 3, - row 1),
 // wire entry toward +x, so the body is 8.2 along x (centre 0.8 mm right of the pin line) and 10.16 across, centred on
 // row 2. Its window runs on through the front-right corner of the box: the wires come in flat along +x.
-J1 = [3, 3, 2, 8.2, 10.16, 10, 0, "12V"];
+J1 = [3, 3, 2, 8.2, 10.16, 10, 0, "12V"];   // window and label as printed: J1 sits at position 1 since 2026-12-25 (as
+// built, tools/board.py), inside this window (5 mm wider than needed, label 5 mm off): kept until the next reprint
 // Molex 47053-1000 (datasheets/470531000_sd.pdf): 10.20 x 5.84 x 7.50 mm, pin line 2.16 mm from the peg side,
 // 3.68 mm from the lock side. Window centred on the pin line: across = 2 x 3.68.
 FAN_HDR = [10.2, 2 * (5.84 - 2.16), 7.5, 0];
@@ -73,7 +74,8 @@ usb_out = 1.5;                              // micro-USB socket past the Nano ed
 usb_open = [15, 11];                        // plug overmold (cable-dependent, ~11 x 7 assumed) + >= 2 mm all round
 usb_axis = nano[2] + 3.0 / 2;               // socket axis above the Nano PCB underside (socket 3.0 mm high, measured)
 
-// F1 resettable fuse (ESKA FRG300-16F) standing on the panel inner face, leads in rows 4 and 6 at position 1 (x = 19 P),
+// F1 resettable fuse (ESKA FRG300-16F) standing on the panel inner face at position 1 (x = 19 P), disc over rows 4-6: lead 2
+// in row 6, lead 1 bent down onto J1 +'s pin (row 3, as built 2026-12-25),
 // disc perpendicular to the panel: [thickness along x, width along z, height out of the inner face]. The height counts
 // from the leads' seating kink (datasheet dimension B), so it includes the leads between the inner face and the disc.
 ptc = [3.0, 11.4, 19.3];                    // MEASURE (datasheet FRU300 max 3.0 x 11.4 x 17.3; Conrad FRG300-16F listing 19.3 high). Its tip must stay clear of Q3 (front face y 5.27)
