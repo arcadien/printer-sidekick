@@ -1,6 +1,6 @@
-# Status (2026-12-19)
+# Status (2026-12-26)
 
-Hand-over note for the next session. Being built: temperature inputs working, Klipper not flashed, 12 V side not tested.
+Hand-over note for the next session. Being built: Klipper flashed, three probes and the light work in Klipper; fan connectors not fitted yet.
 
 - Design: `README.md` (circuit, open questions), `docs/architecture.md` (decisions), `hardware/assembly.md` (build),
   `tools/board.py` (source of truth for both boards).
@@ -18,7 +18,13 @@ Hand-over note for the next session. Being built: temperature inputs working, Kl
 - 2026-12-19, first power-up on USB alone, no 12 V: a throwaway sketch (not in the repo) read the three 100k 3950
   probes together, J5 (A3) 21.4 °C, J6 (A2) 20.5–20.7 °C, J7 (A1) 20.3–20.9 °C, no reference thermometer; inputs
   left empty read open. This is not the bench sheet FUNC-NTC-001 (accuracy 20–100 °C, short, Klipper errors), still
-  to run. The Nano holds that sketch until Klipper is flashed; its bootloader takes uploads at 115200 baud.
+  to run.
+- 2026-12-26, Klipper on a local PC (not the Pi; the Nano as its main `[mcu]`, `aux:` prefixes removed): firmware
+  `v0.14.0-18-gf80637c2` built with every optional feature off except ADC, hardware PWM and pulse counter (the default
+  set overflows the 328P by ~16 KB), flashed over USB with avrdude at 115200 baud (step 27). Step 28: J5 19.2 °C,
+  J6 18.9–19.0 °C, J7 18.6–18.7 °C, stable, no reference thermometer. Light on 12 V (LED bar on J4): on at 100 %,
+  dims from 5 % to 100 % and back, no flicker seen on a webcam. Not yet the bench sheets FUNC-NTC-001 /
+  FUNC-LIGHT-001. Fan connectors J2 / J3 not fitted yet. On the Pi, rebuild from the Pi's own checkout.
 - `datasheets/carte.avif`: vendor photo of the Nano, **keep untracked** (it lives on the Windows machine only, so it
   is absent from this checkout: not an error).
 
@@ -43,12 +49,12 @@ Hand-over note for the next session. Being built: temperature inputs working, Kl
 ## Open design points
 
 - README *Open questions* (fan PWM at ~31 kHz, BS170 marking, fan control source).
-- Light PWM at ~3.9 kHz below 100 %: watch for camera banding.
+- Light PWM at ~3.9 kHz below 100 %: no flicker on a webcam (2026-12-26); still to check on the printer camera.
 - NTC wires W10-W12 are long (197-217 mm, lid-open slack included): the Nano's A row is on the far side from the panel. Accepted so far.
 - A broken W14 (Q4 gate) after the bench check would go unnoticed (return current shifts onto the USB ground):
   accepted, bench TECH-PWR-001 catches it at build time.
 
 ## Next
 
-Flash Klipper (`assembly.md` step 27), read the three probes in Klipper, then the rest of `assembly.md` (12 V side) and
-the bench sheets (`tests/bench/`).
+Fit the fan connectors J2 / J3, then the rest of `assembly.md` (12 V side) and the bench sheets (`tests/bench/`); then
+the Pi: build and flash from its checkout, `serial:` in `klipper/sidekick.cfg`.

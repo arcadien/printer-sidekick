@@ -59,7 +59,7 @@ DS18B20 is not an option on the Nano: Klipper supports it only through the Linux
 
 ## Klipper config (draft)
 
-See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi's own Klipper checkout (`make menuconfig` → atmega328p, 16 MHz, serial at 250000 baud), otherwise Klipper refuses to start on version mismatch. Flash over the Nano's USB, through its `/dev/serial/by-path` link (the line `ls -l /dev/serial/by-path` gains when the Nano is plugged in; never `/dev/ttyUSB0` or by-id: the CR-10 mainboard is a CH340 too, and avrdude's reset pulse on it shuts Klipper down): `avrdude -p atmega328p -c arduino -P /dev/serial/by-path/<Nano port> -b 115200 -U flash:w:out/klipper.elf.hex:i` (this Nano has the "new bootloader", Optiboot; an old-bootloader one needs `-b 57600`).
+See [`klipper/sidekick.cfg`](klipper/sidekick.cfg). Firmware: build from the Pi's own Klipper checkout (`make menuconfig` → atmega328p, 16 MHz, serial at 250000 baud; *Enable extra low-level configuration options*, then under *Optional features* keep only ADC, hardware PWM and pulse counter: the default set overflows the 328P's flash by ~16 KB), otherwise Klipper refuses to start on version mismatch. Flash over the Nano's USB, through its `/dev/serial/by-path` link (the line `ls -l /dev/serial/by-path` gains when the Nano is plugged in; never `/dev/ttyUSB0` or by-id: the CR-10 mainboard is a CH340 too, and avrdude's reset pulse on it shuts Klipper down): `avrdude -p atmega328p -c arduino -P /dev/serial/by-path/<Nano port> -b 115200 -U flash:w:out/klipper.elf.hex:i` (this Nano has the "new bootloader", Optiboot; an old-bootloader one needs `-b 57600`).
 
 ## Open questions
 
