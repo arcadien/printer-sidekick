@@ -183,7 +183,7 @@ PANEL_BOARD = {
         ('12V', ['F1', 'F3', 'E3']),
         ('12V', ['E15', 'E3']), ('12V', ['E15', 'B15']), ('12V', ['E6', 'B6']), ('12V', ['E11', 'B11']),
         ('FAN1_PWM', ['B8', 'B9']), ('FAN2_PWM', ['B13', 'B14']),
-        ('GND', ['A4', 'A24']),
+        ('GND', ['A17', 'A24']),
     ] + [b for k, g in NTC_ROWS for b in (
         ('GND', [f'A{g}', f'E{g}']), (f'NTC{k}', [f'B{g + 1}', f'F{g + 1}']), ('5V', [f'C{g + 2}', f'E{g + 2}']))] + [
         # BS170 source to header pin 1, in two halves joined by a link over the 12 V branch to header pin 2; last so
@@ -212,7 +212,7 @@ WIRES = [
     ('A3', 'N14', 'F20', 'brown', '0.14–0.25 mm²'),
     ('A2', 'O14', 'F23', 'brown', '0.14–0.25 mm²'),
     ('A1', 'P14', 'F26', 'brown', '0.14–0.25 mm²'),
-    ('GND', 'N1', 'A9', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current
+    ('GND', 'N1', 'A17', 'black', '0.14–0.25 mm²'),     # panel GND (NTC grounds, C1-C3): no load current
     ('12V', 'B7', 'E4', 'red', '0.14–0.25 mm²'),       # Q4 gate divider only (~0.13 mA)
 ]
 WIRE_AT = {'main': {m: (i, col) for i, (_, m, _, col, _) in enumerate(WIRES, 1)},   # hole -> wire number, colour
@@ -432,7 +432,7 @@ def esc(s):
 REF_LEFT = {'R4', 'CR1', 'Q1', 'Q3'}   # ref drawn left of its lead: the next column holds a part / a wire end
 REF_LAST_PIN = {'J2', 'J3', 'F1'}   # ref beside the last pin: a wire end is labelled at the first (F1: J1's ref there)
 LABEL_DOWN = {'O14', 'E20', 'I4'}   # this label one line lower: clear of the next wire end (W10, W12) or of Q2
-PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1, 'A9': -1}  # main D3 / TACH1 side by side: labels outside the pair; W13 clear of Q5
+PAIR_LABEL_SIDE = {'K6': -1, 'L6': 1}  # main D3 / TACH1 side by side: labels outside the pair
 
 
 def wire_end(b, h, net, mirror):
