@@ -1,4 +1,4 @@
-# Status (2026-12-26)
+# Status (2026-12-29)
 
 Hand-over note for the next session. Being built: Klipper flashed, three probes and the light work in Klipper; fan connectors not fitted yet.
 
@@ -25,6 +25,13 @@ Hand-over note for the next session. Being built: Klipper flashed, three probes 
   J6 18.9–19.0 °C, J7 18.6–18.7 °C, stable, no reference thermometer. Light on 12 V (LED bar on J4): on at 100 %,
   dims from 5 % to 100 % and back, no flicker seen on a webcam. Not yet the bench sheets FUNC-NTC-001 /
   FUNC-LIGHT-001. Fan connectors J2 / J3 not fitted yet. On the Pi, rebuild from the Pi's own checkout.
+- 2026-12-29 (feedback): panel GND bus PB9 shortened to Q1–X1 (24 mm, was D1–X1), panel holes D1–P1 freed; W13
+  panel end moved I1 → Q1 (144 mm, was 121 mm); W5 now 133 mm (was 136 mm). **Open: the built panel still has the
+  long PB9 (D1–X1) and W13 on I1**: cut PB9 just before Q1 (remove D1–P1), cut a new 144 mm W13 (black, 0.14–0.25 mm², W13 flag
+  both ends; the built one is 121 mm, too short), solder its main end on N1 and its panel end on Q1, then redo the
+  step 17 and step 21 GND checks. Regenerating changed the suggested floor-lane order in `renders/wiring.svg` (W5 also
+  moved to the gap right of L); lengths other than W5 (133 mm) and W13 (144 mm) are unchanged; wires already laid can
+  stay as they are.
 - `datasheets/carte.avif`: vendor photo of the Nano, **keep untracked** (it lives on the Windows machine only, so it
   is absent from this checkout: not an error).
 
@@ -40,7 +47,7 @@ Hand-over note for the next session. Being built: Klipper flashed, three probes 
   panel corner holes Ø2 mm, unused. Main board corner holes Ø2 mm
   (3 mm from the edges at A, 2.7 mm at T), unused. Nothing left to measure on the bare boards.
 - 2026-12-11 (MECH-ENC-001): panel carried by the lid. New `MEASURE` values: `base_lip` 1.6, `floor_ridge` 1.5,
-  `groove_clr` 0.3, `groove_depth` 2.5 (scad), `PANEL_WIRE_SLACK` 70 mm (`tools/board.py`, every W# +70 mm, 121–217
+  `groove_clr` 0.3, `groove_depth` 2.5 (scad), `PANEL_WIRE_SLACK` 70 mm (`tools/board.py`, every W# +70 mm, 133–217
   mm). Front wall `wall_f` 2.8 mm (panel 0.8 mm inward, F1–Q3 margin now 0.175 mm). Check on the print: row-1 joints clear the floor slot's back ridge; the lid's 1.2 mm outer skin below
   the groove lip.
 - 2026-12-25: J1 screw terminal, IRLZ44N, F1, LP300 strap and spare BS170 received; the Molex 47053-1000 fan headers

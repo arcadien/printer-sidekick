@@ -25,7 +25,7 @@ Build steps and wire cut list: [`assembly.md`](assembly.md); what is on hand or 
 | R20, R21 | 2 | 47 kΩ | Q4 gate divider (VGS ≈ 6 V at 12 V), main board |
 | C1–C3 | 3 | 100 nF ceramic, 2.54 mm | NTC filter |
 | — | 1 | JST-XH 2-pin female housing with crimp contacts | light cable (the thermistors are already crimped; fans plug in as they come) |
-| — | ~1 m | bare tinned copper wire, ~0.6 mm | buses MB#, PB# (cut list: 0.6 m, plus margin) |
+| — | ~1 m | bare tinned copper wire, ~0.6 mm | buses MB#, PB# (cut list: 0.56 m, plus margin) |
 | — | — | insulated stranded wire: black and brown 0.5 mm²; black, brown, yellow, red (W9, 5 V: add white heat-shrink bands) 0.14–0.25 mm² | inter-board wires W1–W14 (cut list) |
 | — | — | insulated solid wire, red and brown | 5 V links PL1–PL2 (red, add white heat-shrink bands), fan "−" links PL3–PL4 (brown) on the panel |
 | — | — | red / black flexible wire, 0.5 mm²; red / brown flexible wire, 0.25–0.5 mm² | PSU cable (2 A); light cable, 1 A max (lengths `MEASURE`) |

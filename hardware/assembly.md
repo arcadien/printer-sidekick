@@ -31,7 +31,7 @@ its hole, as in the KiCad renders), then across the gap in one lane each, flat o
 corner posts and the panel, up its inner face; the external cables at their windows and the PSU cable round the front-right corner
 through the cable-tie guide. Bottom: the panel seen from the front, where each wire lands on the inner face. Cut lengths
 follow that route, + 20 mm for the ends and slack, + 70 mm (`PANEL_WIRE_SLACK`, `MEASURE`) so the lid, carrying
-the panel, can lie open beside the base with every wire connected (W13 121 mm to W12 217 mm).
+the panel, can lie open beside the base with every wire connected (W5 133 mm to W12 217 mm).
 
 ![Wiring path](../renders/wiring.svg)
 
@@ -78,7 +78,7 @@ over the board's margin past A (wire-entry face 0.6 mm inside the board edge).
 12 V path: J1 + (hole A3) → F1 (lead 1 soldered onto J1's + pin, lead 2 in hole A6, resettable fuse standing on the inner face) → buses PB2–PB6
 → the 12 V pins of J2, J3, J4 (holes F2, K2, O2); wire W14 takes the 12 V from hole D5 to Q4's gate divider on the
 main board. Return: J1 − (hole A1) is not on the panel GND: wire W1 (0.5 mm²) takes it to Q4's drain on the main
-board; the panel GND bus PB9 (NTC grounds) reaches the main GND through wire W13 (hole I1). F1's disc stands at position A: keep holes B4–B6 free
+board; the panel GND bus PB9 (NTC grounds) reaches the main GND through wire W13 (hole Q1). F1's disc stands at position A: keep holes B4–B6 free
 of standing parts. Its body (~11 mm wide, `MEASURE`) sticks up to ~19 mm out of the inner face (seated on its leads' kink) toward Q3, ~2 mm clear by
 estimate: checked at step 25; if it touches, bend it on its leads away from Q3.
 
@@ -217,8 +217,8 @@ once the lid is closed.
     sits 2.16 mm off the pin row, between two holes); lock wall up toward the lid, so seen from outside Molex circuit
     1 lands on the right, on hole E (J2) / J (J3) = pin 1, FANn-. J4–J7: pins on row 2. *Check:* each one sits flat
     in its holes; no continuity between neighbouring connector pins.
-17. **GND, node and 5 V buses** PB9 (GND, D1–X1), PB10–PB18, then the **5 V links** PL1 (T3–W3) and PL2 (W3–Z3),
-    red with white bands, insulated: they cross the GND and node buses. *Check:* continuity between panel holes I1,
+17. **GND, node and 5 V buses** PB9 (GND, Q1–X1), PB10–PB18, then the **5 V links** PL1 (T3–W3) and PL2 (W3–Z3),
+    red with white bands, insulated: they cross the GND and node buses. *Check:* continuity between panel holes Q1,
     R2, U2, X2 (GND) and between T3, W3, Z3 (5 V); 5 V to GND open; each thermistor pin 2 (panel holes S2, V2, Y2)
     reads 47 kΩ to T3 and 10 kΩ to its T6, W6, Z6.
 18. **12 V buses** PB2–PB6 (inner face, onto the connector joints; there is no PB1, F1 sits on J1's pin). *Check:*
@@ -228,16 +228,16 @@ once the lid is closed.
     drain), E2–I4 (J2 pin 1 to Q5 source), J2–N4 (J3 pin 1 to Q6 source); E2 and J2 to the 12 V bus: open; Q5 open
     from H2 (+) to E2, ~0.5 V with + on E2 (body diode), Q6 the same from M2 to J2: not a short.
 20. **Panel ends of W1–W14**, on the inner face: W1 A1, W2 P2, W3 E2, W4 I3, W5 G2, W6 J2, W7 N3, W8 L2, W9 T5, W10
-    T6, W11 W6, W12 Z6, W13 I1, W14 D5. Lead each one straight off the face toward the main board (the back), at the
+    T6, W11 W6, W12 Z6, W13 Q1, W14 D5. Lead each one straight off the face toward the main board (the back), at the
     height of its hole: never bent up over row 6 (the top edge goes into the lid's groove, a wire there is pinched
     under its lip) nor down to the floor edge (trapped by the floor slot's back ridge). *Check:* each flag's W number
     matches its panel hole.
 21. **Across the boards** (unpowered):
-    - continuity: panel hole I1 to main hole N1 (GND), T5 to main I14 (5 V), T6, W6, Z6 to main N14, O14, P14;
+    - continuity: panel hole Q1 to main hole N1 (GND), T5 to main I14 (5 V), T6, W6, Z6 to main N14, O14, P14;
       panel 12 V (A6) to main hole B7; J1 − (panel hole A1) to main hole C4 (Q4 drain); J4 pin 2 (panel hole P2) to
       main hole N4; J2 pin 1 (E2) to main hole I4; J3 pin 1 (J2) to main hole S4; main hole K6 to Q5 gate (panel hole
       I3), main S6 to Q6 gate (panel hole N3); J2 pin 3 (G2) to main hole L6, J3 pin 3 (L2) to P6;
-    - J1 − (panel hole A1) to GND (panel hole I1): ~0.5 V in diode mode with + on GND (Q4 body diode), open with + on
+    - J1 − (panel hole A1) to GND (panel hole Q1): ~0.5 V in diode mode with + on GND (Q4 body diode), open with + on
       A1;
     - ~94 kΩ (R20 + R21) from panel hole D5 to GND;
     - panel holes I4 and N4 to GND: open with + on I4 / N4, ~0.5 V (Q2 / Q3 body diode) with + on GND.
