@@ -814,8 +814,8 @@
 <text x="62" y="186.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN1_PWM</text>
 <polyline points="62,304 62,326" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="62" y="296.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">FAN2_PWM</text>
-<polyline points="40,106 40,546" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="40" y="98.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
+<polyline points="40,392 40,546" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="384.0" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="40,414 128,414" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="51.0" y="426" font-size="8" fill="#603" text-anchor="middle" stroke="#fff" stroke-width="2" paint-order="stroke">GND</text>
 <polyline points="62,436 150,436" fill="none" stroke="#9aa" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -998,8 +998,8 @@
 <path d="M150,582L158,590L150,598L142,590z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
 <circle cx="150" cy="590" r="3" fill="#fff" stroke="#000"/>
 <text x="158" y="602" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W12</tspan> A1</text>
-<path d="M40,208L48,216L40,224L32,216z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
-<text x="32" y="228" font-size="7" fill="#a0a" text-anchor="end" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
+<path d="M40,384L48,392L40,400L32,392z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<text x="48" y="404" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
 <path d="M128,98L136,106L128,114L120,106z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
 <text x="136" y="118" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W14</tspan> 12V</text>
 </g>
@@ -1321,8 +1321,8 @@
 <path d="M40,582L48,590L40,598L32,590z" fill="#8b4513" stroke="#c0c" stroke-width="1.5"/>
 <circle cx="40" cy="590" r="3" fill="#555" stroke="#000"/>
 <text x="48" y="602" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W12</tspan> A1</text>
-<path d="M150,208L158,216L150,224L142,216z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
-<text x="158" y="228" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
+<path d="M150,384L158,392L150,400L142,392z" fill="#222" stroke="#c0c" stroke-width="1.5"/>
+<text x="158" y="404" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W13</tspan> GND</text>
 <path d="M62,98L70,106L62,114L54,106z" fill="#d22" stroke="#c0c" stroke-width="1.5"/>
 <text x="70" y="118" font-size="7" fill="#a0a" text-anchor="start" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan font-weight="bold">W14</tspan> 12V</text>
 </g>

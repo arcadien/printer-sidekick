@@ -39,7 +39,7 @@ Hole names. Main board: <column A..T, printed><row 1..14, our convention, 1 = th
 | PB6 | 12V | K5 - K2 | 14 mm |
 | PB7 | FAN1_PWM | H2 - I2 | 9 mm |
 | PB8 | FAN2_PWM | M2 - N2 | 9 mm |
-| PB9 | GND | D1 - X1 | 57 mm |
+| PB9 | GND | Q1 - X1 | 24 mm |
 | PB10 | GND | R1 - R5 | 16 mm |
 | PB11 | NTC1 | S2 - S6 | 16 mm |
 | PB12 | 5V | T3 - T5 | 11 mm |
@@ -73,7 +73,7 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W2 | L1- | N4 | P2 | brown | 0.5 mm² | 148 mm | W2 flag, both ends |
 | W3 | FAN1- | I4 | E2 | brown | 0.5 mm² | 143 mm | W3 flag, both ends |
 | W4 | D3 | K6 | I3 | brown | 0.14–0.25 mm² | 136 mm | W4 flag, both ends |
-| W5 | TACH1 | L6 | G2 | yellow | 0.14–0.25 mm² | 136 mm | W5 flag, both ends |
+| W5 | TACH1 | L6 | G2 | yellow | 0.14–0.25 mm² | 133 mm | W5 flag, both ends |
 | W6 | FAN2- | S4 | J2 | brown | 0.5 mm² | 148 mm | W6 flag, both ends |
 | W7 | D11 | S6 | N3 | brown | 0.14–0.25 mm² | 164 mm | W7 flag, both ends |
 | W8 | TACH2 | P6 | L2 | yellow | 0.14–0.25 mm² | 148 mm | W8 flag, both ends |
@@ -81,5 +81,5 @@ Insulated stranded wire; main-board end on the copper side, panel end on the inn
 | W10 | A3 | N14 | T6 | brown | 0.14–0.25 mm² | 197 mm | W10 flag, both ends |
 | W11 | A2 | O14 | W6 | brown | 0.14–0.25 mm² | 207 mm | W11 flag, both ends |
 | W12 | A1 | P14 | Z6 | brown | 0.14–0.25 mm² | 217 mm | W12 flag, both ends |
-| W13 | GND | N1 | I1 | black | 0.14–0.25 mm² | 121 mm | W13 flag, both ends |
+| W13 | GND | N1 | Q1 | black | 0.14–0.25 mm² | 144 mm | W13 flag, both ends |
 | W14 | 12V | B7 | D5 | red | 0.14–0.25 mm² | 176 mm | colour |
