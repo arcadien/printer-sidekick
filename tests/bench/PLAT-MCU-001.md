@@ -18,7 +18,7 @@
    `make`.
 3. Flash over the Nano USB with `avrdude -p atmega328p -c arduino -P /dev/serial/by-path/<Nano port> -b 115200 -U flash:w:out/klipper.elf.hex:i`
    (the port is the line `ls -l /dev/serial/by-path` gains when the Nano is plugged in; never `/dev/ttyUSB0`, which may
-   be the CR-10 mainboard; this Nano's bootloader takes 115200, an old bootloader needs `-b 57600`).
+   be the printer mainboard; this Nano's bootloader takes 115200, an old bootloader needs `-b 57600`).
 4. Restart Klipper with `[mcu aux]` declared; read the `aux` MCU version line in `klippy.log`.
 
 ## Pass criteria
