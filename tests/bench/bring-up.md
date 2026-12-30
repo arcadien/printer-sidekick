@@ -13,4 +13,4 @@ Sheets 2-3 run on the bare board, Nano not plugged.
 8. [FUNC-LIGHT-001 LED bar output](FUNC-LIGHT-001.md)
 9. [FUNC-FAN-001 fan outputs](FUNC-FAN-001.md)
 10. [FUNC-FAN-002 fan speed](FUNC-FAN-002.md)
-11. [TECH-PWR-001 12 V power input](TECH-PWR-001.md) (step 5, full load)
+11. [TECH-PWR-001 12 V power input](TECH-PWR-001.md) (steps 5-6, cable fuse and full load)
