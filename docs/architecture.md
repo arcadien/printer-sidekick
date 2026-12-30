@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-11 — requirement: [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
+Last updated: 2026-12-30 — requirement: [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) (PSU cable fuse; before: [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001)) (first set: [FUNC-LINK-001](../requirements/functional.md#func-link-001), [PLAT-MCU-001](../requirements/platform.md#plat-mcu-001), [TECH-PWR-001](../requirements/technical.md#tech-pwr-001),
 [TECH-PWR-002](../requirements/technical.md#tech-pwr-002), [FUNC-NTC-001](../requirements/functional.md#func-ntc-001), [FUNC-FAN-001](../requirements/functional.md#func-fan-001), [FUNC-FAN-002](../requirements/functional.md#func-fan-002), [FUNC-LIGHT-001](../requirements/functional.md#func-light-001), [FUNC-SAFE-001](../requirements/functional.md#func-safe-001))
 
 The hardware sources (`tools/board.py`, `klipper/sidekick.cfg`, `mechanicals/enclosure.scad`) implement this design;
@@ -83,13 +83,13 @@ Klipper drives it with software PWM (`fan_generic` default, any pin, `cycle_time
 The pins are chosen so that each MOSFET gate lies in the column of its Nano pin on the main board (D2, D5, D10):
 straight gate buses, no crossing.
 
-### Design decisions (hardware change of 2026-12-08)
+### Design decisions (hardware changes of 2026-12-08 and 2026-12-30)
 
 - **Fault current**: a short after F1 returns through Q4. A hard short pulls the 12 V rail down, and with it the
   gate divider: Q4 turns off and the current flows through its body diode (~1 V; 47 A continuous rating). It lasts
-  until a PTC trips, the LP300 at the PSU end first (≤ 4 s at 15 A against ~10.8 s for F1, faster above: roughly
-  constant I²t), or until the PSU's own short protection acts: ~15-30 W for 1-4 s, a few tens of J into a TO-220
-  without heatsink (~1 J/K): +30-60 °C by estimate, under its 175 °C junction limit. The board GND then sits ~1 V
+  until the PSU cable fuse blows (F 3.15 A: ≤ 0.3 s at 15 A, against ~10.8 s for F1) or the PSU's own short
+  protection acts: ~15-30 W for ≤ 0.3 s, under 10 J into a TO-220 without heatsink (~1 J/K): a few °C by estimate.
+  Without the cable fuse, F1 alone would leave ~150-300 J in Q4, past its 175 °C junction limit. The board GND then sits ~1 V
   above J1 −, so the USB ground and the Pi, in parallel (~0.2-0.5 Ω by estimate), carry a few amps during that time,
   and all the return current if W1 opens: accepted residual risk (review 2026-12-08-2, finding 1). A soft short that
   leaves the rail above ~4 V keeps Q4 on. Rejected: a capacitor holding the gate up through the fault: at 15-30 A even
@@ -100,12 +100,13 @@ straight gate buses, no crossing.
   Hold 3 A, trip ~5-6 A; derated to ~2.4 A hold at 40 °C, still above the 2 A real maximum load; ~0.1-0.2 W
   dissipated at 2 A. It protects against shorts, not against a 3-5 A overload: accepted, the wires (0.5 mm²) and the
   MOSFETs are rated above that. Replaces the blade fuse in a PCB holder (outer face, window in the front wall).
-- **PSU cable fuse: resettable PTC strap ESKA LP300, soldered into the red wire at the PSU's V+ end**. The 0.5 mm²
-  cable sits upstream of F1, so without it only the PSU's own limit (30 A class) protects the cable against a short
-  along it. LP300 (datasheet in `datasheets/`): hold 3 A, trip 6.3 A, ≤ 4 s at 15 A, 24 V, 100 A max, 15–31 mΩ;
-  hold 2.39 A at 40 °C, above the 2 A maximum load at room temperature (32 °C taken as the maximum). Resettable, as
-  F1: nothing to replace whichever trips first. Rejected: a 5 A mini blade in an inline holder (blows before F1 on a
-  hard short). Off-board, so not in `tools/board.py` (review 2026-12-08, finding 5).
+- **PSU cable fuse: 5×20 mm glass fuse, fast-blow (F) 3.15 A, 250 V, breaking capacity L (35 A), in an inline
+  holder in the red wire at the PSU's V+ end**. It protects the 0.5 mm² cable, upstream of F1, and clears a hard
+  short before Q4 overheats (above). 2 A maximum load = 63 % of its rating. IEC 60127-2 sheet 2 (F, L): it holds
+  ≥ 1 h at 1.5 In (4.7 A), blows within 30 min at 2.1 In (6.6 A), ≤ 2 s at 2.75 In (8.7 A), ≤ 300 ms at 4 In
+  (12.6 A). On a 5-7 A overload either F1 or the glass fuse may open first; above ~9 A the glass fuse blows first
+  (to replace). Breaking capacity rated at 250 V AC, no DC rating given: no practical concern at 12 V. Not a
+  time-lag (T) fuse: it can hold up to ~3 s at 15 A (~45-90 J into Q4). Off-board, so not in `tools/board.py`.
 - **Fan MOSFET: IRLZ44N**, as the light (one part type, ~6 mW at 0.5 A). BS170 rejected for the supply switch:
   ~0.2 A at a 5 V gate.
 - **Control wire: BS170 open-drain** (old stock, TO-92, pins D G S, 60 V), one per fan, replacing the 1 kΩ series
@@ -161,6 +162,6 @@ No code is written for this device ([PLAT-MCU-001](../requirements/platform.md#p
 | [FUNC-FAN-002](../requirements/functional.md#func-fan-002) | Fan stage, Klipper host | RPM at any setting (4-wire) or at 100 % (3-wire) |
 | [FUNC-LIGHT-001](../requirements/functional.md#func-light-001) | Light stage, Power input | 1 A continuous, PWM ≥ 3.5 kHz |
 | [FUNC-SAFE-001](../requirements/functional.md#func-safe-001) | Fan stage, Light stage, Klipper host | gate pull-downs, shutdown value 0 |
-| [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) | Power input | screw terminal, 3 A (hold) resettable fuse on the board, shared ground |
+| [TECH-PWR-001](../requirements/technical.md#tech-pwr-001) | Power input | screw terminal, 3 A (hold) resettable fuse on the board, PSU cable fuse F 3.15 A at the PSU end, shared ground |
 | [TECH-PWR-002](../requirements/technical.md#tech-pwr-002) | Power input | reverse-polarity switch in the 12 V return |
 | [MECH-ENC-001](../requirements/mechanical.md#mech-enc-001) | Enclosure | panel soldered on the bench, carried by the lid's front wall section; base edge holds it in Z |

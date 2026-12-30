@@ -52,8 +52,9 @@ under it (columns E–T, rows 8–14).
   (build step 30).
 - **Fuse**: resettable PTC fuse F1 (16 V, hold 3 A) on the panel's inner face, right after J1 (1 A light + 2 × 0.5 A
   fans, with margin). It trips on a short (~5–6 A) and resets once the 12 V is off and it has cooled; it does not trip
-  on a 3–5 A overload (accepted: the wires and MOSFETs are rated above that). Nothing to replace. The PSU cable has
-  its own resettable PTC strap (ESKA LP300) at the PSU's V+ end: the cable is upstream of F1. Same reset as F1.
+  on a 3–5 A overload (accepted: the wires and MOSFETs are rated above that). Nothing to replace. The PSU cable, upstream
+  of F1, has its own glass fuse (5×20 mm, fast-blow F 3.15 A) at the PSU's V+ end: it blows on a hard short; on a 5–7 A
+  overload either it or F1 may open first. Replace a blown fuse with the same rating, never a time-lag (T) one; find the short first.
 - **Mains**: unplug the printer from the wall before working on the PSU terminals (the 230 V input sits on the same
   terminal strip), and refit the PSU cover before switching it back on.
 - The "−" of the light and pin 1 of each fan header are switched, not ground: never tie them to the PSU −.
@@ -291,11 +292,11 @@ the base while you work.
 
 The panel and its wires are complete since step 21: stage 2 only adds the outside cables, box closed.
 
-29. **PSU cable**, red / black 0.5 mm²: slide the heat-shrink on, solder the LP300 strap into the red wire a few cm
-    from the PSU end (flux on the nickel tabs), shrink the adhesive-lined sleeve over the strap and both joints, no
-    pull on the tabs; ring or spade terminals on the PSU end; board end stripped ~6 mm. *Check*, unpowered: red
-    terminal to its board end ~0.03 Ω (the LP300 in series); red to black open.
-30. **PSU end**, printer unplugged from the wall (Safety): red (through the LP300) on the PSU's V+, black on V−; PSU
+29. **PSU cable**, red / black 0.5 mm²: cut the red wire a few cm from the PSU end, slide two pieces of heat-shrink
+    on, solder the inline 5×20 fuse holder's leads into it and shrink the sleeves over both joints; fuse F 3.15 A in
+    the holder; ring or spade terminals on the PSU end; board end stripped ~6 mm. *Check*, unpowered: bench sheet
+    [TECH-PWR-001](../tests/bench/TECH-PWR-001.md) step 5 (red wire continuous through the fuse); red to black open.
+30. **PSU end**, printer unplugged from the wall (Safety): red (through the fuse holder) on the PSU's V+, black on V−; PSU
     cover back on. Board end free, its two strands apart. *Check:* mains on, +12 V on the red wire against the black
     one (polarity!). Mains off.
 31. **Board end into J1**: red into J1 + (the top pin, + on top; `12V` on the lid front), black into J1 − (bottom), both from
@@ -324,7 +325,7 @@ Lengths are `MEASURE` until the box is placed in the base.
 
 | From | To | Net | Colour | Ends | Length |
 |---|---|---|---|---|---|
-| PSU +12 V / − | J1 | 12V_IN / GND_IN | red / black, 0.5 mm²; LP300 PTC strap in the red wire at the PSU end | ring or spade at the PSU; stripped ends in the screw terminal | MEASURE |
+| PSU +12 V / − | J1 | 12V_IN / GND_IN | red / black, 0.5 mm²; inline 5×20 fuse holder, F 3.15 A, in the red wire at the PSU end | ring or spade at the PSU; stripped ends in the screw terminal | MEASURE |
 | LED bar + / − | J4 | 12V / L1- | red / brown | soldered at the bar, XH-2 (+ pin 1) | MEASURE |
 | Fan 1, fan 2 | J2, J3 | FANn- / 12V / TACHn / FANn_PWM | their own cables | their own plugs | — |
 | Thermistors | J5–J7 | GND / NTC1–NTC3 | as supplied | XH-2 (already crimped) | — |

@@ -9,8 +9,8 @@ then dated in their row (2026-12-25);
 | Screw terminal | TE 282837-2, 2-pole, 5.08 mm pitch, side wire entry, PCB | 1 | J1, 12 V in | received 2026-12-25 (drawing in `datasheets/`) |
 | IRLZ44N | N-MOSFET, logic-level, TO-220 | 4 | Q1 light, Q2 / Q3 fans, Q4 reverse polarity | received 2026-12-25 |
 | Resettable fuse | PTC, 16 V, hold 3 A, radial, 5.08 mm lead pitch: ESKA FRG300-16F (`datasheets/fiche-technique-524788-eska-frg300-16f-ptc-3a-16v.pdf`) | 1 + spare | F1 | received 2026-12-25 |
-| PTC strap fuse | ESKA LP300: hold 3 A, trip 6.3 A, 24 V, nickel tabs | 1 + spare | PSU cable, at the PSU's V+ | received 2026-12-25 |
-| Adhesive-lined heat-shrink | Ø 12 mm, 3:1 (the strap is 13.3 mm wide) | ~5 cm | PSU cable | check |
+| Glass fuse | 5×20 mm, fast-blow F 3.15 A, 250 V, breaking capacity L (35 A); not T | 1 + spare | PSU cable, at the PSU's V+ | check |
+| Inline fuse holder | 5×20 mm, for 0.5 mm² (20 AWG) wire | 1 | PSU cable fuse | check |
 | PC fan header | 4-pin, 2.54 mm, vertical, keyed (Molex 47053 style): Molex 47053-1000, KK 254 vertical header with friction lock, 4 circuits, 3.50 mm PC tail, €3.20 for 5 | 2 (pack of 5) | J2, J3 | **not received yet** (drawing in `datasheets/470531000_sd.pdf`) |
 | JST-XH 2-pin | male vertical (B2B-XH-A) + 1 female housing with contacts | 4 + 1 | J4–J7, light cable | check |
 | Female header | 15-pin, 2.54 mm | 2 | Nano socket | check |

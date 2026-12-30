@@ -33,9 +33,10 @@ Build steps and wire cut list: [`assembly.md`](assembly.md); what is on hand or 
 | — | — | heat-shrink: white (5 V band); label tape or heat-shrink flags for the W# wires flagged in the cut list | markings |
 | — | 2 | ring or spade terminals | PSU end of the 12 V cable |
 | — | 1 | cable tie (serflex), ≤ 3.6 mm wide | PSU cable, through the guide on the box's right wall |
+| — | 1 + 1 spare | glass fuse 5×20 mm, fast-blow F 3.15 A, 250 V, breaking capacity L (35 A); not T (time-lag) | PSU cable, red wire, at the PSU's V+ end |
+| — | 1 | inline fuse holder 5×20 mm, for 0.5 mm² (20 AWG) wire | holds the PSU cable fuse |
+| — | 2 × ~3 cm | heat-shrink, sized for the holder lead joints on 0.5 mm² wire | PSU cable, fuse holder joints |
 | — | 2 | M2.5 × 10 flat-head screw (1 mm head), self-tapping into the printed pillars | lid |
-| — | 1 | resettable PTC strap ESKA LP300 (hold 3 A, trip 6.3 A, 24 V, nickel tabs, 27 × 13.3 × 0.8 mm) | PSU cable, red wire, at the PSU's V+ end |
-| — | ~5 cm | adhesive-lined heat-shrink, Ø 12 mm (3:1; the strap is 13.3 mm wide) | over the LP300 and its two joints |
 | — | 3 | NTC 100k 3950 thermistors, XH-2 crimped | J5–J7 (on hand) |
 | — | — | Kapton tape, thermal paste | thermistor mounting (README, *Sensor mounting*) |
 
