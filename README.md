@@ -1,6 +1,6 @@
 # printer-sidekick
 
-Auxiliary Klipper MCU for the CR-10 "all in one": an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the Klipper host, driving two 12 V fans, one LED bar and three temperature sensors from two small perfboards: a main board, and a panel carried by the lid's front wall (U groove at its top edge, floor slot of the base at its bottom edge) that carries every outside connection (12 V screw terminal, PC fan headers, JST-XH) ([`hardware/assembly.md`](hardware/assembly.md)). Requirements: `requirements/`; design: [`docs/architecture.md`](docs/architecture.md); bench sheets: `tests/bench/`; shopping list: [`hardware/shopping.md`](hardware/shopping.md).
+Auxiliary Klipper MCU : an Arduino Nano type board (ATmega328P + CH340G, 5 V / 16 MHz) flashed with Klipper, on a USB port of the Klipper host, driving two 12 V fans, one LED bar and three temperature sensors from two small perfboards: a main board, and a panel carried by the lid's front wall (U groove at its top edge, floor slot of the base at its bottom edge) that carries every outside connection (12 V screw terminal, PC fan headers, JST-XH) ([`hardware/assembly.md`](hardware/assembly.md)). Requirements: `requirements/`; design: [`docs/architecture.md`](docs/architecture.md); bench sheets: `tests/bench/`; shopping list: [`hardware/shopping.md`](hardware/shopping.md).
 
 ## Repository
 
