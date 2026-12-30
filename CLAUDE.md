@@ -25,7 +25,9 @@ state of the current session: `status.md` (read it first when resuming).
   red/brown light cables (a light's "-" is switched: brown, never black), yellow fan tach (D4 / D8), brown other signals.
 - Unknown dimensions are tagged `MEASURE` in the scad and written as open in the docs, never as facts.
 - Requirement-based development (`/rbd`, `.rbd/config.yml`, `requirements/`): every change comes from a requirement
-  ID (`FUNC-LIGHT-001`, levels: subsystem). Commits `req|test|feat|tech|perf|ui|conf|plat|arch(<ID>):`, `plan:` for
-  workflow files, `docs:` for docs. Checks are manual bench sheets in `tests/bench/<ID>.md`. Lint gate:
-  `uvx ruff check tools && python3 -I tools/board.py`. Commits before `6b4274f` used `feat(<area>):` / `fix(<area>):`.
-  No git hooks. Push to `main` after asking.
+  ID (`FUNC-LIGHT-001`, levels: subsystem). Commits `plan: <ID>, <subject>` for the files of
+  `.rbd/plan-files.yml` (requirements, `.rbd/`; the rbd plugin hook rejects `req(<ID>):` there, used before
+  `6c3bc7f`), `test|feat|tech|perf|ui|conf|plat|arch(<ID>):`, `docs:` for docs. Checks are manual bench
+  sheets in `tests/bench/<ID>.md`. Lint gate: `uvx ruff check tools && python3 -I tools/board.py`.
+  Commits before `6b4274f` used `feat(<area>):` / `fix(<area>):`.
+  No git hooks (only the rbd plugin's Claude Code hook). Push to `main` after asking.
